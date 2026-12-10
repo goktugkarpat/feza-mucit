@@ -1,4 +1,4 @@
-# Mucit Feza (`feza-mucit`) — çalışma notları
+# Mucit Feza (`feza-mucit`) — çalışma notları (AGENTS.md ile aynı)
 
 `../CLAUDE.md` (bütün Feza oyunlarının kuralları: PWA + internetsiz, dokunmatik, Türkçe kadın anlatıcı `tr-TR-EmelNeural`,
 `file://` ile çalışır, test `?sessiz`, GitHub'a yalnız ebeveyn "gönder" deyince) BAĞLAYICIDIR.

@@ -1124,8 +1124,11 @@
       // ip (sallanan kıvrım)
       var x0 = k.x, y0 = k.y + r + 8;
       ipL = Math.min(ipL, Math.max(0, 998 - y0 - Math.min(0, vy) * 2)); // ip zeminin içine sarkmasın (zemin y=1000)
-      var ipS = ipSiniri(p, x0, y0, ipL), ipYat = 0; // ip, altındaki sabit tahtanın içinden geçmesin (yalnız çizim)
-      if (ipS < ipL) { ipYat = Math.min(26, (ipL - ipS) * 0.6); ipL = ipS; sal *= Math.min(1, ipL / 60); }
+      var ipO = p.ozellik && p.ozellik.ip, bagli = false;
+      if (ipO > 0) ipL = Math.min(ipL, ipO); // kısa ip (ör. rafa bağlı balon)
+      var ipS = ipSiniri(p, x0, y0, ipO > 0 ? ipL + 8 : ipL), ipYat = 0; // ip, altındaki sabit tahtanın içinden geçmesin (yalnız çizim)
+      if (ipO > 0) { if (ipS <= ipL + 8) { bagli = true; ipL = ipS; } sal *= Math.min(1, ipL / 60) * 0.5; }
+      else if (ipS < ipL) { ipYat = Math.min(26, (ipL - ipS) * 0.6); ipL = ipS; sal *= Math.min(1, ipL / 60); }
       c.save(); c.lineCap = 'round';
       c.beginPath(); c.moveTo(x0, y0);
       if (ipYat > 0) { // kısa ip: tahtanın üstüne değip yana yatar
@@ -1134,6 +1137,11 @@
         c.quadraticCurveTo(x0 + yon * (6 + ipYat * 0.5), ys + 1, x0 + yon * (6 + ipYat), ys - 3);
       } else c.bezierCurveTo(x0 + sal, y0 + ipL * 0.35, x0 - sal, y0 + ipL * 0.65, x0 + sal * 0.6 - vx * 3, y0 + ipL + Math.min(0, vy) * 2);
       c.lineWidth = 4.5; c.strokeStyle = KONTUR; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#f6e7c8'; c.stroke();
+      if (bagli) { // rafa bağlı: küçük pirinç halka + düğüm
+        var yb = y0 + ipL;
+        c.beginPath(); c.ellipse(x0, yb - 1, 7, 4, 0, 0, Math.PI * 2); c.lineWidth = 4.5; c.strokeStyle = KONTUR; c.stroke(); c.lineWidth = 2.2; c.strokeStyle = '#e2b04a'; c.stroke();
+        c.beginPath(); c.arc(x0, yb - 5, 3.2, 0, Math.PI * 2); c.fillStyle = '#f6e7c8'; c.fill(); c.lineWidth = 2; c.strokeStyle = KONTUR; c.stroke();
+      }
       c.restore();
       // parlama halesi (tavana ulaşınca)
       if (d.tavanda) { var tt = Math.min(1, (z - d.tavanda) * 2); var gh = c.createRadialGradient(k.x, k.y, r * 0.6, k.x, k.y, r * 2); gh.addColorStop(0, 'rgba(255,235,150,' + 0.45 * tt + ')'); gh.addColorStop(1, 'rgba(255,235,150,0)'); c.fillStyle = gh; c.beginPath(); c.arc(k.x, k.y, r * 2, 0, Math.PI * 2); c.fill(); }

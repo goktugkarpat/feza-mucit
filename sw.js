@@ -4,7 +4,7 @@
    Dosya eklenince/değişince listeyi ve sürümü yenile (paket_swliste.py). */
 'use strict';
 const PREFIX = 'feza-mucit-';
-const CACHE = PREFIX + 'vc1c2adc69c';
+const CACHE = PREFIX + 'v73f9da2606';
 const DOSYALAR = [
   './',
   'index.html',

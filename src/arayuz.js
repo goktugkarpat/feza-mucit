@@ -671,16 +671,26 @@
       if (gt > 0.3) { ic.tutGeri = null; dol = 0; }
     }
     var p = tut ? 1 : basmaP('ev', z);
-    atolyeDugme(ctx, e.x, e.y, e.r, 'ahsap', p, gEv, 0.1);
-    if (dol > 0.001) {
-      var rr = e.r * 1.14, a0 = -PI / 2;
+    // basılı tutarken düğme hafif büyür (parmağın kenarından görünsün), bırakınca yumuşakça iner
+    var buy = tut ? 1 + 0.12 * ease((z - tut.t0) / 0.15) : (ic.tutGeri ? 1 + 0.12 * (1 - ease((z - ic.tutGeri.t) / 0.25)) : 1);
+    var er = e.r * buy;
+    atolyeDugme(ctx, e.x, e.y, er, 'ahsap', p, gEv, 0.1);
+    if (tut || dol > 0.001) {
+      var rr = er * 1.3, a0 = -PI / 2;
       ctx.save(); ctx.lineCap = 'round';
-      ctx.strokeStyle = 'rgba(30,14,2,0.45)'; ctx.lineWidth = e.r * 0.2;
+      // sıcak hale: halka parmağın çevresinde de seçilsin
+      var hl = ctx.createRadialGradient(e.x, e.y, rr * 0.8, e.x, e.y, rr * 1.35);
+      hl.addColorStop(0, 'rgba(255,220,120,' + (0.10 + 0.35 * dol).toFixed(3) + ')'); hl.addColorStop(1, 'rgba(255,220,120,0)');
+      ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(e.x, e.y, rr * 1.35, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(40,18,2,0.6)'; ctx.lineWidth = er * 0.34;
       ctx.beginPath(); ctx.arc(e.x, e.y, rr, 0, TAU); ctx.stroke();
-      var hg = ctx.createLinearGradient(e.x, e.y - rr, e.x, e.y + rr);
-      hg.addColorStop(0, '#fff1b8'); hg.addColorStop(1, '#e0a43a');
-      ctx.strokeStyle = hg; ctx.lineWidth = e.r * 0.15;
-      ctx.beginPath(); ctx.arc(e.x, e.y, rr, a0, a0 + TAU * dol); ctx.stroke();
+      if (dol > 0.001) {
+        var hg = ctx.createLinearGradient(e.x, e.y - rr, e.x, e.y + rr);
+        hg.addColorStop(0, '#fffbe0'); hg.addColorStop(0.5, '#ffd95a'); hg.addColorStop(1, '#f0a828');
+        ctx.shadowColor = 'rgba(255,210,90,0.9)'; ctx.shadowBlur = er * 0.35;
+        ctx.strokeStyle = hg; ctx.lineWidth = er * 0.26;
+        ctx.beginPath(); ctx.arc(e.x, e.y, rr, a0, a0 + TAU * dol); ctx.stroke();
+      }
       ctx.restore();
     }
     var korumali = emekVar(o);
@@ -711,6 +721,10 @@
       }
       ctx.save();
       var kalk = var_ && !calis ? (o.surukTip === t.tip ? 0 : Math.sin(z * 2 + i * 1.3) * 0.03 * y.r) : 0;
+      if (var_ && !calis && ic.tepsiZip != null) {   // boş keçeye dokununca bir kez hafif zıplama ("bunlar alınır")
+        var zt = (z - ic.tepsiZip - i * 0.07) / 0.42;
+        if (zt > 0 && zt < 1) kalk -= Math.sin(PI * zt) * 0.22 * y.r;
+      }
       if (!var_ || calis) ctx.globalAlpha = calis && var_ ? 0.45 : 0.35;
       // pirinç halka
       ctx.strokeStyle = ipucu ? '#ffe9a0' : 'rgba(214,170,80,0.9)'; ctx.lineWidth = Math.max(3, y.r * 0.07);
@@ -1101,25 +1115,75 @@
     // sonraki oynanacak bölüm (nefes alır)
     var siradaki = 0;
     for (var q = 0; q < n; q++) { var no0 = B[q] ? B[q].no : q + 1; if (kaz.indexOf(no0) < 0) { siradaki = no0; break; } }
+    // final kartı (altın) sıradaki değilse sakin durur; 19 çözülünce / sıra ona gelince parlar
+    ic.finalSakin = siradaki !== n && kaz.indexOf(n - 1) < 0 && siradaki !== 0;
+    var konum = [];
+    for (var i0 = 0; i0 < n; i0++) {
+      var r0 = Math.floor(i0 / sut), c0 = i0 % sut, sN0 = Math.min(sut, n - r0 * sut);
+      konum.push({ x: AX + AW / 2 - (sN0 * cw + (sN0 - 1) * gap) / 2 + c0 * (cw + gap), y: y0 + r0 * (ch + gap) });
+    }
+    var sIdx = -1;
+    for (var i1 = 0; i1 < n; i1++) if ((B[i1] ? B[i1].no : i1 + 1) === siradaki) sIdx = i1;
+    var nefesS = 1 + 0.02 * (1 - Math.cos(z * 2.2));   // 1 → 1.04, yavaş nefes
+    if (sIdx >= 0) {   // "buradan başla": kartın arkasında sıcak ışık (kartlardan önce çizilir)
+      var kp = konum[sIdx], gx0 = kp.x + cw / 2, gy0 = kp.y + ch / 2, gR = Math.max(cw, ch) * 0.85;
+      var ga = 0.42 + 0.12 * (1 - Math.cos(z * 2.2)) / 2;
+      var sg = ctx.createRadialGradient(gx0, gy0, Math.min(cw, ch) * 0.3, gx0, gy0, gR);
+      sg.addColorStop(0, 'rgba(255,214,120,' + ga.toFixed(3) + ')'); sg.addColorStop(1, 'rgba(255,190,80,0)');
+      ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(gx0, gy0, gR, 0, TAU); ctx.fill();
+    }
     for (var i = 0; i < n; i++) {
-      var r = Math.floor(i / sut), cIdx = i % sut, satN = Math.min(sut, n - r * sut);
-      var x0 = AX + AW / 2 - (satN * cw + (satN - 1) * gap) / 2 + cIdx * (cw + gap);
-      var yy = y0 + r * (ch + gap);
+      var x0 = konum[i].x, yy = konum[i].y;
       var no = B[i] ? B[i].no : i + 1;
-      var bob = no === siradaki ? Math.sin(z * 3) * 0.025 + 1.025 : 1;
+      var bob = no === siradaki ? nefesS : 1;
       var s = bob * basma('kart' + no, z);
       var cx = x0 + cw / 2, cy = yy + ch / 2;
       ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.rotate(((i * 37) % 7 - 3) * (n > 10 ? 0.004 : 0.006));
       kartCiz(ctx, -cw / 2, -ch / 2, cw, ch, B[i], no, kaz.indexOf(no) >= 0, z, u, i);
+      if (i === sIdx) {   // sıcak ışık kenarı (yavaş nefes, yanıp sönme yok)
+        var kk = Math.min(cw, ch / 1.3), la = 0.6 + 0.25 * (1 - Math.cos(z * 2.2)) / 2;
+        ctx.shadowColor = 'rgba(255,200,90,0.95)'; ctx.shadowBlur = 22 * u;
+        ctx.strokeStyle = 'rgba(255,226,140,' + la.toFixed(3) + ')'; ctx.lineWidth = Math.max(4 * u, kk * 0.035);
+        yd(ctx, -cw / 2 - 3 * u, -ch / 2 - 3 * u, cw + 6 * u, ch + 6 * u, kk * 0.11); ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
       ctx.restore();
       (function (no_, x_, y_) {
         hedefEkle('kart' + no_, 0, 0, 0, function () { ses('tik'); komut('bolumSec', { no: no_ }); }, { x: x_, y: y_, w: cw, h: ch });
       })(no, x0, yy);
     }
+    if (sIdx >= 0) baslaOku(ctx, konum[sIdx].x, konum[sIdx].y, cw, ch, z, u);
     // geri (başlığa) — ev düğmesi
     var er = 44 * u, ex = 14 * u + er, ey = 14 * u + er;
     atolyeDugme(ctx, ex, ey, er, 'ahsap', basmaP('ev', z), gEv, 0.1);
     hedefEkle('ev', ex, ey, er * 1.15, function () { ses('tik'); ic.ekran = 'baslik'; });
+  }
+  // "buradan başla": kartın sol alt köşesinden karta doğru hafifçe dürten sıcak, yumuşak ok (yazı yok)
+  function baslaOku(ctx, x, y, w, h, z, u) {
+    var k = Math.min(w, h / 1.3), boy = Math.max(40 * u, k * 0.42);
+    var it = Math.max(0, Math.sin(z * 2.2)) * boy * 0.18;   // yavaş dürtme
+    var ax = x + k * 0.1 - it * 0.7, ay = y + h - k * 0.1 + it * 0.7;   // uç kart köşesinde
+    ctx.save(); ctx.translate(ax, ay); ctx.rotate(-PI / 4);   // sağ üste (karta) bakar
+    function yol() {
+      ctx.beginPath();
+      ctx.moveTo(boy * 0.5, 0);
+      ctx.lineTo(boy * 0.02, -boy * 0.42);
+      ctx.lineTo(boy * 0.02, -boy * 0.17);
+      ctx.lineTo(-boy * 0.55, -boy * 0.17);
+      ctx.lineTo(-boy * 0.55, boy * 0.17);
+      ctx.lineTo(boy * 0.02, boy * 0.17);
+      ctx.lineTo(boy * 0.02, boy * 0.42);
+      ctx.closePath();
+    }
+    ctx.translate(-boy * 0.5, 0);
+    ctx.lineJoin = 'round';
+    ctx.shadowColor = 'rgba(255,200,90,0.85)'; ctx.shadowBlur = 14 * u;
+    yol(); ctx.strokeStyle = '#6a3a10'; ctx.lineWidth = Math.max(5 * u, boy * 0.16); ctx.stroke();
+    ctx.shadowBlur = 0;
+    var og = ctx.createLinearGradient(0, -boy * 0.42, 0, boy * 0.42);
+    og.addColorStop(0, '#fff6cc'); og.addColorStop(0.55, '#ffd463'); og.addColorStop(1, '#eea232');
+    yol(); ctx.fillStyle = og; ctx.fill();
+    ctx.restore();
   }
   var kartOnb = {};
   function kartCiz(ctx, x, y, w, h, B, no, kazandi, z, u, i) {
@@ -1194,14 +1258,14 @@
       kartOnb[key] = c;
     }
     if (finalMi(B, no)) {   // yumuşak, yavaş parıltı (yanıp sönme yok)
-      var pa = 0.32 + Math.sin(z * 1.6) * 0.1, cxg = x + w / 2, cyg = y + h / 2;
+      var pa = ic.finalSakin ? 0.12 + Math.sin(z * 1.2) * 0.03 : 0.32 + Math.sin(z * 1.6) * 0.1, cxg = x + w / 2, cyg = y + h / 2;
       var gl = ctx.createRadialGradient(cxg, cyg, Math.max(w, h) * 0.3, cxg, cyg, Math.max(w, h) * 0.8);
       gl.addColorStop(0, 'rgba(255,215,110,' + pa.toFixed(3) + ')'); gl.addColorStop(1, 'rgba(255,200,80,0)');
       ctx.fillStyle = gl; ctx.fillRect(x - k * 0.5, y - k * 0.5, w + k, h + k);
     }
     ctx.drawImage(c, x - c.pad, y - c.pad);
     if (finalMi(B, no)) {   // köşede yavaş dönen küçük ışıltı
-      var sp = 0.5 + Math.sin(z * 1.2) * 0.25;
+      var sp = ic.finalSakin ? 0.25 + Math.sin(z * 1.2) * 0.1 : 0.5 + Math.sin(z * 1.2) * 0.25;
       ctx.save(); ctx.globalAlpha = sp; ctx.translate(x + w - k * 0.12, y + k * 0.1); ctx.rotate(z * 0.5);
       ctx.fillStyle = '#fff6c0'; ctx.beginPath();
       for (var j = 0; j < 8; j++) { var rr2 = j % 2 ? k * 0.025 : k * 0.08, aa = j * Math.PI / 4; ctx.lineTo(Math.cos(aa) * rr2, Math.sin(aa) * rr2); }
@@ -1236,7 +1300,10 @@
         // tepsinin boş yerine/baslık ekranına basış: yut
         var bi = null; try { bi = global.OYUN && OYUN.bilgi ? OYUN.bilgi() : null; } catch (e) { }
         if (bi && bi.durum === 'baslik') { yutulan[id] = true; return true; }
-        if (ic.tepsiAlan && y >= ic.tepsiAlan.y) { yutulan[id] = true; return true; }
+        if (ic.tepsiAlan && y >= ic.tepsiAlan.y) {
+          if (bi && bi.durum === 'kur' && (ic.tepsiZip == null || z - ic.tepsiZip > 0.9)) ic.tepsiZip = z;
+          yutulan[id] = true; return true;
+        }
         if (bi && (bi.durum === 'kazandi' || bi.durum === 'bitti')) { yutulan[id] = true; return true; }
         return false;
       }

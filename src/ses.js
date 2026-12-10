@@ -453,7 +453,7 @@
     var f = bitinceFn; simdiki = null; bitinceFn = null;
     try { if (efektBus && ctx) efektBus.gain.setTargetAtTime(0.9, ctx.currentTime, 0.15); } catch (e) {}
     if (typeof f === 'function') { try { f(); } catch (e) { hata('bitince', e); } }
-    if (bekleyen && !simdiki) { var b = bekleyen; bekleyen = null; setTimeout(function () { if (!simdiki) SES.konus(b[0], b[1]); }, 150); }
+    if (bekleyen && !simdiki) { var b = bekleyen; bekleyen = null; setTimeout(function () { if (!simdiki || dusuk(simdiki)) SES.konus(b[0], b[1]); else bitinceGec(b[1]); }, 150); }
   }
   var bekleyen = null; // "Hoppala!" bitmeden gelen cümle (ör. ipucu) yarıda kesmesin, ardından söylensin
   function sec(anahtar) {
@@ -466,11 +466,31 @@
     return anahtar + '_' + i;
   }
   sec.son = {};
+  // 6. tur: anlatıcı cümleleri birbirini yarıda kesmesin, ipucu çocuğu bunaltmasın.
+  //  - kısa/önemsiz cümleler (hoppala, calistir, ovgu, parça adı) önemli bir cümle sürerken söylenmez;
+  //  - önemli cümle (ogret, ipucu, bitis, yardim_…) sürerken gelen önemli cümle ardından söylenir (sırada tek yer);
+  //  - yeni bölüm girişi, hoş geldin ve final her şeyi keser (çocuğun kendi dokunuşuyla gelir), sırayı temizler;
+  //  - aynı ipucu cümlesi en az 25 sn, aynı yardım cümlesi en az 20 sn arayla (motor çok sık isterse sessizce geçer).
+  function dusuk(a) { return /^(hoppala|calistir|ovgu|ad_)/.test(a); }
+  function keser(a) { return /_giris$|^final$|^hosgeldin$/.test(a); }
+  var sonDeme = {};
+  function bitinceGec(f) { if (typeof f === 'function') { try { setTimeout(f, 0); } catch (e) {} } return false; }
   SES.konus = function (anahtar, bitince) {
     try {
       var a = oge(); if (!a || !anahtar) { if (typeof bitince === 'function') setTimeout(bitince, 0); return false; }
-      if (simdiki && /^hoppala_/.test(simdiki) && !/^hoppala/.test(anahtar)) { bekleyen = [anahtar, bitince]; return true; }
-      var dosya = sec(String(anahtar));
+      anahtar = String(anahtar);
+      var simdi = Date.now();
+      if (/_ipucu$|^yardim/.test(anahtar) && simdi - (sonDeme[anahtar] || -1e9) < (/^yardim/.test(anahtar) ? 20000 : 25000)) return bitinceGec(bitince);
+      if (keser(anahtar)) bekleyen = null;
+      else if (simdiki) {
+        if (dusuk(anahtar)) { if (!/^hoppala_/.test(simdiki) || !/^hoppala/.test(anahtar)) return bitinceGec(bitince); }
+        else if (simdiki !== 'hosgeldin' && !dusuk(simdiki) || /^hoppala_/.test(simdiki)) {
+          if (bekleyen && bekleyen[0] !== anahtar) bitinceGec(bekleyen[1]);
+          bekleyen = [anahtar, bitince]; return true;
+        }
+      }
+      sonDeme[anahtar] = simdi;
+      var dosya = sec(anahtar);
       if (simdiki) { var eski = bitinceFn; bitinceFn = null; try { a.pause(); } catch (e) {} simdiki = null; if (typeof eski === 'function') { try { eski(); } catch (e) {} } }
       simdiki = dosya; bitinceFn = bitince || null;
       a.src = 'sesler/' + dosya + '.mp3';
@@ -553,7 +573,7 @@
   }
   function susunca(fn, kalan) { // konuşma bitince (en çok ~8 sn bekler)
     kalan = kalan == null ? 40 : kalan;
-    setTimeout(function () { if (simdiki && kalan > 0) susunca(fn, kalan - 1); else { try { fn(); } catch (e) { hata('susunca', e); } } }, 200);
+    setTimeout(function () { if ((simdiki || bekleyen) && kalan > 0) susunca(fn, kalan - 1); else { try { fn(); } catch (e) { hata('susunca', e); } } }, 200);
   }
   var finalSon = -1e9;
   function sonBolum(no) { // son bölüm mü? (BOLUMLER.length, artık 20; 10. bölüm yalnız normal bitiş/övgü)
@@ -579,7 +599,7 @@
       O.on('calisti', function () {
         bolumCalisma++;
         var og = bolumCalisma === 1 && bolumSes('ogret');
-        if (og) { if (!simdiki) SES.konus(og); return; }  // ilk çalıştırmada fizik fikri anlatılır
+        if (og) { SES.konus(og); return; }  // ilk çalıştırmada fizik fikri anlatılır (giriş sürüyorsa ardından)
         if (!simdiki && Math.random() < 0.35) SES.konus('calistir');
       });
       O.on('hoppala', function () { setTimeout(function () { SES.konus('hoppala'); }, 350); });

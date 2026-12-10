@@ -11,7 +11,11 @@
       { tip: 'raf', x: 1330, y: 300, aci: 0, ozellik: { w: 300 } },
       { tip: 'top', x: 1300, y: 257 },
       { tip: 'raf', x: 600, y: 666, aci: 0, ozellik: { w: 220 } },
-      { tip: 'sepet', x: 600, y: 600 }
+      { tip: 'sepet', x: 600, y: 600 },
+      // yer işaretleri (6. tur): huninin oturacağı iki küçük tutamak, yayın oturacağı yerdeki tahta altlık
+      { tip: 'raf', x: 895, y: 520, aci: 0, ozellik: { w: 44 } },
+      { tip: 'raf', x: 1105, y: 520, aci: 0, ozellik: { w: 44 } },
+      { tip: 'raf', x: 1000, y: 992, aci: 0, ozellik: { w: 150 } }
     ],
     tepsi: [{ tip: 'pervane', adet: 1 }, { tip: 'huni', adet: 1 }, { tip: 'yay', adet: 1 }],
     yuvalar: [
@@ -36,7 +40,8 @@
       { tip: 'kova', x: 905, y: 490, aci: 0, ayna: 1 },
       { tip: 'cicek', x: 1110, y: 900 },
       { tip: 'zil', x: 1320, y: 380, ozellik: { zincir: 240 } },
-      { tip: 'sepet', x: 1380, y: 945 }
+      { tip: 'sepet', x: 1380, y: 945 },
+      { tip: 'raf', x: 990, y: 992, aci: 0, ozellik: { w: 150 } } // yer işareti (6. tur): yayın oturacağı yerdeki tahta altlık
     ],
     tepsi: [{ tip: 'pervane', adet: 1 }, { tip: 'rampa', adet: 1 }, { tip: 'yay', adet: 1 }],
     yuvalar: [

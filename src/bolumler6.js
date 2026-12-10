@@ -39,7 +39,7 @@
       { tip: 'raf', x: 830, y: 621, aci: 0, ozellik: { w: 110 } },
       { tip: 'kova', x: 830, y: 560, aci: 0, ayna: 1, ozellik: { damla: 40 } },
       { tip: 'cicek', x: 935, y: 900, ozellik: { gerek: 1 } },
-      { tip: 'cicek', x: 1055, y: 900, ozellik: { gerek: 2 } },
+      { tip: 'cicek', x: 1040, y: 900, ozellik: { gerek: 2 } },
       { tip: 'zil', x: 1450, y: 570, ozellik: { zincir: 480 } },
       // yuva işaretleri: rampanın tepesinde sandığın durağı, yayın iki yanında yerde takozlar
       { tip: 'raf', x: 314, y: 112, aci: 2.1708, ozellik: { w: 56 } },

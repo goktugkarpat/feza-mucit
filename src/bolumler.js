@@ -6,7 +6,7 @@
   'use strict';
   var B = [
     {
-      no: 1, gosterYuva: true, yapisma: 150, ipucuSonra: 2, ad: 'Yuvarlan', konu: 'aşağı yuvarlanma',
+      no: 1, gosterYuva: true, yapisma: 150, ipucuSonra: 1, ad: 'Yuvarlan', konu: 'aşağı yuvarlanma',
       sabit: [
         { tip: 'rampa', x: 400, y: 330, aci: 0.32, ayna: 1 },
         { tip: 'top', x: 300, y: 250 },
@@ -46,7 +46,7 @@
       sesler: { giris: 'b3_giris', ogret: 'b3_ogret', ipucu: 'b3_ipucu', bitis: 'b3_bitis' }
     },
     {
-      no: 4, gosterYuva: false, yapisma: 110, ipucuSonra: 2, ad: 'Tahterevalli', konu: 'kaldıraç',
+      no: 4, gosterYuva: false, yapisma: 130, ipucuSonra: 2, ad: 'Tahterevalli', konu: 'kaldıraç',
       // 2 parça, yer gösterilmez: ağır top kısa rampadan düşer; ortadaki boşluğa rampa konunca top sağa uçar,
       // duvara çarpıp tahterevallinin sol ucuna iner; sağ uçtaki küçük top fırlar, zili çalar.
       sabit: [
@@ -70,7 +70,7 @@
       sesler: { giris: 'b4_giris', ogret: 'b4_ogret', ipucu: 'b4_ipucu', bitis: 'b4_bitis' }
     },
     {
-      no: 5, gosterYuva: false, yapisma: 110, ipucuSonra: 2, ad: 'Su', konu: 'devrilme ve su',
+      no: 5, gosterYuva: false, yapisma: 130, ipucuSonra: 2, ad: 'Su', konu: 'devrilme ve su',
       sabit: [
         { tip: 'rampa', x: 400, y: 300, aci: 0.32, ayna: 1 },
         { tip: 'top', x: 300, y: 215 },

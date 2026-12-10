@@ -4,7 +4,7 @@
    Dosya eklenince/değişince listeyi ve sürümü yenile (paket_swliste.py). */
 'use strict';
 const PREFIX = 'feza-mucit-';
-const CACHE = PREFIX + 'vb1a2c1f6bd';
+const CACHE = PREFIX + 'vc1c2adc69c';
 const DOSYALAR = [
   './',
   'index.html',
@@ -141,7 +141,10 @@ const DOSYALAR = [
   'sesler/ovgu_2.mp3',
   'sesler/ovgu_3.mp3',
   'sesler/ovgu_4.mp3',
-  'sesler/ovgu_5.mp3'
+  'sesler/ovgu_5.mp3',
+  'sesler/yardim_calistir.mp3',
+  'sesler/yardim_koy.mp3',
+  'sesler/yardim_yer.mp3'
 ];
 
 self.addEventListener('install', function (e) {

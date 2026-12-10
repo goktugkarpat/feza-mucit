@@ -213,14 +213,20 @@
               r: 11 + R() * 7, don: (R() - 0.5) * 10, faz: R() * TAU, om: 1.6 + R() * 0.8, renk: KONFETI_RENK[(R() * KONFETI_RENK.length) | 0] });
           }
           break;
-        case 'hoppala':   // komik puf bulutu + başın üstünde dönen yıldızcıklar
+        case 'hoppala':   // sevimli, yumuşak "hop!": pastel puf bulutçuğu + yavaşça yukarı süzülen pırıltılar (ceza/sersemlik hissi yok)
           var s = veri.r ? veri.r / 50 : 1;
-          for (i = 0; i < 7; i++) {
-            a = i / 7 * TAU + R() * 0.5; h = 40 + R() * 40;
-            ekleS({ tur: 'puf', x: x + Math.cos(a) * 18 * s, y: y + Math.sin(a) * 12 * s, vx: Math.cos(a) * h * s, vy: Math.sin(a) * h * 0.6 * s - 20,
-              surt: 2.2, r: (18 + R() * 12) * s, buyu: 0.9, om: 0.9 + R() * 0.3 });
+          ekleS({ tur: 'isima', x: x, y: y, r: 34 * s, om: 1.0, renk: 'rgb(255,232,190)' });
+          for (i = 0; i < 6; i++) {
+            a = i / 6 * TAU + R() * 0.5; h = 30 + R() * 30;
+            ekleS({ tur: 'puf', x: x + Math.cos(a) * 16 * s, y: y + Math.sin(a) * 10 * s, vx: Math.cos(a) * h * s, vy: Math.sin(a) * h * 0.5 * s - 25,
+              surt: 2.4, r: (15 + R() * 10) * s, buyu: 0.9, om: 0.9 + R() * 0.25 });
           }
-          ekleS({ tur: 'donenYildiz', x: x, y: y - 60 * s, r: 50 * s, om: 1.5, adet: 3, faz: R() * TAU });
+          var HOP_RENK = ['#fff2a0', '#ffd6f0', '#d6f1ff', '#e3fad6'];
+          for (i = 0; i < 6; i++) {
+            a = -Math.PI / 2 + (i - 2.5) * 0.42 + (R() - 0.5) * 0.2;
+            ekleS({ tur: 'pirilti', x: x + Math.cos(a) * 26 * s, y: y - 10 * s + Math.sin(a) * 14 * s, vx: Math.cos(a) * 60 * s, vy: -80 - R() * 50,
+              surt: 1.1, r: (15 + R() * 8) * s, don: (R() - 0.5) * 1.2, om: 1.0 + R() * 0.2, renk: HOP_RENK[i % HOP_RENK.length] });
+          }
           break;
         case 'ruzgar':   // pervane önü: yumuşak rüzgâr çizgileri + uçuşan yaprak/talaş (her kare çağrılabilir; kendi içinde seyreltilir)
           ruzgar(x, y, veri);
@@ -378,8 +384,8 @@
             a = u < 0.15 ? u / 0.15 : (1 - u) / 0.85; a = a * 0.95;
             r = o.r * (0.7 + 0.6 * easeOut(Math.min(1, u * 1.6)));
             ctx.globalAlpha = a;
-            ctx.fillStyle = '#b9aa98'; ctx.beginPath(); ctx.arc(o.x, o.y + r * 0.12, r, 0, TAU); ctx.fill();
-            ctx.fillStyle = '#f4ece0'; ctx.beginPath(); ctx.arc(o.x, o.y, r * 0.95, 0, TAU); ctx.fill();
+            ctx.fillStyle = '#ecd3b4'; ctx.beginPath(); ctx.arc(o.x, o.y + r * 0.12, r, 0, TAU); ctx.fill();
+            ctx.fillStyle = '#fff6ea'; ctx.beginPath(); ctx.arc(o.x, o.y, r * 0.95, 0, TAU); ctx.fill();
             ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(o.x - r * 0.3, o.y - r * 0.3, r * 0.35, 0, TAU); ctx.fill();
             break;
           case 'ruzgarCizgi':   // akan yumuşak dalgalı çizgi

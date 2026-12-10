@@ -45,6 +45,10 @@
   var simZ = 0;              // fizik saati (sn): yalnız fizik adımlarıyla ilerler (hiz'dan bağımsız aynı davranış için)
   var baslaZ = -99, zaman = 0, sonT = 0, birikim = 0, kareMs = 0;
   var kayitliIzler = {};
+  // 6. tur (5 yaş): sözsüz gösterim eli, boşta nazik yardım, yanlış dokunuşa karşı koruma (yalnız görünüş/ses; fizik ve oto aynen)
+  var sonDokunZ = -99, kurZ = -99;       // son dokunuş (zaman)
+  var yardim = { n: 0, son: -99, tur: null, yv: null, t: -1 };   // boşta yardım: en çok 2 kez/bölüm
+  var iptalOlay = false;     // pointercancel: parçayı eski yerine/tepsiye döndür
 
   // ---------- tuval ve kamera ----------
   function boyutla() {
@@ -182,6 +186,7 @@
     hepsiniKur();
     durum = 'kur'; hoppalaT = -1; kazandiT = -1; calisT = 0; baslaZ = zaman;
     oto = { faz: 0, t: 0, deneme: 0 };
+    yardim = { n: 0, son: -99, tur: null, yv: null, t: -1 };
     try { global.EFEKT && EFEKT.sifirla && EFEKT.sifirla(); } catch (e) { hata('EFEKT.sifirla', e); }
     OLAY.emit('bolumBasladi', { no: bolumNo });
     if (b && b.sesler) konus(b.sesler.giris);
@@ -211,7 +216,7 @@
   }
   function sifirla(sessiz) {
     if (durum === 'baslik' || durum === 'bitti') return;
-    durum = 'kur'; hoppalaT = -1; kazandiT = -1; calisT = 0;
+    durum = 'kur'; hoppalaT = -1; kazandiT = -1; calisT = 0; kurZ = zaman;
     parcalar.forEach(function (p) { p.durum = {}; });
     hepsiniKur();
     try { global.EFEKT && EFEKT.sifirla && EFEKT.sifirla(); } catch (e) { hata('EFEKT.sifirla', e); }
@@ -376,6 +381,7 @@
       if (B.oto && kazandiT > 2) sonraki();
     }
     if (B.oto) otoGuncelle(dt);
+    else { try { yardimGuncelle(dt); } catch (e) { hata('yardim', e); } }
     try { global.EFEKT && EFEKT.guncelle && EFEKT.guncelle(dt); } catch (e) { hata('EFEKT.guncelle', e); }
   }
   function otoGuncelle(dt) {
@@ -406,6 +412,126 @@
   function gorOtur(p, tur) { oturma = oturma.filter(function (o) { return o.p !== p; }); oturma.push({ p: p, t: 0, tur: tur }); }
   function oturmaBul(p) { for (var i = 0; i < oturma.length; i++) if (oturma[i].p === p) return oturma[i]; return null; }
   function fezaTepki(poz, sure) { fezaAn = { poz: poz, t: 0, sure: sure }; }
+
+  // ---------- 6. tur: sözsüz yardım (yalnız ?oto yokken; fizik/yapışma/kazanma aynen) ----------
+  function konusuyor() { try { return !!(global.SES && SES.konusuyor && SES.konusuyor()); } catch (e) { return false; } }
+  function siradakiYuva() {
+    if (!bolum) return null;
+    var L = bolum.yuvalar || [];
+    for (var i = 0; i < L.length; i++) if (!yuvaDolu(L[i]) && kalan(L[i].tip) > 0) return L[i];
+    return null;
+  }
+  function tepsiBos() { var L = tepsiListe(); for (var i = 0; i < L.length; i++) if (L[i].kalan > 0) return false; return L.length > 0; }
+  function konanVar() { for (var i = 0; i < parcalar.length; i++) if (!parcalar[i].sabit) return true; return false; }
+  function bostaSure() { return zaman - Math.max(baslaZ, sonDokunZ, yardim.son, kurZ); }
+  // çocuk ~15 sn hiçbir şeye dokunmazsa nazik yardım: Feza gösterir + parçanın yeri hafifçe parlar ya da Çalıştır'a dikkat; en çok 2 kez/bölüm
+  function yardimGuncelle(dt) {
+    if (yardim.t >= 0) { yardim.t += dt; if (yardim.t > 4.5) yardim.t = -1; }
+    if (durum !== 'kur' || !bolum || surukle || animler.length || ucanlar.length) return;
+    if (yardim.n >= 2 || bostaSure() < (yardim.n ? 30 : 15)) return;
+    var yv = siradakiYuva(), tur = yv ? 'yer' : (tepsiBos() ? 'calistir' : null);
+    if (!tur) return;
+    yardim.n++; yardim.son = zaman; yardim.tur = tur; yardim.yv = yv; yardim.t = 0;
+    fezaTepki('goster', 3.5);
+    if (!konusuyor()) konus(tur === 'calistir' ? 'yardim_calistir' : (konanVar() ? 'yardim_yer' : 'yardim_koy'));
+  }
+  function calistirNoktasi() {
+    var a = A();
+    try { if (a && typeof a.calistirNoktasi === 'function') { var n = a.calistirNoktasi(); if (n && isFinite(n.x)) return n; } } catch (e) { hata('calistirNoktasi', e); }
+    // arayüzün düzeniyle aynı hesap (arayuz.js › duzen)
+    var u = Math.max(1, ew / Math.max(1, global.innerWidth || ew)), th = tepsiH(), cr = th * 0.42;
+    return { x: ew - 14 * u - cr - 22 * u, y: eh - th + th * 0.53, r: cr };
+  }
+  // gösterim eli: tepsideki parçadan yuvaya (1–3) ya da sahneye doğru (yer gösterilmeyen bölümler) kayan yarı saydam parmak
+  function elVeri() {
+    if (B.oto || durum !== 'kur' || !bolum || surukle || ucanlar.length || animler.length || konanVar()) return null;
+    var hic = sonDokunZ < baslaZ;                  // bu bölümde henüz dokunmadı
+    var gec = hic ? ((+bolum.no || bolumNo) === 1 ? 1.6 : 5) : 9;
+    var t = zaman - Math.max(baslaZ, sonDokunZ) - gec;
+    if (t < 0) return null;
+    var DON = 3.4, tur = t % (3 * DON + 12);       // 3 kez göster, sonra 12 sn dinlen
+    if (tur >= 3 * DON) return null;
+    var yv = siradakiYuva(), a = A(); if (!yv || !a || !a.tepsiNoktasi) return null;
+    var tn = null; try { tn = a.tepsiNoktasi(yv.tip); } catch (e) { hata('tepsiNoktasi', e); }
+    if (!tn || !isFinite(tn.x)) return null;
+    var hx, hy;
+    if (gosterYuva()) { hx = K.ox + yv.x * K.s; hy = K.oy + yv.y * K.s; }
+    else { hx = tn.x + (K.ox + W0 * K.s * 0.5 - tn.x) * 0.5; hy = K.oy + H0 * K.s * 0.5; }
+    return { u: tur % DON, ilk: MF.clamp(t / 0.6, 0, 1), tip: yv.tip, x0: tn.x, y0: tn.y, x1: hx, y1: hy };
+  }
+  var elTuval = null, elTuvalR = 0;
+  function elResmi(r) {
+    r = Math.max(8, Math.round(r));
+    if (elTuval && elTuvalR === r) return elTuval;
+    var cv = document.createElement('canvas'); cv.width = Math.ceil(r * 1.6); cv.height = Math.ceil(r * 1.75);
+    var c = cv.getContext('2d'); c.translate(r * 0.55, r * 0.08);      // parmak ucu (0,0)
+    function yuv(x, y, w, h, rr) { c.beginPath(); c.moveTo(x + rr, y); c.arcTo(x + w, y, x + w, y + h, rr); c.arcTo(x + w, y + h, x, y + h, rr); c.arcTo(x, y + h, x, y, rr); c.arcTo(x, y, x + w, y, rr); c.closePath(); }
+    function sekiller(f) {
+      yuv(-0.14 * r, -0.02 * r, 0.28 * r, 0.8 * r, 0.14 * r); f();                    // işaret parmağı
+      yuv(-0.3 * r, 0.5 * r, 0.78 * r, 0.82 * r, 0.26 * r); f();                       // avuç
+      [0.2, 0.36, 0.5].forEach(function (k, i) { c.beginPath(); c.ellipse(k * r + 0.04 * r, 0.62 * r + i * 0.05 * r, 0.12 * r, 0.15 * r, 0, 0, Math.PI * 2); f(); });   // kıvrık parmaklar
+      c.beginPath(); c.ellipse(-0.3 * r, 0.82 * r, 0.11 * r, 0.24 * r, -0.5, 0, Math.PI * 2); f();   // başparmak
+    }
+    c.lineJoin = 'round'; c.strokeStyle = '#5a3418'; c.lineWidth = 0.11 * r;
+    sekiller(function () { c.stroke(); });
+    var g = c.createLinearGradient(-0.3 * r, 0, 0.5 * r, 1.3 * r); g.addColorStop(0, '#fff8ec'); g.addColorStop(1, '#f6d2b0');
+    c.fillStyle = g; sekiller(function () { c.fill(); });
+    c.fillStyle = 'rgba(255,255,255,0.7)'; c.beginPath(); c.ellipse(-0.04 * r, 0.12 * r, 0.04 * r, 0.1 * r, 0, 0, Math.PI * 2); c.fill();   // parmak ucu parıltısı
+    c.fillStyle = 'rgba(214,150,120,0.55)'; yuv(-0.09 * r, 0.03 * r, 0.18 * r, 0.14 * r, 0.07 * r); c.fill();                          // tırnak
+    elTuval = cv; elTuvalR = r; return cv;
+  }
+  function elCiz(c, x, y, r, alfa, bas) {
+    var im = elResmi(r);
+    c.save(); c.globalAlpha = alfa; c.translate(x, y); c.rotate(-0.32); var s = 1 - 0.1 * bas; c.scale(s, s);
+    c.drawImage(im, -r * 0.55, -r * 0.08); c.restore();
+  }
+  function halka(c, x, y, r, k, alfa) {   // yumuşak dokunuş halkası (k: 0..1 genişleme)
+    c.save(); c.strokeStyle = 'rgba(255,226,150,' + (alfa * (1 - k)).toFixed(3) + ')'; c.lineWidth = r * 0.16 * (1 - k) + 1;
+    c.beginPath(); c.arc(x, y, r * (0.35 + 0.65 * k), 0, Math.PI * 2); c.stroke(); c.restore();
+  }
+  function gosterimCiz(c) {
+    var e = elVeri(); if (!e) return;
+    var th = tepsiH(), r = th * 0.5, u = e.u, A0 = 0.82 * e.ilk;
+    var fa = MF.clamp(u / 0.4, 0, 1), git = MF.ease(MF.clamp((u - 0.8) / 1.5, 0, 1)), cik = MF.clamp((u - 2.4) / 0.5, 0, 1);
+    var bas = MF.clamp((u - 0.45) / 0.25, 0, 1) * (1 - cik);
+    var x = e.x0 + (e.x1 - e.x0) * git, y = e.y0 + (e.y1 - e.y0) * git - Math.sin(Math.PI * git) * th * 0.35;
+    var alfa = A0 * fa * (1 - cik);
+    if (u > 2.9) return;
+    if (bas > 0 && u < 0.95) halka(c, e.x0, e.y0, th * 0.45, MF.clamp((u - 0.5) / 0.45, 0, 1), A0);
+    // yarı saydam parça parmağın ucunda
+    if (u > 0.6) {
+      var T = tipOf(e.tip), pa = A0 * 0.6 * MF.clamp((u - 0.6) / 0.2, 0, 1) * (1 - MF.clamp((u - 2.45) / 0.4, 0, 1));
+      if (T && T.ikon && pa > 0.01) { c.save(); c.globalAlpha = pa; try { T.ikon(c, x, y - th * 0.05, th * 0.3, zaman); } catch (er) { hata('ikon', er); } c.restore(); }
+      if (cik > 0 && cik < 1) halka(c, e.x1, e.y1, th * 0.5, cik, A0 * 0.8);
+    }
+    elCiz(c, x + r * 0.08, y + r * 0.12 - r * 0.25 * cik, r, alfa, bas);
+  }
+  // boşta yardım: parçanın yerinde hafif parıltı (sahne uzayı)
+  function yardimSahneCiz(c) {
+    if (yardim.t < 0 || yardim.tur !== 'yer' || !yardim.yv || durum !== 'kur' || yuvaDolu(yardim.yv)) return;
+    var t = yardim.t, zarf = MF.clamp(t / 0.6, 0, 1) * MF.clamp((4.5 - t) / 1, 0, 1), yv = yardim.yv;
+    var T = tipOf(yv.tip), R = Math.max(90, Math.min(200, ((T && T.boy && Math.max(T.boy.w, T.boy.h)) || 160) * 0.62));
+    var nab = 0.75 + 0.25 * Math.sin(t * 4);
+    c.save();
+    var g = c.createRadialGradient(yv.x, yv.y, 0, yv.x, yv.y, R);
+    g.addColorStop(0, 'rgba(255,236,160,' + (0.55 * zarf * nab).toFixed(3) + ')'); g.addColorStop(0.55, 'rgba(255,214,110,' + (0.2 * zarf * nab).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,200,90,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(yv.x, yv.y, R, 0, Math.PI * 2); c.fill();
+    for (var i = 0; i < 5; i++) {               // küçük yıldızcıklar (tohumlu, titremesiz)
+      var a = i * 1.2566 + t * 0.6, rr = R * (0.55 + 0.12 * Math.sin(t * 2 + i)), sx = yv.x + Math.cos(a) * rr, sy = yv.y + Math.sin(a) * rr * 0.7, ys = 9 * (0.6 + 0.4 * Math.sin(t * 5 + i * 2));
+      c.globalAlpha = 0.8 * zarf; c.fillStyle = '#fff3c4';
+      c.beginPath(); c.moveTo(sx, sy - ys); c.quadraticCurveTo(sx, sy, sx + ys, sy); c.quadraticCurveTo(sx, sy, sx, sy + ys); c.quadraticCurveTo(sx, sy, sx - ys, sy); c.quadraticCurveTo(sx, sy, sx, sy - ys); c.fill();
+    }
+    c.restore();
+  }
+  // boşta yardım: her şey yerindeyse Çalıştır düğmesine dikkat (halkalar + dokunan el), ekran uzayı
+  function yardimEkranCiz(c) {
+    if (yardim.t < 0 || yardim.tur !== 'calistir' || durum !== 'kur') return;
+    var n = calistirNoktasi(); if (!n) return;
+    var t = yardim.t, zarf = MF.clamp(t / 0.5, 0, 1) * MF.clamp((4.5 - t) / 0.8, 0, 1), r = n.r || tepsiH() * 0.42;
+    for (var i = 0; i < 2; i++) halka(c, n.x, n.y, r * 1.7, ((t * 0.8) + i * 0.5) % 1, 0.9 * zarf);
+    var u = (t * 0.9) % 1, bas = u < 0.5 ? Math.sin(Math.PI * u / 0.5) : 0;
+    elCiz(c, n.x + r * 0.25, n.y + r * 0.2 + r * 0.25 * (1 - bas), tepsiH() * 0.5, 0.8 * zarf, bas);
+  }
   // yuvaya yaklaşınca parçanın yuvaya doğru hafifçe çekilmesi (yalnız görünüş; yapışma kuralı p.x/p.y ile aynen)
   function cekilme(p) {
     var yv = enYakinYuva(p); if (!yv) return { x: 0, y: 0, yv: null, k: 0 };
@@ -449,7 +575,7 @@
     (bolum.yuvalar || []).forEach(function (yv) { if (!ilk && yv.tip === tip) ilk = yv; });
     var p = yeniParca({ tip: tip, x: s.x, y: Math.min(s.y, H0 - 60), aci: ilk ? ilk.aci : 0, ayna: ilk ? ilk.ayna : 1 }, false);
     parcalar.push(p); parcaKur(p);
-    surukle = { p: p, id: id, dx: 0, dy: -30, yeni: true };
+    surukle = { p: p, id: id, dx: 0, dy: -30, yeni: true, t0: zaman, sx0: x, sy0: y };
     sesCal('al');
     OLAY.emit('parcaAlindi', { p: p });
     return true;
@@ -478,7 +604,7 @@
     basIz = { p: p, id: id, x: x, y: y, t: zaman, hareket: false };
     if (!p.sabit) {
       animler = animler.filter(function (an) { if (an.p === p) { p.x = an.x1; p.y = an.y1; p.aci = an.a1; p.ayna = an.ayna; } return an.p !== p; });
-      surukle = { p: p, id: id, dx: p.x - s.x, dy: p.y - s.y, yeni: false }; oturma = oturma.filter(function (o) { return o.p !== p; });
+      surukle = { p: p, id: id, dx: p.x - s.x, dy: p.y - s.y, yeni: false, orj: { x: p.x, y: p.y, aci: p.aci, ayna: p.ayna, yuva: p.yuva, eskiYuva: p.eskiYuva } }; oturma = oturma.filter(function (o) { return o.p !== p; });
     }
   }
   function tasi(x, y, id) {
@@ -508,10 +634,21 @@
       } else sesCal('tik', 0.5);
       return;
     }
-    basIz = null;
+    var iz0 = basIz; basIz = null;
     if (!surukle || (surukle.id !== id && !zorla)) return;
-    p = surukle.p; surukle = null;
-    if (!zorla && x != null && tepsideMi(x, y)) {
+    p = surukle.p;
+    var iptal = iptalOlay && !zorla;
+    // yanlış dokunuş: yerindeki parçaya dokunup parmak hafifçe kayınca/hemen bırakınca parça eski yerinde kalsın
+    if (!zorla && !surukle.yeni && surukle.orj && (iptal || (iz0 && iz0.p === p && x != null && zaman - iz0.t < 0.35 && Math.hypot(x - iz0.x, y - iz0.y) < 40 * dpr))) {
+      var o0 = surukle.orj; surukle = null;
+      p.x = o0.x; p.y = o0.y; p.aci = o0.aci; p.ayna = o0.ayna; p.yuva = o0.yuva; p.eskiYuva = o0.eskiYuva;
+      yenidenKur(p); gorOtur(p, 'tik'); sesCal('tik', 0.3);
+      return;
+    }
+    // tepsiden yeni çıkan parça: hemen bırakılır ya da parmak tepsinin hemen üstünde kalırsa tepsiye geri döner (kaybolmaz)
+    var geriDon = !zorla && surukle.yeni && x != null && (iptal || (zaman - (surukle.t0 || 0) < 0.3 && Math.hypot(x - surukle.sx0, y - surukle.sy0) < 48 * dpr));
+    surukle = null;
+    if (!zorla && x != null && (geriDon || tepsideMi(x, y))) {
       var tn = null, a = A();
       try { if (a && a.tepsiNoktasi) tn = a.tepsiNoktasi(p.tip); } catch (e) { hata('tepsiNoktasi', e); }
       var hs = tn ? ekranSahne(tn.x, tn.y) : ekranSahne(x, y);
@@ -525,8 +662,50 @@
       var ck = cekilme(p);
       animler.push({ p: p, t: 0, x0: p.x + ck.x, y0: p.y + ck.y, k0: kaldirK, a0: p.aci || 0, x1: yv.x, y1: yv.y, a1: yv.aci || 0, ayna: yv.ayna === -1 ? -1 : 1 });
       sesCal('yapis'); efekt('yapis', yv.x, yv.y);
-    } else { cakismaCoz(p); gorOtur(p, 'koy'); sesCal('birak'); efekt('toz', p.x, p.y + 20, { guc: 0.3 }); }
+    } else {
+      var kay = sabitCakisma(p);
+      if (kay === 'tepsi') { tepsiyeUc(p); return; }
+      if (kay) { animler.push({ p: p, t: 0, x0: p.x, y0: p.y, k0: kaldirK, a0: p.aci || 0, x1: kay.x, y1: kay.y, a1: p.aci || 0, ayna: p.ayna }); sesCal('birak'); }
+      else { cakismaCoz(p); gorOtur(p, 'koy'); sesCal('birak'); efekt('toz', p.x, p.y + 20, { guc: 0.3 }); }
+    }
     OLAY.emit('parcaBirakildi', { p: p, yuva: yv || null });
+  }
+  function tepsiyeUc(p) {
+    var tn = null, a = A();
+    try { if (a && a.tepsiNoktasi) tn = a.tepsiNoktasi(p.tip); } catch (e) { hata('tepsiNoktasi', e); }
+    var hs = tn ? ekranSahne(tn.x, tn.y) : { x: p.x, y: H0 + 80 };
+    ucanlar.push({ p: p, t: 0, x0: p.x, y0: p.y, x1: hs.x, y1: hs.y, k0: kaldirK });
+    sesCal('birak', 0.6);
+  }
+  // serbest bırakılan SABİT parça (yay, rampa, raf…) başka bir nesnenin içine gömülüyse en yakın boş yere kaysın; yer yoksa tepsiye uçsun.
+  // Yalnız elle bırakmada (oto/yerlestir kullanmaz); yuvaya yapışma kuralı aynen.
+  function sabitCakisma(p) {
+    if (!M || !dunya || !M.Query) return null;
+    try {
+      var gv = p.govdeler || [];
+      if (!gv.length || gv.some(function (g) { return !g.isStatic; })) return null;
+      var digerleri = M.Composite.allBodies(dunya).filter(function (g) { return g.parca !== p && !g.isSensor && g.label !== 'sinir'; });
+      function gomulu() {
+        for (var i = 0; i < p.govdeler.length; i++) {
+          var L = M.Query.collides(p.govdeler[i], digerleri);
+          for (var j = 0; j < L.length; j++) if ((L[j].depth || 0) > 10) return true;
+        }
+        return false;
+      }
+      if (!gomulu()) return null;
+      var x0 = p.x, y0 = p.y, bul = null;
+      for (var r = 25; r <= 225 && !bul; r += 25) {
+        for (var k = 0; k < 16 && !bul; k++) {
+          var a = -Math.PI / 2 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * Math.PI / 8;   // önce yukarı, sonra yanlara
+          var nx = x0 + Math.cos(a) * r, ny = y0 + Math.sin(a) * r;
+          if (nx < 40 || nx > W0 - 40 || ny < 40 || ny > H0 - 10) continue;
+          p.x = nx; p.y = ny; yenidenKur(p);
+          if (!gomulu()) bul = { x: nx, y: ny };
+        }
+      }
+      p.x = x0; p.y = y0; yenidenKur(p);
+      return bul || 'tepsi';
+    } catch (e) { hata('sabitCakisma', e); return null; }
   }
   // serbest bırakılan dinamik parça başka gövdenin içine girdiyse yukarı it (çalışınca fırlamasın)
   function cakismaCoz(p) {
@@ -574,6 +753,7 @@
       var n = nokta(e), id = e.pointerId;
       if (tur === 'bas') basili[id] = 1;
       else if (!basili[id]) return;
+      sonDokunZ = zaman; if (yardim.t >= 0 && tur === 'bas') yardim.t = -1;
       if (tur === 'birak') delete basili[id];
       if (tur === 'bas') { try { global.SES && SES.ac && SES.ac(); } catch (x) {} }
       var surukBenim = surukle && surukle.id === id;
@@ -593,7 +773,7 @@
   tuval.addEventListener('pointerdown', function (e) { try { tuval.setPointerCapture && tuval.setPointerCapture(e.pointerId); } catch (x) {} dokunOlay('bas', e); });
   tuval.addEventListener('pointermove', function (e) { dokunOlay('surukle', e); });
   tuval.addEventListener('pointerup', function (e) { dokunOlay('birak', e); });
-  tuval.addEventListener('pointercancel', function (e) { dokunOlay('birak', e); });
+  tuval.addEventListener('pointercancel', function (e) { iptalOlay = true; try { dokunOlay('birak', e); } finally { iptalOlay = false; } });
   global.addEventListener('keydown', function (e) {
     try {
       if (e.key === ' ' || e.key === 'Enter') { if (durum === 'kur') calistir(); else if (durum === 'calis') sifirla(); else if (durum === 'kazandi') sonraki(); else if (durum === 'baslik') bolumBasla(ilkCozulmemis()); }
@@ -669,6 +849,7 @@
       ipucuHayalet.forEach(function (h, i) { if (!yuvaDolu(ipucu[i])) parcaCiz(c, h); });
       c.restore();
     }
+    try { yardimSahneCiz(c); } catch (e) { hata('yardimSahneCiz', e); }
     // sürüklenen parçanın yuva gölgesi
     if (surukle && durum === 'kur' && (!basIz || basIz.hareket)) {
       var sp = surukle.p, ckG = cekilme(sp), yv = ckG.yv;
@@ -717,6 +898,7 @@
     if (a && a.ciz) { try { a.ciz(c, ew, eh, d, zaman); } catch (e) { hata('ARAYUZ.ciz', e); } }
     else yedekArayuz(c);
     c.setTransform(1, 0, 0, 1, 0, 0);
+    if (!B.oto) { try { gosterimCiz(c); yardimEkranCiz(c); } catch (e) { hata('gosterim', e); } c.setTransform(1, 0, 0, 1, 0, 0); }
   }
   // yalnız görünüş: yuvaya giderken kalkıştan inme, oturunca küçük 'tık' sekmesi, serbest bırakınca yumuşak yerleşme
   function gorOlcek(p) {
@@ -765,7 +947,7 @@
   // ---------- dışa açık ----------
   O.bilgi = function () {
     return { durum: durum, bolum: bolumNo, deneme: deneme, kazanilan: kazanilan.slice(), hatalar: (MF.hatalar || []).slice(), kareMs: Math.round(kareMs * 100) / 100,
-      parca: parcalar.length, govde: (M && dunya) ? M.Composite.allBodies(dunya).length : 0, calisT: Math.round(calisT * 10) / 10, ipucu: !!ipucu, bolumSayisi: (bolumler() || []).length, gosterYuva: gosterYuva(), otoAtlanan: otoAtlanan.slice() };
+      parca: parcalar.length, govde: (M && dunya) ? M.Composite.allBodies(dunya).length : 0, calisT: Math.round(calisT * 10) / 10, ipucu: !!ipucu, bolumSayisi: (bolumler() || []).length, gosterYuva: gosterYuva(), otoAtlanan: otoAtlanan.slice(), el: !!elVeri(), yardim: yardim.n };
   };
   O.durum = function () { return durum; };
   O.durumVerisi = durumVerisi;

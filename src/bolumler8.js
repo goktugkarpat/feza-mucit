@@ -15,7 +15,7 @@
       { tip: 'raf', x: 760, y: 420, aci: 0, ozellik: { w: 240 } },
       { tip: 'raf', x: 1330, y: 420, aci: 0, ozellik: { w: 260 } },
       { tip: 'raf', x: 1280, y: 299, aci: 0, ozellik: { w: 200 } },
-      { tip: 'balon', x: 1280, y: 350 },
+      { tip: 'balon', x: 1280, y: 350, ozellik: { ip: 16 } },
       { tip: 'yildiz_kavanoz', x: 1475, y: 110, ozellik: { ters: true } }
     ],
     tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'bant', adet: 1 }],

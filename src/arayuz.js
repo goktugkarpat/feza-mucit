@@ -632,6 +632,8 @@
       if (o.durum !== ic.onceki) {
         if (o.durum === 'kazandi' && z - ic.kazT > 3) ic.kazT = z;
         if (o.durum === 'bitti') ic.bitT = z;
+        if (o.durum === 'calis') ic.calisT = z;
+        if (o.durum !== 'kur' && o.durum !== 'calis') ic.tut = null;
         ic.onceki = o.durum;
       }
       hedefler = []; hedefZaman = z;
@@ -643,14 +645,54 @@
       calistirCiz(ctx, L, o, z);
       // ev düğmesi
       var e = L.ev;
-      atolyeDugme(ctx, e.x, e.y, e.r, 'ahsap', basmaP('ev', z), gEv, 0.1);
-      hedefEkle('ev', e.x, e.y, e.r * 1.15, function () { ic.ekran = 'secim'; komut('ev'); });
+      evCiz(ctx, e, o, z);
       hoppalaCiz(ctx, ew, eh, L, z, o);
       if (o.durum === 'kazandi') kazanmaCiz(ctx, ew, eh, L, o, z);
       if (o.durum === 'bitti') bittiCiz(ctx, ew, eh, L, o, z);
       ctx.restore();
     } catch (e) { hata('ciz', e); try { ctx.restore(); } catch (x) { } }
   };
+
+  // Ev: tepside kullanılmış parça varsa (emek) kısa basılı tutma ister; basınca pirinç halka dolar, dolunca eve döner.
+  // Kısa dokunuşta halka biraz dolar ve geri iner (yazı yok). Emek yoksa tek dokunuş yeter.
+  var TUT_SN = 0.6;
+  function emekVar(o) {
+    if (o.durum !== 'kur' && o.durum !== 'calis') return false;
+    for (var i = 0; i < o.tepsi.length; i++) { var t = o.tepsi[i]; if (t.toplam != null && t.kalan < t.toplam) return true; }
+    return false;
+  }
+  function evCiz(ctx, e, o, z) {
+    var tut = ic.tut && ic.tut.ad === 'ev' ? ic.tut : null, dol = 0;
+    if (tut) {
+      dol = clamp((z - tut.t0) / TUT_SN, 0, 1);
+      if (dol >= 1) { ic.tut = null; ic.tutGeri = null; ses('tik'); ic.ekran = 'secim'; komut('ev'); return; }
+    } else if (ic.tutGeri) {
+      var gt = z - ic.tutGeri.t; dol = ic.tutGeri.p * (1 - ease(gt / 0.3));
+      if (gt > 0.3) { ic.tutGeri = null; dol = 0; }
+    }
+    var p = tut ? 1 : basmaP('ev', z);
+    atolyeDugme(ctx, e.x, e.y, e.r, 'ahsap', p, gEv, 0.1);
+    if (dol > 0.001) {
+      var rr = e.r * 1.14, a0 = -PI / 2;
+      ctx.save(); ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(30,14,2,0.45)'; ctx.lineWidth = e.r * 0.2;
+      ctx.beginPath(); ctx.arc(e.x, e.y, rr, 0, TAU); ctx.stroke();
+      var hg = ctx.createLinearGradient(e.x, e.y - rr, e.x, e.y + rr);
+      hg.addColorStop(0, '#fff1b8'); hg.addColorStop(1, '#e0a43a');
+      ctx.strokeStyle = hg; ctx.lineWidth = e.r * 0.15;
+      ctx.beginPath(); ctx.arc(e.x, e.y, rr, a0, a0 + TAU * dol); ctx.stroke();
+      ctx.restore();
+    }
+    var korumali = emekVar(o);
+    hedefEkle('ev', e.x, e.y, e.r * 1.15, function (x, y, id) {
+      if (!korumali) { ic.ekran = 'secim'; komut('ev'); return; }
+      ic.tut = { ad: 'ev', id: id, t0: simdi(), x: x, y: y, r: e.r }; ic.tutGeri = null; ses('tik');
+    });
+  }
+  function tutBirak(id) {
+    var t = ic.tut; if (!t || t.id !== id) return;
+    ic.tutGeri = { t: simdi(), p: clamp((simdi() - t.t0) / TUT_SN, 0, 1) }; ic.tut = null;
+  }
 
   function tepsiCiz(ctx, ew, eh, L, o, z, ipTip) {
     var c = tepsiTuvali(ew, eh, L);
@@ -711,20 +753,33 @@
     ctx.fillStyle = kg; ctx.beginPath(); ctx.arc(x, y, r * 1.25, 0, TAU); ctx.fill();
     ctx.restore();
     if (!calis) {
-      var nab = 1 + 0.045 * Math.sin(z * 4.2);
-      // yumuşak dalga halkası
-      var f = (z * 0.7) % 1;
-      ctx.save(); ctx.strokeStyle = 'rgba(255,214,120,' + (0.5 * (1 - f)) + ')'; ctx.lineWidth = r * 0.12 * (1 - f) + 1;
-      ctx.beginPath(); ctx.arc(x, y, r * (1 + f * 0.35), 0, TAU); ctx.stroke(); ctx.restore();
-      disli(ctx, x - r * 0.8, y - r * 0.66, r * 0.4, 10, z * 0.8, '#c9962e');
+      // bütün parçalar konunca (tepsi boş, parmakta parça yok) düğme yavaşça nefes alır + sıcak hale; yanıp sönme yok
+      var hazir = o.tepsi.length > 0 && !o.surukTip && o.tepsi.every(function (t) { return t.kalan <= 0; });
+      if (hazir && !ic.hazirT) ic.hazirT = z; else if (!hazir) ic.hazirT = 0;
+      var hg = hazir ? ease((z - ic.hazirT) / 0.8) : 0;
+      var nf = 0.5 - 0.5 * Math.cos((z - (ic.hazirT || 0)) * 2.3);   // 0..1, ~2.7 sn
+      var nab = 1 + hg * 0.075 * nf;
+      if (hg > 0) {
+        ctx.save();
+        var hr = r * (1.5 + 0.14 * nf);
+        var hl = ctx.createRadialGradient(x, y, r * 0.95, x, y, hr);
+        hl.addColorStop(0, 'rgba(255,230,150,' + (hg * (0.5 + 0.3 * nf)) + ')'); hl.addColorStop(1, 'rgba(255,214,120,0)');
+        ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(x, y, hr, 0, TAU); ctx.fill();
+        ctx.restore();
+      }
+      disli(ctx, x - r * 0.8, y - r * 0.66, r * 0.4, 10, z * (0.4 + 0.6 * hg), '#c9962e');
       ctx.save(); ctx.translate(x, y); ctx.scale(nab, nab); ctx.translate(-x, -y);
       atolyeDugme(ctx, x, y, r, 'yesil', basmaP('calistir', z), gUcgen, -z * 0.8 * 10 / 18);
       ctx.restore();
       hedefEkle('calistir', x, y, r * 1.12, function () { ses('calistir'); komut('calistir'); });
     } else {
       disli(ctx, x - r * 0.8, y - r * 0.66, r * 0.4, 10, z * 3, '#c9962e');
+      // Çalıştır'a iki kez basan parmak makineyi hemen durdurmasın: durdur düğmesi 1.2 sn sonra yavaşça belirir
+      var ct = z - (ic.calisT || 0), gor = ease((ct - 0.5) / 0.7);
+      ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * gor;
       atolyeDugme(ctx, x, y, r * 0.92, 'bakir', basmaP('sifirla', z), gDondur, -z * 3 * 10 / 18);
-      hedefEkle('sifirla', x, y, r * 1.1, function () { ses('tik'); komut('sifirla'); });
+      ctx.restore();
+      if (ct > 1.2) hedefEkle('sifirla', x, y, r * 1.1, function () { ses('tik'); komut('sifirla'); });
     }
   }
 
@@ -788,8 +843,9 @@
     var gor = ease((t - 0.35) / 0.4);
     if (gor <= 0) return;
     var B = global.BOLUMLER, sonMu = !(B && o.bolum < B.length);
-    var nr = L.cr, nx = L.cx, ny = L.cy;
-    var tr = Math.max(37 * L.u, L.cr * 0.74), tx = nx - nr - tr - 26 * L.u, ty = ny + (nr - tr) * 0.25;
+    var nr = L.cr * 1.06, nx = L.cx, ny = L.cy;
+    var tr = Math.max(37 * L.u, L.cr * 0.62), tx = nx - nr - tr - 30 * L.u, ty = ny + (nr - tr) * 0.3;
+    var gorT = ease((t - 1.0) / 0.5);   // tekrar düğmesi biraz sonra, sakin gelir
     ctx.save(); ctx.globalAlpha = gor;
     // pirinç plaka (iki düğmenin oturduğu yuva)
     var px = tx - tr - 14 * L.u, pw = nx + nr + 14 * L.u - px, py = ny - nr - 6 * L.u, ph = nr * 2 + 12 * L.u;
@@ -798,17 +854,24 @@
     ctx.strokeStyle = 'rgba(214,170,80,0.7)'; ctx.lineWidth = 2 * L.u; ctx.stroke();
     // tekrar (bakır), ileri (yeşil, nefes alır)
     var dy = (1 - gor) * 30 * L.u;
-    atolyeDugme(ctx, tx, ty + dy, tr, 'bakir', basmaP('tekrar', z), gDondur, 0.2);
-    var nab = 1 + 0.04 * Math.sin(z * 4.2);
-    var f = (z * 0.7) % 1;
-    ctx.save(); ctx.strokeStyle = 'rgba(255,214,120,' + (0.5 * (1 - f)) + ')'; ctx.lineWidth = nr * 0.1 * (1 - f) + 1;
-    ctx.beginPath(); ctx.arc(nx, ny + dy, nr * (1 + f * 0.3), 0, TAU); ctx.stroke(); ctx.restore();
+    if (gorT > 0) {
+      ctx.save(); ctx.globalAlpha = gor * gorT * 0.85;
+      atolyeDugme(ctx, tx, ty + (1 - gorT) * 20 * L.u, tr, 'bakir', basmaP('tekrar', z), gDondur, 0.2);
+      ctx.restore();
+    }
+    // ileri: büyük, yeşil, sıcak hale ile yavaşça nefes alır; ok hafifçe ileri dürter
+    var nf = 0.5 - 0.5 * Math.cos(z * 2.6), nab = 1 + 0.07 * nf;
+    var hr = nr * (1.55 + 0.15 * nf);
+    var hl = ctx.createRadialGradient(nx, ny + dy, nr * 0.95, nx, ny + dy, hr);
+    hl.addColorStop(0, 'rgba(255,234,155,' + (0.6 + 0.3 * nf) + ')'); hl.addColorStop(1, 'rgba(255,214,120,0)');
+    ctx.fillStyle = hl; ctx.beginPath(); ctx.arc(nx, ny + dy, hr, 0, TAU); ctx.fill();
     ctx.save(); ctx.translate(nx, ny + dy); ctx.scale(nab, nab); ctx.translate(-nx, -(ny + dy));
-    atolyeDugme(ctx, nx, ny + dy, nr, sonMu ? 'ahsap' : 'yesil', basmaP('sonraki', z), sonMu ? gEv : gOk, z * 0.3);
+    var okF = sonMu ? gEv : function (c, x, y, k) { gOk(c, x + k * 0.1 * Math.max(0, Math.sin(z * 2.6 - 0.6)), y, k); };
+    atolyeDugme(ctx, nx, ny + dy, nr, 'yesil', basmaP('sonraki', z), okF, z * 0.3);
     ctx.restore();
     ctx.restore();
+    if (gor > 0.4 && gorT > 0.4) hedefEkle('tekrar', tx, ty, tr * 1.1, function () { ses('tik'); komut('tekrar'); });
     if (gor > 0.4) {
-      hedefEkle('tekrar', tx, ty, tr * 1.1, function () { ses('tik'); komut('tekrar'); });
       hedefEkle('sonraki', nx, ny, nr * 1.12, function () { ses('tik'); if (sonMu) { ic.ekran = 'secim'; komut('ev'); } else komut('sonraki'); });
     }
   }
@@ -1176,6 +1239,10 @@
         if (ic.tepsiAlan && y >= ic.tepsiAlan.y) { yutulan[id] = true; return true; }
         if (bi && (bi.durum === 'kazandi' || bi.durum === 'bitti')) { yutulan[id] = true; return true; }
         return false;
+      }
+      if (ic.tut && ic.tut.id === id) {
+        if (tur === 'birak') tutBirak(id);
+        else if (tur === 'surukle') { var dx = x - ic.tut.x, dy = y - ic.tut.y; if (dx * dx + dy * dy > ic.tut.r * ic.tut.r * 2.6) tutBirak(id); }
       }
       if (yutulan[id]) { if (tur === 'birak') delete yutulan[id]; return true; }
       return false;

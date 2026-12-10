@@ -1070,6 +1070,25 @@
   // yükselme hızı hedefi ozellik.guc (3.2). Üstünde ağır şey varsa kaldıramaz. Pano üst kenarına (y = r+8) ya da
   // ozellik.tavan'a varınca durur. p.x,p.y = balon ortası; ip ~90 birim aşağı sarkar. Zile değince çalar.
   var BL_R = 40;
+  // balon ipi için: ipin altındaki ilk sabit gövdenin üst yüzeyine kadar olan boy (önbellekli; yalnız çizim)
+  var sonDunya = null;
+  function ipSiniri(p, x, y0, L) {
+    try {
+      if (!sonDunya || L <= 0 || !p.govdeler || !p.govdeler.length) return L;
+      var d = p.durum || (p.durum = {}), key = Math.round(x / 2) + ',' + Math.round(y0 / 2) + ',' + Math.round(L);
+      if (d.ipKey === key && d.ipDunya === sonDunya) return d.ipVal;
+      var tum = M.Composite.allBodies(sonDunya), sb = [];
+      for (var i = 0; i < tum.length; i++) {
+        var b = tum[i]; if (!b.isStatic || b.isSensor || b.parca === p) continue;
+        var bb = b.bounds; if (bb.max.x < x - 2 || bb.min.x > x + 2 || bb.max.y < y0 || bb.min.y > y0 + L) continue;
+        sb.push(b);
+      }
+      var s = L;
+      if (sb.length) for (var t = 2; t <= L; t += 3) { if (M.Query.point(sb, { x: x, y: y0 + t }).length) { s = Math.max(0, t - 3); break; } }
+      d.ipKey = key; d.ipDunya = sonDunya; d.ipVal = s;
+      return s;
+    } catch (e) { hata(e); return L; }
+  }
   var BL_RENK = ['#e8452c', '#2f86d6', '#f2b51f', '#3fae5a', '#9b59d0'];
   T.balon = {
     ad: 'balon', tepsi: true, donebilir: false, boy: { w: 90, h: 150 },
@@ -1078,6 +1097,7 @@
       var g = M.Bodies.circle(p.x, p.y, r, { density: 0.00035, friction: 0.02, frictionStatic: 0.05, frictionAir: 0.012, restitution: 0.35, slop: 0.02, label: 'balon' });
       g.balon = true;
       govdeEkle(p, dunya, [g]);
+      if (dunya) sonDunya = dunya;
       p.durum.ip = 0;
     },
     guncelle: function (p, dt, dunya) {
@@ -1104,8 +1124,15 @@
       // ip (sallanan kıvrım)
       var x0 = k.x, y0 = k.y + r + 8;
       ipL = Math.min(ipL, Math.max(0, 998 - y0 - Math.min(0, vy) * 2)); // ip zeminin içine sarkmasın (zemin y=1000)
+      var ipS = ipSiniri(p, x0, y0, ipL), ipYat = 0; // ip, altındaki sabit tahtanın içinden geçmesin (yalnız çizim)
+      if (ipS < ipL) { ipYat = Math.min(26, (ipL - ipS) * 0.6); ipL = ipS; sal *= Math.min(1, ipL / 60); }
       c.save(); c.lineCap = 'round';
-      c.beginPath(); c.moveTo(x0, y0); c.bezierCurveTo(x0 + sal, y0 + ipL * 0.35, x0 - sal, y0 + ipL * 0.65, x0 + sal * 0.6 - vx * 3, y0 + ipL + Math.min(0, vy) * 2);
+      c.beginPath(); c.moveTo(x0, y0);
+      if (ipYat > 0) { // kısa ip: tahtanın üstüne değip yana yatar
+        var ys = y0 + ipL, yon = (hashId(p.id) % 2) ? 1 : -1;
+        c.bezierCurveTo(x0 + sal, y0 + ipL * 0.4, x0 - sal * 0.5, ys - 4, x0 + yon * 6, ys);
+        c.quadraticCurveTo(x0 + yon * (6 + ipYat * 0.5), ys + 1, x0 + yon * (6 + ipYat), ys - 3);
+      } else c.bezierCurveTo(x0 + sal, y0 + ipL * 0.35, x0 - sal, y0 + ipL * 0.65, x0 + sal * 0.6 - vx * 3, y0 + ipL + Math.min(0, vy) * 2);
       c.lineWidth = 4.5; c.strokeStyle = KONTUR; c.stroke(); c.lineWidth = 2; c.strokeStyle = '#f6e7c8'; c.stroke();
       c.restore();
       // parlama halesi (tavana ulaşınca)
@@ -1241,6 +1268,22 @@
     ciz: function (c, p) {
       var z = simdi(), d = p.durum || {}, ters = !!(p.ozellik && p.ozellik.ters), tm = d.tamam ? z - d.tamamZ : -1;
       var yan = tm >= 0 ? Math.min(1, tm * 1.5) : 0;
+      // ters (tavana asılı): pano üst kenarından inen pirinç askı + iki kısa zincir (yalnız çizim)
+      var kvUst = p.y - KV_H / 2;
+      if (ters && kvUst > 6) {
+        c.save();
+        yuvarlakDik(c, p.x - 52, -4, 104, 12, 5); c.fillStyle = pirincDolgu(c, p.x - 52, -4, p.x + 52, 8); c.fill(); c.lineWidth = 3; c.strokeStyle = KONTUR; c.stroke();
+        vida(c, p.x - 40, 2, 3.2); vida(c, p.x + 40, 2, 3.2);
+        [-1, 1].forEach(function (sg) {
+          var zx = p.x + sg * 26;
+          for (var hz = 6, n = 0; hz < kvUst + 4; hz += 12, n++) {
+            c.beginPath();
+            if (n % 2 === 0) c.ellipse(zx, hz + 6, 4, 7, 0, 0, Math.PI * 2); else c.ellipse(zx, hz + 6, 2, 7, 0, 0, Math.PI * 2);
+            c.lineWidth = 4.5; c.strokeStyle = KONTUR; c.stroke(); c.lineWidth = 2.2; c.strokeStyle = '#d9a845'; c.stroke();
+          }
+        });
+        c.restore();
+      }
       c.save(); c.translate(p.x, p.y);
       if (ters) {
         c.scale(1, -1); // ağzı aşağıda
@@ -1283,6 +1326,10 @@
       if (ters) c.scale(1, -1);
       yildiz(c, 0, 0, 11);
       c.restore();
+      if (ters && kvUst > 6) { // tabana (yukarıda) pirinç kelepçe: zincirler buraya bağlı
+        yuvarlakDik(c, x0 + 14, yb - 8, KV_W - 28, 12, 5); c.fillStyle = pirincDolgu(c, x0, yb - 8, -x0, yb + 4); c.fill(); c.lineWidth = 3; c.strokeStyle = KONTUR; c.stroke();
+        [-1, 1].forEach(function (sg) { c.beginPath(); c.arc(sg * 26, yb + 5, 5, 0, Math.PI * 2); c.lineWidth = 4.5; c.strokeStyle = KONTUR; c.stroke(); c.lineWidth = 2.2; c.strokeStyle = '#d9a845'; c.stroke(); });
+      }
       c.restore();
       // yanınca etrafta yumuşak dönen ışıltılar
       if (yan > 0) {
@@ -1310,7 +1357,73 @@
   PARCA.kaldir = function (p, dunya) {
     try { (p.kisitlar || []).concat(p.govdeler || []).forEach(function (g) { M.Composite.remove(dunya, g, true); }); p.govdeler = []; p.kisitlar = []; } catch (e) { hata(e); }
   };
-  PARCA.ciz = function (c, p, zaman) { try { var t = T[p.tip]; if (t) { c.save(); t.ciz(c, p, zaman); c.restore(); } } catch (e) { hata(e); } };
+  // ---------- hedef işareti (5 yaş: "amaç burası" sözsüz anlaşılsın) ----------
+  // Bekleyen hedefin arkasında sakin, sabit sıcak bir ışık + yavaşça dolaşan 3 küçük pırıltı (yanıp sönme yok).
+  // Kazanınca: kısa bir sevinç zıplaması + dışa açılan altın ışınlar. Işık resmi bir kez önbellek tuvaline çizilir.
+  var HALE = null;
+  function haleResmi() {
+    if (HALE) return HALE;
+    try {
+      var cv = document.createElement('canvas'); cv.width = cv.height = 128;
+      var x = cv.getContext('2d'), g = x.createRadialGradient(64, 64, 6, 64, 64, 64);
+      g.addColorStop(0, 'rgba(255,240,170,1)'); g.addColorStop(0.5, 'rgba(255,205,90,0.55)'); g.addColorStop(1, 'rgba(255,190,70,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 128, 128); HALE = cv;
+    } catch (e) { HALE = false; }
+    return HALE;
+  }
+  function hedefYer(p) { // ışığın merkezi ve yarıçapı (sahne birimi)
+    switch (p.tip) {
+      case 'sepet': return { x: p.x, y: p.y + 4, r: 118 };
+      case 'zil': return { x: p.x, y: p.y + 6, r: 92 };
+      case 'cicek': return { x: p.x, y: p.y + 4, r: 118 };
+      case 'yildiz_kavanoz': return { x: p.x, y: p.y, r: 120 };
+    }
+    return { x: p.x, y: p.y, r: 100 };
+  }
+  function pirilti(c, x, y, r) {
+    c.beginPath(); c.moveTo(x, y - r); c.quadraticCurveTo(x, y, x + r, y); c.quadraticCurveTo(x, y, x, y + r); c.quadraticCurveTo(x, y, x - r, y); c.quadraticCurveTo(x, y, x, y - r); c.closePath();
+    c.fill(); c.stroke();
+  }
+  function hedefArka(c, p, z) {
+    var d = p.durum || {}, tm = d.tamam ? z - d.tamamZ : -1;
+    var a = tm < 0 ? 1 : Math.max(0, 1 - tm * 2); if (a <= 0) return;
+    var h = hedefYer(p), img = haleResmi();
+    c.save(); c.globalAlpha = 0.62 * a;
+    if (img) c.drawImage(img, h.x - h.r, h.y - h.r, h.r * 2, h.r * 2);
+    c.globalAlpha = 0.85 * a; c.fillStyle = '#ffd34d'; c.strokeStyle = 'rgba(120,70,15,0.55)'; c.lineWidth = 1.5;
+    var f0 = (hashId(p.id) % 628) / 100;
+    for (var i = 0; i < 3; i++) {
+      var an = f0 + z * 0.35 + i * 2.094, rr = h.r * 0.78;
+      pirilti(c, h.x + Math.cos(an) * rr, h.y + Math.sin(an) * rr * 0.85, 7 + (i % 2) * 2);
+    }
+    c.restore();
+  }
+  function hedefOn(c, p, z) { // kazanınca dışa açılan altın ışınlar (1.4 sn)
+    var d = p.durum || {}; if (!d.tamam) return;
+    var tm = z - d.tamamZ; if (tm < 0 || tm > 1.4) return;
+    var h = hedefYer(p), t = tm / 1.4, e = 1 - (1 - t) * (1 - t);
+    c.save(); c.globalAlpha = (1 - t) * 0.9; c.lineCap = 'round'; c.strokeStyle = '#ffd34d'; c.lineWidth = 7;
+    for (var i = 0; i < 12; i++) {
+      var an = i / 12 * Math.PI * 2 + 0.13, r0 = h.r * (0.55 + 0.5 * e), r1 = r0 + 26 * (1 - t) + 8;
+      c.beginPath(); c.moveTo(h.x + Math.cos(an) * r0, h.y + Math.sin(an) * r0); c.lineTo(h.x + Math.cos(an) * r1, h.y + Math.sin(an) * r1); c.stroke();
+    }
+    c.restore();
+  }
+  PARCA.ciz = function (c, p, zaman) {
+    try {
+      var t = T[p.tip]; if (!t) return;
+      var hd = t.hedef && p.govdeler && p.govdeler.length, z = hd ? simdi() : 0, d = p.durum || {};
+      if (hd) hedefArka(c, p, z);
+      c.save();
+      if (hd && d.tamam && p.tip !== 'sepet') { // sevinç zıplaması (0.7 sn)
+        var tm = z - d.tamamZ;
+        if (tm >= 0 && tm < 0.7) { var h = hedefYer(p), u = tm / 0.7, sk = 1 + Math.sin(u * Math.PI) * 0.1 * (1 - u * 0.5); c.translate(h.x, h.y); c.scale(sk, sk); c.translate(-h.x, -h.y); }
+      }
+      t.ciz(c, p, zaman);
+      c.restore();
+      if (hd) hedefOn(c, p, z);
+    } catch (e) { hata(e); }
+  };
   PARCA.cizDamlalar = function (c, p) {
     var l = p.govdeler || [], var0 = false;
     for (var i = 0; i < l.length; i++) {

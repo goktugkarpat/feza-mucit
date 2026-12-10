@@ -4,7 +4,7 @@
 (function (global) {
   'use strict';
   var B = global.BOLUMLER = global.BOLUMLER || [];
-  var ORTAK = { gosterYuva: false, yapisma: 115, ipucuSonra: 2 };
+  var ORTAK = { gosterYuva: false, yapisma: 125, ipucuSonra: 2 };
   function bolum(o) { for (var k in ORTAK) if (!(k in o)) o[k] = ORTAK[k]; B.push(o); }
 
   // 6 — Rüzgâr: pervane topu boşluğun üstünden sepete üfler
@@ -28,7 +28,7 @@
 
   // 7 — Huni ve hedef: top uçar, huni yakalar, rampa dominolara götürür → zil
   bolum({
-    no: 7, ad: 'Huni', konu: 'huni ile yönlendirme ve zincirleme',
+    no: 7, ipucuSonra: 1, ad: 'Huni', konu: 'huni ile yönlendirme ve zincirleme', // 3 parça → ipucu 1 başarısızlıktan sonra
     sabit: [
       { tip: 'rampa', x: 1260, y: 190, aci: 0.6, ayna: -1, ozellik: { w: 340 } },
       { tip: 'top', x: 1385, y: 70 },

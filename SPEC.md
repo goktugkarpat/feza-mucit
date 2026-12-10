@@ -1,0 +1,80 @@
+# Mucit Feza — modül sözleşmesi (SPEC)
+
+5 yaşındaki Feza için (okuma bilmez) 2D fizik bulmaca oyunu: sıcak bir mucit atölyesinde parçaları (rampa, domino, yay…)
+parmakla tezgâha yerleştirir, **Çalıştır**'a basar, zincirleme makine çalışır ve amaç gerçekleşir (top sepete girer, zil çalar, çiçek sulanır…).
+Fizik: **Matter.js 0.20.0** (`lib/matter.min.js`, global `Matter`). Çizim: Canvas 2D. Klasik `<script>` (ES module yok), `file://` ile çalışır.
+Kaybetmek yok: makine amaca ulaşmazsa "Hoppala!" deyip yerine döner; 2. başarısızlıktan sonra ipucu (yuvanın hayaleti) görünür.
+
+## Yükleme sırası (index.html)
+`lib/matter.min.js` → `src/ortak.js` → `src/atolye.js` → `src/parcalar.js` → `src/bolumler.js` → `src/efekt.js` → `src/ses.js` → `src/feza.js` → `src/arayuz.js` → `src/oyun.js`
+
+## Koordinatlar
+- **Sahne** (fizik dünyası): `MF.W0 = 1600` × `MF.H0 = 1000` birim, sol üst (0,0), y aşağı. Matter dünyası bu birimlerle; yerçekimi `{x:0, y:1, scale:0.001}`.
+- Sahnenin altında 40 birim kalın görünmez zemin, sol/sağda görünmez duvar vardır (OYUN kurar). Sahne içinde gözüken "tezgâh/pano" ATOLYE'nin işidir.
+- **Kamera** `K = {s, ox, oy}`: ekran pikseli = `ox + x*s`, `oy + y*s` (ekran pikseli = CSS pikseli × DPR). OYUN hesaplar: sahne, ekranda tepsinin üstündeki alana sığdırılır.
+
+## window.MF (`src/ortak.js`, yönetici)
+`MF.W0, MF.H0`, `MF.bayrak = {sessiz, atla, oto, bolum, hiz, sw0}` (adres satırından), `MF.clamp, MF.lerp, MF.ease(t), MF.rnd(seed)` (tohumlu, titremesiz),
+`MF.hata(kaynak, e)` (hataları `MF.hatalar` listesine yazar; oyun çökmez). `window.OLAY = { on(ad, fn), off(ad, fn), emit(ad, veri) }`.
+
+## window.ATOLYE (`src/atolye.js`)
+- `ATOLYE.ciz(ctx, ew, eh, K, zaman)` — TÜM EKRANI kaplayan atölye arka planı (ekran uzayı, `ctx` dönüşümü birim). Sahne dikdörtgeni (K ile ekrandaki yeri) tahta pano/tezgâh duvarı gibi görünür; çevresinde raflar, pencere, lambalar, aletler.
+- `ATOLYE.cizOn(ctx, ew, eh, K, zaman)` — parçaların ÜSTÜNE çizilen ön plan (lamba ışık huzmesi, toz zerreleri; çok hafif).
+- Önbellek tuvali kullan (ekran boyu değişince yeniden çiz). Rastgele sayı yerine tohumlu sayı.
+
+## window.PARCA (`src/parcalar.js`)
+- `PARCA.TIPLER[tip] = { ad, tepsi: bool, donebilir: bool, boy:{w,h} (sahne birimi; dokunma alanı), olustur(p, dunya), ciz(ctx, p, zaman), ikon(ctx, x, y, r, zaman) }`
+- Parça örneği `p = { id, tip, x, y, aci, ayna (1|-1), sabit (bölümün parçası, taşınamaz), ozellik:{}, govdeler:[], kisitlar:[], durum:{} }`.
+  `olustur(p, dunya)`: Matter gövdelerini/kısıtlarını kurar, `p.govdeler`, `p.kisitlar`'a koyar ve `Matter.Composite.add(dunya, …)` ile ekler. Her gövdeye `govde.parca = p`.
+  `ciz(ctx, p, zaman)`: SAHNE uzayında çizer (OYUN dönüşümü kurmuş olur); dinamik parçalar gövdenin `position`/`angle`'ını kullanır.
+- `PARCA.guncelle(p, dt, dunya)` (isteğe bağlı, her fizik adımından sonra; ör. pervane kuvveti, balon kaldırma), `PARCA.carpisma(a, b, hiz)` (OYUN çağırır: ses/efekt/hedef).
+- Tipler (ilk sürüm): `top` (dinamik, yuvarlanır), `rampa` (sabit eğik tahta; `ayna` ile yön), `domino` (dinamik ince blok), `raf` (sabit düz tahta/platform), `yay` (sabit zıplatıcı, çok esnek), `kaldirac` (menteşeli tahterevalli), `kova` (menteşeli, devrilince su damlaları döker), `sepet` (HEDEF: içine top girince), `zil` (HEDEF: bir şey çarpınca çalar), `cicek` (HEDEF: N su damlası değince açar).
+- Hedef parçalar amaç gerçekleşince `OLAY.emit('hedef', {p})` der.
+- Görünüş: sıcak çizgi film, kalın koyu kontur, ahşap damarı, bakır/pirinç parlaklığı, yumuşak gölge; titremesiz.
+
+## window.BOLUMLER (`src/bolumler.js`) — dizi
+`{ no, ad, konu, sabit:[{tip,x,y,aci,ayna,ozellik}], tepsi:[{tip, adet}], yuvalar:[{tip,x,y,aci,ayna}], sesler:{giris, ipucu, ogret, bitis} }`
+- `sabit`: bölümle gelen parçalar (top, hedef, raflar…); `tepsi`: Feza'nın yerleştireceği parçalar; `yuvalar`: çözüm yerleri (oto oyuncu ve ipucu bunları kullanır).
+- Yerleştirme cömerttir: tepsi parçası bir yuvaya 150 birimden yakın bırakılırsa yuvaya yapışır (açısı/yönü de). Başka yere de konabilir.
+- İlk sürüm: 5 deneme bölümü, kolaydan zora; her biri tek bir fizik fikri öğretir (aşağı yuvarlanma, itme-zincirleme, sekme, kaldıraç, devrilme).
+
+## window.EFEKT (`src/efekt.js`)
+`EFEKT.patlat(tur, x, y, veri)` (tur: 'toz','kivilcim','konfeti','su','yildiz','yapis','hoppala'), `EFEKT.guncelle(dt)`, `EFEKT.ciz(ctx)` (sahne uzayı), `EFEKT.cizEkran(ctx, ew, eh, zaman)` (ekran uzayı: kazanma kutlaması), `EFEKT.kutla()`, `EFEKT.sifirla()`.
+
+## window.SES (`src/ses.js`, `gen_voice.py`, `sesler/*.mp3`)
+`SES.ac()` (ilk dokunuşta), `SES.cal(ad, guc)` efekt sentezi: 'al','birak','yapis','dondur','calistir','yuvarlan','carp','domino','zil','su','yay','kaldirac','kazandi','hoppala','tik'.
+`SES.konus(anahtar)` → `sesler/<anahtar>.mp3` (yoksa sessizce geçer; aynı anda tek konuşma). `?sessiz` → AudioContext ve <audio> KESİNLİKLE açılmaz.
+
+## window.FEZA (`src/feza.js`, `resim/feza_*.png`)
+`FEZA.ciz(ctx, x, y, boy, poz, zaman)` — (x,y) ayak ortası, ekran uzayı; poz: 'bekle','dusun','sevin','sasir','goster'. `FEZA.hazir()`.
+Görüntü: başka oyunumuzdaki ONAYLI 3B Feza modelinden çıkarılmış saydam PNG'ler (`../feza-kayip-isiklar`, salt okunur).
+
+## window.ARAYUZ (`src/arayuz.js`, `style.css`)
+- `ARAYUZ.tepsiYuksekligi(ew, eh)` (ekran pikseli), `ARAYUZ.ciz(ctx, ew, eh, durum, zaman)` (ekran uzayı: tepsi, Çalıştır/Durdur, geri, ipucu ışığı),
+  `ARAYUZ.dokun(tur, x, y, id)` → true ise olayı yuttu (tur: 'bas','surukle','birak'), `ARAYUZ.baslik(ctx, …)` başlık ekranı ve bölüm seçimi (resimli kartlar), kazanma ekranı.
+- Tepsi parçaları: ikon + kalan adet rakamı. Yazı yok (başlık "MUCİT FEZA" hariç; rakam olur).
+
+## window.OYUN (`src/oyun.js`, motor)
+Döngü, tuval/DPR, kamera, Matter motoru (sabit adım 1/120 sn), durumlar `'baslik' | 'kur' | 'calis' | 'kazandi' | 'bitti'`, sürükle-bırak, yuvaya yapışma, dokununca çevirme,
+Çalıştır/Sıfırla, başarısızlık (8 sn ya da her şey durdu) → Hoppala ve kur'a dönüş, ipucu, kazanma.
+`OYUN.bilgi()` → `{durum, bolum, deneme, kazanilan:[], hatalar, kareMs}`; `?oto` tepsi parçalarını yuvalara koyar, çalıştırır, kazanınca sonraki bölüme geçer.
+Olaylar: `bolumBasladi {no}`, `parcaAlindi {p}`, `parcaBirakildi {p, yuva}`, `calisti`, `hedef {p}`, `kazandi {no}`, `hoppala`, `sifirlandi`.
+
+## Test bayrakları
+`?sessiz` (ses yok), `?atla` (başlığı atla), `?bolum=N`, `?oto` (otomatik çözüm), `?hiz=N`, `?sw0` (service worker yok).
+
+## 2. TUR EKLERİ (10 bölüm, zorluk, yeni parçalar) — herkes AYNEN uyar
+- Bölüm dosyaları: `src/bolumler.js` (1–5), `src/bolumler2.js` (6–8), `src/bolumler3.js` (9–10). Hepsi `window.BOLUMLER.push(...)` yapar; motor `no`'ya göre sıralar. index.html sırası: bolumler.js → bolumler2.js → bolumler3.js.
+- Bölüm alanları (yeni, isteğe bağlı): `gosterYuva` (bölüm başında yuva hayaleti gösterilsin mi; YALNIZ 1–3'te true, 4–10'da false), `yapisma` (yuvaya yapışma yarıçapı; 1–3: 150, 4–10: 85), `ipucuSonra` (kaç başarısızlıktan sonra kalıcı ipucu; 1–3: 2, 4–10: 3). Motor bunları kullanır; yoksa 1–3 varsayılanları.
+- Zorluk: 1–3 kolay (1 parça, yer gösteriliyor), 4–6 orta (2 parça, yer gösterilmiyor), 7–10 zor ama 5 yaş için çözülebilir (2–3 parça, iki fikri birleştiren zincirler). Yanlış yerleştirmede çözülmemeli.
+- Yeni parça tipleri (parca ajanı): `pervane` (sabit, donebilir; önündeki ~300×140 birimlik alanda dinamik gövdeleri baktığı yöne üfler; dönen kanat çizimi), `huni` (sabit; topu dar ağzına yönlendiren V biçimli tahta), `kutu` (dinamik ahşap sandık; itilince kayar/devrilir, domino gibi şeyleri devirebilir, ağır). Tepsi ve sabit olarak kullanılabilirler.
+- Arayüz düğmeleri atölye tarzında (pirinç, ahşap, dişli; düz yeşil/turuncu plastik değil) ve HİÇBİR oyun nesnesinin (parçalar, hedef, Feza) üstüne gelmeyecek yerlerde: kazanma/bitiş düğmeleri sahne DIŞINDAKİ şeritte (yatayda sağ şerit ya da tepsi çubuğu, dikeyde alt bant) ya da tepsinin içinde.
+- Bölüm seçimi: 10 kart (yatayda 2×5).
+
+## 3. TUR EKLERİ (20 bölüm) — herkes AYNEN uyar
+- Yeni bölüm dosyaları: `src/bolumler4.js` (11–12), `bolumler5.js` (13–14), `bolumler6.js` (15–16), `bolumler7.js` (17–18), `bolumler8.js` (19–20). Hepsi `window.BOLUMLER.push(...)`. index.html sırası bolumler3.js'ten sonra.
+- **FİNAL = son bölüm (`BOLUMLER.length`, artık 20)**: "10 = final" varsayımı kalkıyor (efekt kutlaması, ses `final`, arayüz final kartı hep son bölüme bakar). 10. bölüm "ara final" gibi kalabilir.
+- Zorluk kuralı (EBEVEYN): "Hiçbir bölüm 5 yaşında bir çocuk için çok zor olmasın." 11–20: 2–3 parça; parçaların gideceği yer sahnede gözle anlaşılır (belirgin boşluk/kopuk yol/boş raf); ince ayar gerektirmez; `gosterYuva:false`, `yapisma:120`, `ipucuSonra:2` (3 parçalıda 1). Zorluk artışı yerine ÇEŞİTLİLİK: her bölüm öncekilerden belirgin farklı sahne, farklı hedef sırası, farklı parça birleşimi.
+- Yeni parça tipleri (parca ajanı): `araba` (dinamik, tekerlekli tahta araba: rampadan iner, düzde uzun yuvarlanır, önündekini iter), `balon` (dinamik, hafif, yukarı süzülür; üstündeki şeyi kaldırmaz; değdiği zili çalabilir ya da tavandaki hedefe ulaşır; korkutucu patlama YOK — hedefe ulaşınca yumuşakça parlar), `bant` (sabit yürüyen bant/konveyör, üstündeki gövdeleri baktığı yöne taşır; dönen silindirler çizimi; donebilir). Mevcut 13 tip BOZULMAZ.
+- Yeni hedef (isteğe bağlı): `yildiz_kavanoz` (HEDEF: içine top/balon girince ışıl ışıl yanar) — bölümler 3 hedef çeşidinden fazlasını kullanabilsin.
+- Bölüm seçimi 20 kart (yatayda 4×5 ya da 2 sayfa; dokunma ≥ 70 pt), final kartı son bölüm.

@@ -1,2 +1,5 @@
 html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #3a2616; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
 #tuval { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; outline: none; -webkit-tap-highlight-color: transparent; }
+/* 5. tur: alt kenar güvenliği. iPad'de alt kenardan yukarı kaydırma ana ekrana döndürür; arayüz alttan
+   max(var(--alt) + 48px, 64px) içine hiçbir düğme/kart koymaz (src/arayuz.js bu değeri okur). */
+:root { --alt: env(safe-area-inset-bottom, 0px); --ust: env(safe-area-inset-top, 0px); }

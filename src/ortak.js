@@ -6,7 +6,7 @@
   function deger(ad, v) { var m = q.match(new RegExp('[?&]' + ad + '=([^&]*)')); return m ? decodeURIComponent(m[1]) : v; }
   var MF = {
     W0: 1600, H0: 1000,
-    bayrak: { sessiz: bayrak('sessiz'), atla: bayrak('atla'), oto: bayrak('oto'), bolum: +deger('bolum', 0) || 0, hiz: +deger('hiz', 1) || 1, sw0: bayrak('sw0') },
+    bayrak: { sessiz: bayrak('sessiz'), atla: bayrak('atla'), oto: bayrak('oto'), bolum: +deger('bolum', 0) || 0, hiz: +deger('hiz', 1) || 1, sw0: bayrak('sw0'), hepsiAcik: bayrak('hepsiAcik') },
     hatalar: [],
     clamp: function (v, a, b) { return v < a ? a : v > b ? b : v; },
     lerp: function (a, b, t) { return a + (b - a) * t; },
@@ -20,6 +20,15 @@
     },
     guvenli: function (kaynak, fn) { try { return fn(); } catch (e) { MF.hata(kaynak, e); } }
   };
+  // 4. tur: tek seferlik ilerleme sıfırlama (arayüz kayıtları okumadan ÖNCE; yalnız mucitFeza* anahtarları, clear() YOK)
+  try {
+    if (localStorage.getItem('mucitFezaSifir') !== '2026-12-11') {
+      var sil = [];
+      for (var li = 0; li < localStorage.length; li++) { var lk = localStorage.key(li); if (lk && lk.indexOf('mucitFeza') === 0 && lk !== 'mucitFezaSifir') sil.push(lk); }
+      sil.forEach(function (k) { localStorage.removeItem(k); });
+      localStorage.setItem('mucitFezaSifir', '2026-12-11');
+    }
+  } catch (e) {}
   var dinleyici = {};
   var OLAY = {
     on: function (ad, fn) { (dinleyici[ad] = dinleyici[ad] || []).push(fn); },

@@ -75,10 +75,10 @@
     return g;
   }
   // ahşap tahta (yerel koordinat: ortada, w×h)
-  function tahta(c, w, h, tohum, koyu) {
+  function tahta(c, w, h, tohum, koyu, golgesiz) {
     var x = -w / 2, y = -h / 2, r = Math.min(10, h / 2);
     // gölge
-    c.save(); c.translate(5, 7); c.fillStyle = 'rgba(45,22,6,0.22)'; yuvarlakDik(c, x, y, w, h, r); c.fill(); c.restore();
+    if (!golgesiz) { c.save(); c.translate(5, 7); c.fillStyle = 'rgba(45,22,6,0.22)'; yuvarlakDik(c, x, y, w, h, r); c.fill(); c.restore(); }
     yuvarlakDik(c, x, y, w, h, r); c.fillStyle = ahsapDolgu(c, y, h, koyu); c.fill();
     // damarlar
     c.save(); yuvarlakDik(c, x, y, w, h, r); c.clip();
@@ -1417,6 +1417,197 @@
     }
     c.restore();
   }
+  // ======================= BORU (5. tur) =======================
+  // Sabit bakır dirsek: çeyrek daire + iki kısa düz ağız. Varsayılan yön (aci 0, ayna 1): topu ÜSTTEN alır, SAĞDAN çıkarır
+  // (aşağı akan top 90° dönüp sağa gider). ayna -1: üstten girer, SOLDAN çıkar. aci ile bütün boru döner (ayna önce, aci sonra; döndürülmüş ayna = gerçek ayna görüntüsü).
+  // p.x,p.y = sınır kutusunun ORTASI (ayna çevirince yerinde kalır). ozellik.r = orta çizgi yarıçapı (150), ozellik.ic = iç boşluk genişliği (84; top r≤40 geçer).
+  // Varsayılanda kutu 258×258. Yay merkezi O: giriş ağzı O+(-r,-50)…(-r,0) (aşağı bakar), çıkış O+(0,r)…(50,r) (sağa bakar); O = (p.x,p.y) + (cx,cy) kadar kayık (boruOlc).
+  var BR_T = 16, BR_S = 50, BR_N = 18;
+  function boruOlc(p) {
+    var o = p.ozellik || {}, R = o.r || 150, ic = o.ic || 84, Ri = R - ic / 2, Ro = R + ic / 2;
+    var x0 = -(Ro + BR_T), x1 = BR_S, y0 = -BR_S, y1 = Ro + BR_T;
+    return { R: R, ic: ic, Ri: Ri, Ro: Ro, wi: Ri - BR_T / 2, wo: Ro + BR_T / 2, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, w: x1 - x0, h: y1 - y0 };
+  }
+  // yay-merkezli yerel nokta → sahne (ayna önce, sonra aci*ayna dönüşü)
+  function boruXf(p, m) {
+    var s = ayna(p), a = (p.aci || 0) * s, ca = Math.cos(a), sa = Math.sin(a);
+    return function (x, y) { var lx = (x - m.cx) * s, ly = y - m.cy; return { x: p.x + lx * ca - ly * sa, y: p.y + lx * sa + ly * ca }; };
+  }
+  function boruDuvar(xf, x1, y1, x2, y2) {
+    var A = xf(x1, y1), B = xf(x2, y2), dx = B.x - A.x, dy = B.y - A.y, L = Math.sqrt(dx * dx + dy * dy) + 5;
+    return M.Bodies.rectangle((A.x + B.x) / 2, (A.y + B.y) / 2, L, BR_T, { isStatic: true, angle: Math.atan2(dy, dx), friction: 0.03, frictionStatic: 0.05, restitution: 0.06, label: 'boru' });
+  }
+  T.boru = {
+    ad: 'boru', tepsi: true, donebilir: true, boy: { w: 260, h: 260 },
+    olustur: function (p, dunya) {
+      var m = boruOlc(p), xf = boruXf(p, m), gl = [];
+      [m.wi, m.wo].forEach(function (rw) {
+        for (var k = 0; k < BR_N; k++) {
+          var t1 = Math.PI / 2 + k / BR_N * Math.PI / 2, t2 = Math.PI / 2 + (k + 1) / BR_N * Math.PI / 2;
+          gl.push(boruDuvar(xf, rw * Math.cos(t1), rw * Math.sin(t1), rw * Math.cos(t2), rw * Math.sin(t2)));
+        }
+        gl.push(boruDuvar(xf, -rw, -BR_S, -rw, 0));   // giriş ağzı (düz)
+        gl.push(boruDuvar(xf, 0, rw, BR_S, rw));      // çıkış ağzı (düz)
+      });
+      govdeEkle(p, dunya, gl);
+    },
+    ciz: function (c, p) {
+      var m = boruOlc(p), s = ayna(p), a = (p.aci || 0) * s, S = BR_S, T0 = BR_T;
+      function xf(ox, oy) { c.translate(p.x + ox, p.y + oy); c.rotate(a); c.scale(s, 1); c.translate(-m.cx, -m.cy); }
+      function kanal() { // iç boşluk: yay + iki düz ağız
+        c.beginPath(); c.moveTo(-m.Ro, -S); c.lineTo(-m.Ro, 0); c.arc(0, 0, m.Ro, Math.PI, Math.PI / 2, true); c.lineTo(S, m.Ro); c.lineTo(S, m.Ri);
+        c.lineTo(0, m.Ri); c.arc(0, 0, m.Ri, Math.PI / 2, Math.PI, false); c.lineTo(-m.Ri, -S); c.closePath();
+      }
+      function duvarYolu(rw) { c.beginPath(); c.moveTo(-rw, -S); c.lineTo(-rw, 0); c.arc(0, 0, rw, Math.PI, Math.PI / 2, true); c.lineTo(S, rw); }
+      // gölge
+      c.save(); xf(7, 10);
+      c.lineJoin = 'round'; c.lineCap = 'butt'; c.strokeStyle = 'rgba(45,22,6,0.2)'; c.lineWidth = T0 + 6;
+      duvarYolu(m.wi); c.stroke(); duvarYolu(m.wo); c.stroke();
+      c.restore();
+      c.save(); xf(0, 0);
+      // iç boşluk (koyu, derin)
+      kanal();
+      var gr = c.createRadialGradient(0, 0, m.Ri, 0, 0, m.Ro);
+      var ik = String(p.id).indexOf('ikon-') === 0;   // tepsi simgesi: koyu yeşil zeminde seçilsin diye iç boşluk daha açık
+      if (ik) { gr.addColorStop(0, '#d9a066'); gr.addColorStop(0.5, '#a86a38'); gr.addColorStop(1, '#cf9158'); }
+      else { gr.addColorStop(0, '#6a3a1e'); gr.addColorStop(0.5, '#2c150a'); gr.addColorStop(1, '#5e3219'); }
+      c.fillStyle = gr; c.fill();
+      c.save(); kanal(); c.clip(); // iç boşluğa hafif parlama (bakırın yansıması)
+      c.globalAlpha = 0.5; c.strokeStyle = '#ff9a55'; c.lineWidth = 3; c.lineCap = 'round';
+      c.beginPath(); c.arc(0, 0, m.R + 6, Math.PI * 0.55, Math.PI * 0.95); c.stroke();
+      c.restore();
+      // duvarlar: kalın kontur + bakır + parlak çizgi
+      var gb = c.createLinearGradient(-m.Ro, -S, S, m.Ro); gb.addColorStop(0, '#ffcf9f'); gb.addColorStop(0.3, '#e48a4e'); gb.addColorStop(0.7, '#b25a2a'); gb.addColorStop(1, '#7a3816');
+      c.lineJoin = 'round'; c.lineCap = 'butt';
+      [m.wi, m.wo].forEach(function (rw, i) {
+        duvarYolu(rw); c.lineWidth = T0 + 6; c.strokeStyle = KONTUR; c.stroke();
+        duvarYolu(rw); c.lineWidth = T0; c.strokeStyle = gb; c.stroke();
+        duvarYolu(rw + (i ? -3 : 3) * -1); c.lineWidth = 3; c.strokeStyle = 'rgba(255,236,205,0.65)'; c.stroke();
+      });
+      // pirinç bilezikler: giriş, çıkış, ortada
+      function bilezik(w, h, tohum) {
+        yuvarlakDik(c, -w / 2, -h / 2, w, h, 5); c.fillStyle = pirincDolgu(c, -w / 2, -h / 2, w / 2, h / 2); c.fill(); c.lineWidth = 3; c.strokeStyle = KONTUR; c.stroke();
+      }
+      var mid = (m.wi + m.wo) / 2, gen = m.wo - m.wi + T0 + 10;
+      c.save(); c.translate(-mid, -S + 7); bilezik(gen, 14); vida(c, -gen / 2 + 8, 0, 3); vida(c, gen / 2 - 8, 0, 3); c.restore();
+      c.save(); c.translate(S - 7, mid); c.rotate(Math.PI / 2); bilezik(gen, 14); vida(c, -gen / 2 + 8, 0, 3); vida(c, gen / 2 - 8, 0, 3); c.restore();
+      c.save(); c.rotate(Math.PI * 0.75); c.translate(mid, 0); c.rotate(Math.PI / 2); bilezik(gen, 14); vida(c, -gen / 2 + 8, 0, 3); vida(c, gen / 2 - 8, 0, 3); c.restore();
+      c.restore();
+    }
+  };
+
+  // ======================= SARKAÇ (5. tur) =======================
+  // p.x,p.y = ASKI NOKTASI (pim). İpe asılı ağır demir top (r 36) pimden ozellik.ip (260) uzaklıkta durur. ozellik.bas = başlangıç açısı (radyan, dikeyden;
+  // pozitif = sağa; ayna -1 → sola; YALNIZ sabit parçada, tepsiden gelende ozellik yoktur): top orada bekler, Çalıştır'a basınca bırakılıp sallanır. bas yoksa asılı durur, bir şey çarpınca sallanır.
+  // Pim yere çok yakınsa ip kısaltılır (top zemine değmesin). boy 150×150 (pim çevresi); top da tutulabilir.
+  function sarkacOlc(p) {
+    var o = p.ozellik || {}, r = o.r || 36, ip = o.ip || 260, H = (window.MF && MF.H0) || 1000;
+    ip = Math.max(70, Math.min(ip, H - 6 - r - p.y));
+    var b = (o.bas || 0) * ayna(p);
+    return { r: r, ip: ip, bas: b, bx: p.x + Math.sin(b) * ip, by: p.y + Math.cos(b) * ip };
+  }
+  T.sarkac = {
+    ad: 'sarkac', tepsi: true, donebilir: false, boy: { w: 150, h: 150 },
+    olustur: function (p, dunya) {
+      var m = sarkacOlc(p);
+      var g = M.Bodies.circle(m.bx, m.by, m.r, { density: 0.005, restitution: 0.25, friction: 0.15, frictionStatic: 0.3, frictionAir: 0.002, slop: 0.02, label: 'sarkac' });
+      var k = M.Constraint.create({ pointA: { x: p.x, y: p.y }, bodyB: g, pointB: { x: 0, y: 0 }, length: m.ip, stiffness: 1, damping: 0.0005, render: { visible: false } });
+      govdeEkle(p, dunya, [g], [k]);
+    },
+    ciz: function (c, p) {
+      var m = sarkacOlc(p), g = govdeGoster(p), bx = g ? g.position.x : m.bx, by = g ? g.position.y : m.by, r = m.r;
+      var dx = bx - p.x, dy = by - p.y, L = Math.sqrt(dx * dx + dy * dy) || 1, ux = dx / L, uy = dy / L;
+      // gölge (zemine değil duvara düşen yumuşak leke)
+      golge(c, bx + 6, by + 9, r * 0.95, r * 0.95, 0.16);
+      // ip: iki kat örgü
+      c.save(); c.lineCap = 'round';
+      c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(bx - ux * r, by - uy * r); c.lineWidth = 8; c.strokeStyle = KONTUR; c.stroke();
+      c.lineWidth = 5; c.strokeStyle = '#d9b27a'; c.stroke();
+      c.lineWidth = 5; c.strokeStyle = '#8b6428'; c.setLineDash([4, 7]); c.stroke(); c.setLineDash([]);
+      c.restore();
+      // aski plakası (pirinç) + halka
+      c.save(); c.translate(p.x, p.y);
+      golge(c, 3, 22, 40, 6, 0.14);
+      yuvarlakDik(c, -40, -26, 80, 17, 6); c.fillStyle = pirincDolgu(c, -40, -26, 40, -9); c.fill(); c.lineWidth = 3.5; c.strokeStyle = KONTUR; c.stroke();
+      vida(c, -28, -17.5, 4); vida(c, 28, -17.5, 4);
+      c.beginPath(); c.moveTo(-9, -10); c.lineTo(9, -10); c.lineTo(5, 4); c.lineTo(-5, 4); c.closePath(); c.fillStyle = pirincDolgu(c, -9, -10, 9, 4); c.fill(); c.lineWidth = 3; c.strokeStyle = KONTUR; c.stroke();
+      c.beginPath(); c.arc(0, 5, 7.5, 0, Math.PI * 2); c.fillStyle = pirincDolgu(c, -8, -3, 8, 13); c.fill(); c.lineWidth = 3; c.stroke();
+      c.beginPath(); c.arc(0, 5, 3, 0, Math.PI * 2); c.fillStyle = '#5a3a14'; c.fill();
+      c.restore();
+      // demir top
+      c.save(); c.translate(bx, by);
+      c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2);
+      var gd = c.createRadialGradient(-r * 0.38, -r * 0.42, r * 0.1, 0, 0, r * 1.05);
+      gd.addColorStop(0, '#eef2f6'); gd.addColorStop(0.25, '#a7b1bc'); gd.addColorStop(0.7, '#4a545f'); gd.addColorStop(1, '#232a31');
+      c.fillStyle = gd; c.fill(); c.lineWidth = 4.5; c.strokeStyle = KONTUR; c.stroke();
+      c.beginPath(); c.ellipse(-r * 0.36, -r * 0.4, r * 0.2, r * 0.12, -0.7, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,0.8)'; c.fill();
+      // ipin bağlandığı pirinç halka (topun ip tarafında)
+      var ex = -ux * (r - 2), ey = -uy * (r - 2);
+      c.beginPath(); c.arc(ex, ey, 8, 0, Math.PI * 2); c.fillStyle = pirincDolgu(c, ex - 8, ey - 8, ex + 8, ey + 8); c.fill(); c.lineWidth = 3; c.strokeStyle = KONTUR; c.stroke();
+      c.restore();
+    }
+  };
+
+  // ======================= ÇARK (5. tur) =======================
+  // p.x,p.y = MİL. Serbest dönen 6 kanatlı tahta çark (su değirmeni): kanat uzunluğu ozellik.r (110), uçlarında tahta kepçeler.
+  // Üstüne düşen top/su çarkı döndürür; dönen kanat yanındaki domino/topu iter. Kanatlar aci (+ 0.18 rad) kadar kayık başlar (tam dengede kalmasın). boy 240×240.
+  var CK_FAZ = 0.18, CK_N = 6;
+  function carkR(p) { return (p.ozellik && p.ozellik.r) || 110; }
+  T.cark = {
+    ad: 'cark', tepsi: true, donebilir: false, boy: { w: 240, h: 240 },
+    olustur: function (p, dunya) {
+      var r = carkR(p), opt = { friction: 0.55, frictionStatic: 0.6, restitution: 0.05, density: 0.0016, slop: 0.02 }, parts = [];
+      parts.push(M.Bodies.circle(p.x, p.y, 16, opt));
+      for (var i = 0; i < CK_N; i++) {
+        var th = (p.aci || 0) + CK_FAZ + i * Math.PI / CK_N * 2, ux = Math.sin(th), uy = -Math.cos(th), an = Math.atan2(uy, ux);
+        parts.push(M.Bodies.rectangle(p.x + ux * (12 + r) / 2, p.y + uy * (12 + r) / 2, r - 12, 16, Object.assign({ angle: an }, opt)));
+        parts.push(M.Bodies.rectangle(p.x + ux * (r - 7), p.y + uy * (r - 7), 16, 40, Object.assign({ angle: an }, opt)));
+      }
+      var g = M.Body.create({ parts: parts, frictionAir: 0.012, friction: 0.55, restitution: 0.05, label: 'cark' });
+      var k = M.Constraint.create({ pointA: { x: p.x, y: p.y }, bodyB: g, pointB: { x: 0, y: 0 }, length: 0, stiffness: 1, render: { visible: false } });
+      govdeEkle(p, dunya, [g], [k]);
+      p.durum.tikI = 0;
+    },
+    guncelle: function (p, dt, dunya) {
+      var g = p.govdeler && p.govdeler[0]; if (!g) return;
+      var dx = g.position.x - p.x, dy = g.position.y - p.y;
+      if (dx * dx + dy * dy > 0.25) M.Body.setPosition(g, { x: p.x, y: p.y });
+      var w = g.angularVelocity, LIM = 0.09;
+      if (w > LIM) M.Body.setAngularVelocity(g, LIM); else if (w < -LIM) M.Body.setAngularVelocity(g, -LIM);
+      var idx = Math.floor(g.angle / (Math.PI * 2 / CK_N)), d = p.durum;
+      if (d.tikI == null) d.tikI = idx;
+      if (idx !== d.tikI) { d.tikI = idx; var z = fz(); if (Math.abs(w) > 0.008 && z - (d.tikZ || -9) > 0.09) { d.tikZ = z; ses('domino', Math.min(0.8, Math.abs(w) * 9)); } }
+    },
+    ciz: function (c, p, zaman) {
+      var r = carkR(p), g = govdeGoster(p), a = g ? g.angle : 0;
+      if (!g && String(p.id).indexOf('ikon-') === 0) a = simdi() * 0.5;   // tepsi simgesi hafif dönsün
+      var bas = (p.aci || 0) + CK_FAZ, tohum = hashId(p.id);
+      // duvardaki gölge + arka plaka (dönmez)
+      golge(c, p.x + 7, p.y + 10, r + 6, r + 6, 0.13);
+      c.save(); c.translate(p.x, p.y);
+      c.beginPath(); c.arc(0, 0, 30, 0, Math.PI * 2); c.fillStyle = pirincDolgu(c, -30, -30, 30, 30); c.fill(); c.lineWidth = 4; c.strokeStyle = KONTUR; c.stroke();
+      c.beginPath(); c.arc(0, 0, 22, 0, Math.PI * 2); c.fillStyle = 'rgba(60,30,8,0.35)'; c.fill();
+      // dönen çark
+      c.rotate(a);
+      // dış halka gibi dört kanat arası çapraz bağ yok: yalnız kanatlar, uçlarında kepçeler
+      for (var i = 0; i < CK_N; i++) {
+        c.save(); c.rotate(bas + i * Math.PI * 2 / CK_N - Math.PI / 2);
+        c.save(); c.translate((12 + r) / 2, 0); tahta(c, r - 12, 16, tohum + 11 + i, false, true); vida(c, -(r - 12) / 2 + 14, 0, 3); c.restore();
+        c.save(); c.translate(r - 7, 0); tahta(c, 16, 40, tohum + 41 + i, true, true); c.restore();
+        c.restore();
+      }
+      // göbek (dönen): pirinç disk + çarpı vida
+      c.beginPath(); c.arc(0, 0, 20, 0, Math.PI * 2); c.fillStyle = pirincDolgu(c, -20, -20, 20, 20); c.fill(); c.lineWidth = 4; c.strokeStyle = KONTUR; c.stroke();
+      c.lineWidth = 3; c.strokeStyle = 'rgba(90,55,12,0.75)'; c.beginPath(); c.moveTo(-12, 0); c.lineTo(12, 0); c.moveTo(0, -12); c.lineTo(0, 12); c.stroke();
+      c.restore();
+      // mil başı (dönmez, parlak)
+      c.save(); c.translate(p.x, p.y);
+      c.beginPath(); c.arc(0, 0, 7.5, 0, Math.PI * 2); c.fillStyle = '#7a5a1c'; c.fill(); c.lineWidth = 2.5; c.strokeStyle = KONTUR; c.stroke();
+      c.beginPath(); c.arc(-2.2, -2.2, 2.6, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,235,0.9)'; c.fill();
+      c.restore();
+    }
+  };
+
   PARCA.ciz = function (c, p, zaman) {
     try {
       var t = T[p.tip]; if (!t) return;
@@ -1486,6 +1677,7 @@
       if (ta === 'domino' || tb === 'domino') ad = 'domino';
       else if (ta === 'kaldirac' || tb === 'kaldirac') ad = 'kaldirac';
       else if (ta === 'kutu' || tb === 'kutu') ad = 'kutu';
+      else if (ta === 'boru' || tb === 'boru') ad = 'tik';
       var key = (ba ? ba.id : 0) + '|' + (bb ? bb.id : 0);
       if (z - (sonCarp[key] || 0) < 0.2 || z - (sonCarp._genel || 0) < 0.04) return true;
       sonCarp[key] = z; sonCarp._genel = z;
@@ -1493,7 +1685,7 @@
       if (hiz > 7 && ba && ba.position) {
         var x = ba.position.x, y = ba.position.y;
         if (bb && bb.position) { x = (x + bb.position.x) / 2; y = (y + bb.position.y) / 2; }
-        if (ta === 'top' || tb === 'top') efekt('toz', x, y, { guc: Math.min(1, hiz / 20) });
+        if ((ta === 'top' || tb === 'top') && ad !== 'tik') efekt('toz', x, y, { guc: Math.min(1, hiz / 20) });
         if (ad === 'kutu') efekt('talas', x, y, { guc: Math.min(1.5, hiz / 12) });
       }
     } catch (e) { hata(e); }
@@ -1505,8 +1697,8 @@
   PARCA.ikon = function (c, tip, x, y, r, zaman) {
     var t = T[tip]; if (!t) return;
     try {
-      var p = ikonP[tip] || (ikonP[tip] = { id: 'ikon-' + tip, tip: tip, x: 0, y: 0, aci: tip === 'rampa' ? 0.45 : (tip === 'kaldirac' ? 0.3 : 0), ayna: 1, ozellik: (tip === 'rampa' || tip === 'raf') ? { w: 170 } : tip === 'bant' ? { w: 190 } : (tip === 'kaldirac' ? { w: 200 } : (tip === 'zil' ? { zincir: 0 } : {})), govdeler: [], kisitlar: [], durum: {} });
-      var w = t.boy.w, h = t.boy.h, cy = 0;
+      var p = ikonP[tip] || (ikonP[tip] = { id: 'ikon-' + tip, tip: tip, x: 0, y: 0, aci: tip === 'rampa' ? 0.45 : (tip === 'kaldirac' ? 0.3 : 0), ayna: 1, ozellik: (tip === 'rampa' || tip === 'raf') ? { w: 170 } : tip === 'bant' ? { w: 190 } : (tip === 'kaldirac' ? { w: 200 } : (tip === 'zil' ? { zincir: 0 } : (tip === 'sarkac' ? { ip: 110, bas: 0.7, r: 40 } : {}))), govdeler: [], kisitlar: [], durum: {} });
+      var w = t.boy.w, h = t.boy.h, cx = 0, cy = 0;
       if (tip === 'rampa') { w = 165; h = 110; }
       if (tip === 'raf') { w = 175; h = 80; cy = 12; }
       if (tip === 'kaldirac') { w = 205; h = 130; cy = 30; }
@@ -1517,8 +1709,11 @@
       if (tip === 'bant') { w = 200; h = 110; cy = 12; }
       if (tip === 'araba') { w = 150; h = 100; cy = 4; }
       if (tip === 'yildiz_kavanoz') { h = 175; }
+      if (tip === 'sarkac') { w = 150; h = 150; cx = 34; cy = 47; }
+      if (tip === 'cark') { w = 235; h = 235; }
+      if (tip === 'boru') { w = 320; h = 320; }
       var s = (2 * r * (w > 150 ? 0.96 : 0.86)) / Math.max(w, h);
-      c.save(); c.translate(x, y); c.scale(s, s); c.translate(0, -cy);
+      c.save(); c.translate(x, y); c.scale(s, s); c.translate(-cx, -cy);
       if (tip === 'domino') { // iki domino: biri hafif eğik (devrilme fikri)
         var p2 = ikonP.domino2 || (ikonP.domino2 = { id: 'ikon-domino-b', tip: 'domino', x: 0, y: 0, aci: 0, ayna: 1, ozellik: { renkNo: 2 }, govdeler: [], kisitlar: [], durum: {} });
         p.ozellik.renkNo = 0; p.x = -16; p.y = 0; p.aci = 0; p2.x = 18; p2.y = 0; p2.aci = 0;

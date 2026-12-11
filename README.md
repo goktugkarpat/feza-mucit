@@ -2,58 +2,37 @@
 
 5 yaşındaki Feza için yapılmış, sıcak bir mucit atölyesinde geçen iki boyutlu fizik bulmacası.
 Bal rengi ahşap tezgâh, asılı aletler, vidalı kavanozlar, dönen dişliler ve sıcak lambalar…
-Feza tepsideki parçaları (rampa, domino, yay, huni, pervane, araba, balon, yürüyen bant…) parmağıyla panoya yerleştirir,
+Feza tepsideki parçaları (rampa, domino, yay, huni, pervane, araba, balon, yürüyen bant, boru, sarkaç, su çarkı…) parmağıyla panoya yerleştirir,
 yeşil **Çalıştır** düğmesine basar ve zincirleme makinesini izler: top sepete girer, zil çalar, çiçek açar, yıldız kavanozu parlar.
 
-Kaybetmek yoktur: makine amacına ulaşmazsa anlatıcı "Hoppala!" der, Feza parçaları oynatıp yeniden dener;
-bir iki denemeden sonra parçanın gideceği yer hafifçe parlar. Feza okuma bilmediği için her şey resimle ve
+Kaybetmek yoktur: makine amacına ulaşmazsa anlatıcı "Hoppala!" der, sahne olduğu gibi birkaç saniye kalır (Feza topun nereye
+düştüğünü görür), sonra parçalar yumuşakça yerine döner ve Feza yeniden dener. **Hiçbir yardım yoktur**: yer gösteren hayalet,
+ipucu ışığı ya da el çıkmaz; Feza oyunu öğrendi, kendi düşünür. Feza okuma bilmediği için her şey resimle ve
 doğal bir Türkçe kadın sesiyle anlatılır. Ekranda başlık ve rakamlar dışında yazı yoktur.
 
 **Oyna:** https://goktugkarpat.github.io/feza-mucit/
 
 ![Başlık ekranı](ekran/baslik.jpg)
 
-## 20 bölüm
+## 50 bölüm
 
-İlk 3 bölümde parçanın gideceği yer başta kısaca gösterilir; 4. bölümden sonra gösterilmez (çok kolay oluyordu).
-Onun yerine sahnede küçük tahta ayaklar, askılar ve kopuk yollar parçanın yerini gözle belli eder.
-Bölümler zorlaşmaz, çeşitlenir: 5 yaşındaki bir çocuğun çözemeyeceği bölüm yoktur.
+Bölümler **sırayla açılır**: 1. bölüm açıktır, bir bölümü bitirince sonraki açılır. 10, 20, 30 ve 40 ara final (bakır kart),
+50 büyük final (altın kart). 21'den sonra bölümler giderek zorlaşır; 31'den sonra tepside bir **şaşırtmaca** (gereksiz parça) da bulunur.
+41'den itibaren yeni parçalar: bakır **boru**, **sarkaç** ve **su çarkı**.
 
-1. **Yuvarlan** — Rampa koy, top yuvarlanıp sepete girsin.
-2. **Domino** — Dominoları diz, biri ötekini itsin, sonuncusu zili çalsın.
-3. **Zıpla** — Yayı koy, top sekip sepete ulaşsın.
-4. **Tahterevalli** — Rampa ve tahterevalli: büyük top düşsün, küçük top zile fırlasın.
-5. **Su** — Kovayı ve rampayı koy; kova devrilsin, çiçek açsın.
+1. Yuvarlan 2. Domino 3. Zıpla 4. Tahterevalli 5. Su 6. Rüzgâr 7. Huni 8. Sandık 9. Üfle, Yakala, Zıplat 10. Büyük Makine (ara final)
+11. Araba 12. Bant 13. Balon 14. İki Yol 15. Merdiven 16. Su Yolu 17. Rüzgâr Arabası 18. Zil Konseri 19. Balon Postası 20. Şaheser (ara final)
+21. Araba Dominosu 22. Çukur 23. Balon ve Kova 24. Yıldız Yolu 25. Mancınık 26. Rüzgârlı Balon 27. Yay Merdiveni 28. Domino Yılanı
+29. Bahçe Arabası 30. Büyük Makine (ara final) 31. Zikzak 32. Geri Dönüş 33. Tahterevalli ve Balon 34. Rüzgâr Yolu 35. Üç Zil
+36. Dirsek Borusu 37. Demir Top 38. Su Çarkı 39. Su Borusu 40. Mucit Atölyesi (ara final) 41. Boru Labirenti 42. Sarkaç Şelalesi
+43. Çark Asansörü 44. Baca ve Boru 45. Çifte Sarkaç 46. Bakır Boru 47. Salıncak Vuruşu 48. Dönen Kanatlar 49. Balon Rüzgârı
+50. Mucit Feza'nın En Büyük Makinesi (büyük final: üç makine birlikte)
 
 | | |
 |---|---|
 | ![Bölüm seçimi](ekran/secim.jpg) | ![2. bölüm: Domino](ekran/domino.jpg) |
-
-6. **Rüzgâr** — Pervane topu üflesin, rampa sepete götürsün.
-7. **Huni** — Huni düşen topu yakalasın, rampa ve dominolar zili çalsın.
-8. **Sandık** — Ağır sandık rampadan kaysın, dominoları devirsin, top sepete düşsün.
-9. **Üfle, Yakala, Zıplat** — Pervane üfler, huni yakalar, yay zıplatır: top sepete.
-10. **Büyük Makine** — Ara final: pervane, rampa ve yayla çiçek açsın, zil çalsın, top sepete girsin.
-
-![10. bölüm: ara final kutlaması](ekran/ara_final.jpg)
-
-11. **Araba** — Tahta arabayı yokuşa koy; aşağı insin, zili çalsın.
-12. **Bant** — Yürüyen bant topu taşısın, huni yıldız kavanozuna indirsin.
-13. **Balon** — Kopuk merdiveni tamamla: balon yukarı süzülsün, tavandaki zili çalsın.
-14. **İki Yol** — Rampa ve huni: iki top iki ayrı yoldan iki hedefe gitsin.
-15. **Merdiven** — Eksik basamakları (raf ve bant) koy, top kavanoza insin.
-
-| | |
-|---|---|
-| ![13. bölüm: Balon](ekran/balon.jpg) | ![12. bölüm: Bant](ekran/bant.jpg) |
-
-16. **Su Yolu** — Sandık ve yay: iki çiçek açsın, zil de çalsın.
-17. **Rüzgâr Arabası** — Pervane ve bant: araba ve top yola çıksın.
-18. **Zil Konseri** — Rampa ve yay: üç zil sırayla çalsın.
-19. **Balon Postası** — Araba kapağın altındaki balonu çıkarsın, balon tavandaki kavanoza uçsun.
-20. **Mucit Feza'nın Şaheseri** — Büyük final: pervane, araba, dominolar, zil, kova, çiçek, yay ve balon hep birlikte çalışır.
-
-![20. bölüm: büyük final](ekran/buyuk_final.jpg)
+| ![36. bölüm: Dirsek Borusu](ekran/boru.jpg) | ![38. bölüm: Su Çarkı](ekran/cark.jpg) |
+| ![42. bölüm: Sarkaç Şelalesi](ekran/sarkac.jpg) | ![50. bölüm: büyük final](ekran/buyuk_final.jpg) |
 
 ## Nasıl açılır
 
@@ -65,18 +44,18 @@ Bölümler zorlaşmaz, çeşitlenir: 5 yaşındaki bir çocuğun çözemeyeceği
   4. Ana ekrandaki dişli içinde ampul simgesine dokununca oyun tam ekran, uygulama gibi açılır.
   5. İlk açılışta internet gerekir; sonrasında **internetsiz de çalışır**.
 - **Bilgisayarda:** klasördeki `index.html` dosyasına çift tıkla. Kurulum gerekmez.
-- iPad yatay tutulunca en güzel görünür; dik tutulunca da oynanır (atölyenin altında çekmeceler belirir).
+- iPad yatay tutulunca en güzel görünür; dik tutulunca da oynanır.
 
 ## Nasıl oynanır
 
-- **Parça koymak:** aşağıdaki yeşil tepsiden parçayı parmakla tut, panoya sürükle ve bırak. Doğru yere yakın bırakınca kendiliğinden "tık" diye oturur.
+- **Parça koymak:** tepsideki parçayı parmakla tut, panoya sürükle ve bırak. Çok yakına bırakılırsa küçük bir "tık" ile yerine oturur; başka yardım yoktur.
 - **Çevirmek:** yerleşmiş parçaya kısa dokununca yönü değişir.
 - **Geri almak:** parçayı tepsiye geri sürükle.
-- **Çalıştır:** sağ alttaki yeşil dişli düğme makineyi çalıştırır. Kırmızı düğme her şeyi başa sarar.
-- **Kazanınca:** madalya sağ kenarda belirir; tepside "tekrar" ve "sonraki bölüm" düğmeleri çıkar.
-- **Takılınca:** bir iki denemeden sonra anlatıcı ipucu verir ve parçanın yeri hafifçe parlar. Kaybetmek yoktur.
-- **Bölüm seçimi:** başlıktaki büyük oynat düğmesinden 20 kartlık atölye panosuna gidilir. Biten bölümün kartında altın yıldız yanar.
-  10. kart bakır çerçeveli (ara final), 20. kart altın çerçevelidir (büyük final).
+- **Çalıştır:** sağ şeritteki yeşil dişli düğme makineyi çalıştırır. Kırmızı düğme her şeyi hemen başa sarar.
+- **Kazanınca:** madalya belirir; "tekrar" ve "sonraki bölüm" düğmeleri çıkar. Sonraki bölüm açılır.
+- **Alt kenar:** iPad'in ana ekrana kaydırması oyunu arkaya atmasın diye ekranın en altında dokunulacak hiçbir düğme yoktur.
+- **Bölüm seçimi:** başlıktaki büyük oynat düğmesinden 5 sayfalık atölye panosuna gidilir (her sayfada 10 kart; büyük oklar, sayfa
+  noktaları ya da parmakla yana kaydırma). Biten bölümde altın yıldız yanar, kapalı bölümde kilit görünür, sıradaki bölüm hafifçe parlar.
 - **Ev düğmesi:** sol üstteki pirinç dişli bölüm seçimine döner.
 
 ![iPad dik tutulunca](ekran/dikey.jpg)
@@ -84,9 +63,10 @@ Bölümler zorlaşmaz, çeşitlenir: 5 yaşındaki bir çocuğun çözemeyeceği
 ## Ebeveyn için notlar
 
 - **Sessiz açmak:** adresin sonuna `?sessiz` ekle.
-- **Doğrudan bir bölüm açmak:** `?atla&bolum=N` (N = 1–20). Örnek: `?sessiz&atla&bolum=13`.
-- **Oyunun kendini oynaması:** `?atla&bolum=1&oto` — parçaları kendisi yerleştirip bütün bölümleri sırayla çözer (yaklaşık 2,5 dakika).
-- Bütün bölümler baştan açıktır, kilit yoktur. Biten bölümler cihazda saklanır.
+- **Baştan başlama:** oyunun bu sürümü ilk açıldığında kayıtlı ilerleme bir kereliğine silinir; Feza 1. bölümden başlar.
+- **Bütün bölümleri açmak (deneme için):** `?hepsiAcik`. **Doğrudan bir bölüm:** `?atla&bolum=N` (N = 1–50), kilidi yok sayar.
+- **Oyunun kendini oynaması:** `?atla&bolum=1&oto` — parçaları kendisi yerleştirip bölümleri sırayla çözer (`&hiz=4` ile hızlanır).
+- Biten bölümler cihazda saklanır.
 - **Ses:** anlatım doğal bir Türkçe kadın sesiyle (Emel) önceden kaydedildi; makine sesleri oyunun içinde üretilir. Övgü ara sıra ve çeşitlidir.
 - **GitHub'a göndermek:** klasördeki `yayinla.command` dosyasına çift tıkla.
 

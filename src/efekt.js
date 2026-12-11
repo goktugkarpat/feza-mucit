@@ -501,13 +501,20 @@
         for (i = 0; i < ay.length; i++) { var ar = HAVAI_RENK[i % HAVAI_RENK.length];
           havai.push({ x: ay[i][0], y: ay[i][1], yan: false, bas: 0.25 + i * 0.4, r: 0.07 + R() * 0.03, n: 12 + ((R() * 4) | 0), don: R() * TAU, renk: ar[0], ic: ar[1] }); }
       }
+      if (ara) {   // ara final: dişlilerden de birkaç altın yıldız fışkırır
+        for (i = 0; i < 16; i++) {
+          var ks = i % 2 === 0, aa = -Math.PI / 2 + (ks ? 1 : -1) * (0.25 + R() * 0.75), hh = 0.7 + R() * 0.45;
+          ekranP.push({ mod: 'yildiz', kose: ks ? 0 : 1, x: 0, y: 0, vx: Math.cos(aa) * hh, vy: Math.sin(aa) * hh, t: -(0.2 + (i / 16) * 1.4 + R() * 0.15), om: 1.3 + R() * 0.3,
+            aci: R() * TAU, don: (R() - 0.5) * 5, r: 0.02 + R() * 0.01, renk: R() < 0.7 ? '#ffd23f' : '#ffb63f' });
+        }
+      }
       for (i = 0; i < EKRAN_SINIR; i++) {
         var sol = i % 2 === 0, gec = (i / EKRAN_SINIR) * 0.55;
         var a = sol ? (-Math.PI / 2 + 0.25 + R() * 0.75) : (-Math.PI / 2 - 0.25 - R() * 0.75);
         var h = 0.75 + R() * 0.75;                        // ekranın kısa kenarı / sn
         ekranP.push({ x: sol ? 0.08 + R() * 0.06 : 0.92 - R() * 0.06, y: 0.5, vx: Math.cos(a) * h, vy: Math.sin(a) * h,
           t: -gec, om: 1.9 - gec * 0.6, aci: R() * TAU, don: (R() - 0.5) * 12, faz: R() * TAU,
-          r: 0.016 + R() * 0.014, renk: KONFETI_RENK[(R() * KONFETI_RENK.length) | 0], sekil: R() < 0.2 ? 1 : 0 });
+          r: 0.016 + R() * 0.014, renk: KONFETI_RENK[(R() * KONFETI_RENK.length) | 0], sekil: R() < 0.2 ? 1 : R() < 0.2 ? 2 : 0 });
       }
     } catch (e) { hata(e); }
   }
@@ -517,7 +524,7 @@
     var i, YAGMUR = 78, YILDIZ = EKRAN_SINIR - YAGMUR;
     for (i = 0; i < YAGMUR; i++) {     // yukarıdan yavaşça yağan konfeti; alttan çıkınca (süre bitene dek) tepeden yeniden düşer
       ekranP.push({ mod: 'yagmur', x: R(), y: -0.04 - R() * 0.5, vx: 0, vy: 0.16 + R() * 0.14, t: -R() * 1.2, om: 99,
-        aci: R() * TAU, don: (R() - 0.5) * 8, faz: R() * TAU, r: 0.014 + R() * 0.012, renk: KONFETI_RENK[(R() * KONFETI_RENK.length) | 0], sekil: R() < 0.2 ? 1 : 0, tohum: (R() * 1e6) | 0 });
+        aci: R() * TAU, don: (R() - 0.5) * 8, faz: R() * TAU, r: 0.014 + R() * 0.012, renk: KONFETI_RENK[(R() * KONFETI_RENK.length) | 0], sekil: R() < 0.2 ? 1 : R() < 0.25 ? 2 : 0, tohum: (R() * 1e6) | 0 });
     }
     for (i = 0; i < YILDIZ; i++) {     // dişlilerden fışkıran yıldızlar (sırayla, 2 köşe)
       var sol = i % 2 === 0, a = -Math.PI / 2 + (sol ? 1 : -1) * (0.25 + R() * 0.75), h = 0.75 + R() * 0.5;
@@ -600,7 +607,8 @@
     var px = o.x * ew + Math.sin(o.faz + o.t * 2.2) * m * 0.025, py = o.y * eh, rr = o.r * m;
     ctx.globalAlpha = son;
     ctx.save(); ctx.translate(px, py); ctx.rotate(o.aci); ctx.fillStyle = o.renk;
-    if (o.sekil) { ctx.beginPath(); ctx.arc(0, 0, rr * 0.45, 0, TAU); ctx.fill(); }
+    if (o.sekil === 2) { var sg = 0.5 + 0.5 * Math.abs(Math.cos(o.faz + o.t * 3)); ctx.fillRect(-rr * 1.3, -rr * 0.12 * sg - 0.5, rr * 2.6, rr * 0.24 * sg + 1); }
+    else if (o.sekil) { ctx.beginPath(); ctx.arc(0, 0, rr * 0.45, 0, TAU); ctx.fill(); }
     else { var s = Math.abs(Math.cos(o.faz + o.t * 6)); ctx.fillRect(-rr * 0.5 * s - 0.5, -rr * 0.3, rr * s + 1, rr * 0.6); }
     ctx.restore();
   }
@@ -679,7 +687,8 @@
         var px = o.x * ew + Math.sin(o.faz + o.t * 4) * m * 0.006, py = o.y * eh, rr = o.r * m;
         ctx.globalAlpha = al;
         ctx.save(); ctx.translate(px, py); ctx.rotate(o.aci); ctx.fillStyle = o.renk;
-        if (o.sekil) { ctx.beginPath(); ctx.arc(0, 0, rr * 0.45, 0, TAU); ctx.fill(); }
+        if (o.sekil === 2) { var sg2 = 0.5 + 0.5 * Math.abs(Math.cos(o.faz + o.t * 3)); ctx.fillRect(-rr * 1.3, -rr * 0.12 * sg2 - 0.5, rr * 2.6, rr * 0.24 * sg2 + 1); }
+        else if (o.sekil) { ctx.beginPath(); ctx.arc(0, 0, rr * 0.45, 0, TAU); ctx.fill(); }
         else { var s = Math.abs(Math.cos(o.faz + o.t * 8)); ctx.fillRect(-rr * 0.5 * s - 0.5, -rr * 0.3, rr * s + 1, rr * 0.6); }
         ctx.restore();
       }
@@ -700,7 +709,7 @@
   EFEKT.kutlaniyor = kutlaniyor; EFEKT.sayi = sayi;
 
   // kazanınca motor kutla() çağırmasa da kutlama olsun (iki kez çağrı tek kutlama sayılır)
-  try { global.OLAY && OLAY.on && OLAY.on('kazandi', function (d) { var n = (global.BOLUMLER && BOLUMLER.length) || 10; kutla(d && d.no >= n ? 'final' : (d && d.no === 10 && n > 10 ? 'ara' : undefined)); }); } catch (e) { hata(e); }
+  try { global.OLAY && OLAY.on && OLAY.on('kazandi', function (d) { var n = (global.BOLUMLER && BOLUMLER.length) || 10; kutla(d && d.no >= n ? 'final' : (d && d.no % 10 === 0 && d.no < n ? 'ara' : undefined)); }); } catch (e) { hata(e); }
   try { global.OLAY && OLAY.on && OLAY.on('hedef', hedefParilti); } catch (e) { hata(e); }
   try { global.OLAY && OLAY.on && OLAY.on('sifirlandi', function () { izler = {}; }); } catch (e) { hata(e); }
 })(window);

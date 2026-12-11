@@ -78,3 +78,21 @@ Olaylar: `bolumBasladi {no}`, `parcaAlindi {p}`, `parcaBirakildi {p, yuva}`, `ca
 - Yeni parça tipleri (parca ajanı): `araba` (dinamik, tekerlekli tahta araba: rampadan iner, düzde uzun yuvarlanır, önündekini iter), `balon` (dinamik, hafif, yukarı süzülür; üstündeki şeyi kaldırmaz; değdiği zili çalabilir ya da tavandaki hedefe ulaşır; korkutucu patlama YOK — hedefe ulaşınca yumuşakça parlar), `bant` (sabit yürüyen bant/konveyör, üstündeki gövdeleri baktığı yöne taşır; dönen silindirler çizimi; donebilir). Mevcut 13 tip BOZULMAZ.
 - Yeni hedef (isteğe bağlı): `yildiz_kavanoz` (HEDEF: içine top/balon girince ışıl ışıl yanar) — bölümler 3 hedef çeşidinden fazlasını kullanabilsin.
 - Bölüm seçimi 20 kart (yatayda 4×5 ya da 2 sayfa; dokunma ≥ 70 pt), final kartı son bölüm.
+
+## 4. TUR EKLERİ (50 bölüm, yardımsız oyun, alt kenar) — ayrıntı: `PLAN50.md`
+- **50 bölüm**, sırayla açılır: `OYUN.acikMi(no)` → `no === 1 || kazanilan.indexOf(no - 1) >= 0`. `?hepsiAcik`, `?atla&bolum=N` ve `?oto` kilidi yok sayar.
+  FİNAL = 50 (altın kart, büyük kutlama, `final` sesi); 10/20/30/40 "ara final" (bakır kart).
+- Yeni bölüm dosyaları: `src/bolumler9.js` (21–25), `bolumler10.js` (26–30), `bolumler11.js` (31–35), `bolumler12.js` (36–40), `bolumler13.js` (41–45), `bolumler14.js` (46–50).
+  Alanlar: `gosterYuva`, `yapisma`, `ipucuSonra` YAZILMAZ (motor yok sayar); `sesler: { giris, bitis }` (ipucu/ogret yok).
+  Zorluk: 21–30 2–3 parça; 31–40 3 parça + 1 şaşırtmaca (gereksiz parça); 41–50 3–4 parça + şaşırtmaca; 50 büyük final 4–5 parça.
+- **Yardım yok**: yuva hayaleti, ipucu parıltısı/sesi, gösteren el, boşta yardım, Çalıştır halkası, tepsi parıltısı, mıknatıs kalktı.
+  Yanlış yerleşimde makine yine çalışır; başarısızlıkta sahne en az 2,5 sn olduğu gibi kalır (top nereye düştü görünsün), sonra yumuşakça kur'a döner.
+  Yapışma sabit 40 birim ("tık" payı). `OYUN.bilgi()` alanları aynı adlarla kalır (`ipucu:false`, `el:false`, `yardim:0`).
+- **Tek seferlik sıfırlama**: `localStorage.mucitFezaSifir !== '2026-12-11'` ise yalnız `mucitFeza*` kayıtları silinir, belirteç yazılır (`localStorage.clear()` yok).
+- **Alt kenar kuralı**: ekran altından yukarı `max(safe-area-inset-bottom + 48, 64)` px içinde dokunulacak hiçbir şey yok (iPad ana ekran kaydırması oyunu arkaya atıyordu).
+  Yatayda tepsi sağ dikey şeritte; Çalıştır/sıfırla şeritte; ev düğmesi sol üstte. Kamera kancası: `ARAYUZ.sahneAlani(ew, eh)` → `{x,y,w,h}` (motor sahneyi buraya sığdırır).
+- **Menü**: 5 sayfa × 10 kart, pirinç oklar + sayfa noktaları + yana kaydırma; altın yıldız (çözüldü), kilit (kapalı), sıradaki bölüm hafif parlar.
+- Yeni parça tipleri (`parcalar.js`): `boru` (sabit bakır dirsek, topu 90° çevirir, `ozellik.r`), `sarkac` (pim + ipli demir top, `ozellik.ip`/`bas`), `cark` (serbest dönen 6 kanatlı su çarkı, `ozellik.r`).
+  Anlatıcı: `ad_boru`, `ad_sarkac`, `ad_cark`. Tepsiden alınan parçada `ozellik` boştur; `ozellik` yalnız sabit parçada.
+- Grafik: `atolye.js`/`efekt.js` zenginleştirildi (hedef `kareMs` < 4 ms); `parcalar.js` çizimleri cilalandı, fizik aynı.
+- Sesler: b21–b50 `giris`/`bitis` cümleleri `gen_voice.py` içindeki `BOLUM` sözlüğünde kalıcıdır.

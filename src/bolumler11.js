@@ -22,16 +22,16 @@
       { tip: 'raf', x: 730, y: 215, aci: 0.3, ozellik: { w: 340 } },
       { tip: 'top', x: 620, y: 140 },
       { tip: 'raf', x: 1058, y: 690, aci: 1.5708, ozellik: { w: 220 } }, // arka duvar: banttan gelen topu durdurur
-      { tip: 'sepet', x: 640, y: 945 },
+      { tip: 'sepet', x: 880, y: 945 },
       ask(900, 420, -0.32, 300, -0.3, 24, 26), ask(900, 420, -0.32, 300, 0.3, 24, 50),
       ask(700, 620, 0, 320, -0.3, 30, 60), ask(700, 620, 0, 320, 0.3, 30, 60),
-      ask(890, 800, -0.32, 300, -0.3, 24, 60), ask(890, 800, -0.32, 300, 0.3, 24, 60)
+      ask(1050, 800, -0.32, 300, -0.3, 24, 60), ask(1050, 800, -0.32, 300, 0.3, 24, 60)
     ],
-    tepsi: [{ tip: 'rampa', adet: 2 }, { tip: 'bant', adet: 1 }, { tip: 'kutu', adet: 1 }],
+    tepsi: [{ tip: 'rampa', adet: 2 }, { tip: 'bant', adet: 1 }],
     yuvalar: [
       { tip: 'rampa', x: 900, y: 420, aci: 0.32, ayna: -1 },
       { tip: 'bant', x: 700, y: 620, aci: 0, ayna: 1 },
-      { tip: 'rampa', x: 890, y: 800, aci: 0.32, ayna: -1 }
+      { tip: 'rampa', x: 1050, y: 800, aci: 0.32, ayna: -1 }
     ],
     sesler: { giris: 'b31_giris', bitis: 'b31_bitis' }
   });
@@ -45,12 +45,11 @@
       { tip: 'raf', x: 650, y: 851, aci: 0, ozellik: { w: 120 } },
       { tip: 'cicek', x: 540, y: 900 },
       { tip: 'raf', x: 300, y: 930, aci: 1.5708, ozellik: { w: 140 } }, // arka duvar: dökülen top Feza'ya kadar gitmesin
-      ask(640, 400, 0.32, 300, -0.3, 24, 50), ask(640, 400, 0.32, 300, 0.3, 24, 50),
+      { tip: 'rampa', x: 640, y: 400, aci: 0.32, ayna: 1 }, // ikinci rampa (sabit)
       ask(960, 620, 0, 320, -0.3, 30, 50), ask(960, 620, 0, 320, 0.3, 30, 50)
     ],
-    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'bant', adet: 1 }, { tip: 'kova', adet: 1 }, { tip: 'yay', adet: 1 }],
+    tepsi: [{ tip: 'bant', adet: 1 }, { tip: 'kova', adet: 1 }],
     yuvalar: [
-      { tip: 'rampa', x: 640, y: 400, aci: 0.32, ayna: 1 },
       { tip: 'bant', x: 960, y: 620, aci: 0, ayna: -1 },
       { tip: 'kova', x: 650, y: 790, aci: 0, ayna: -1 }
     ],
@@ -73,7 +72,7 @@
       { tip: 'zil', x: 800, y: 50, ozellik: { zincir: 0 } },
       { tip: 'raf', x: 800, y: 989, aci: 0, ozellik: { w: 110 } }
     ],
-    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'kaldirac', adet: 1 }, { tip: 'balon', adet: 1 }, { tip: 'pervane', adet: 1 }],
+    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'kaldirac', adet: 1 }, { tip: 'balon', adet: 1 }],
     yuvalar: [
       { tip: 'rampa', x: 1070, y: 475, aci: 0.32, ayna: -1 },
       { tip: 'kaldirac', x: 510, y: 930, aci: 0.42, ayna: -1 },
@@ -95,7 +94,7 @@
       ask(850, 480, 0.32, 300, -0.3, 24, 50), ask(850, 480, 0.32, 300, 0.3, 24, 50),
       { tip: 'sepet', x: 580, y: 945 }
     ],
-    tepsi: [{ tip: 'pervane', adet: 2 }, { tip: 'rampa', adet: 1 }, { tip: 'balon', adet: 1 }],
+    tepsi: [{ tip: 'pervane', adet: 2 }, { tip: 'rampa', adet: 1 }],
     yuvalar: [
       { tip: 'pervane', x: 300, y: 215, aci: 0, ayna: 1 },
       { tip: 'rampa', x: 850, y: 480, aci: 0.32, ayna: 1 },
@@ -117,10 +116,11 @@
       { tip: 'rampa', x: 860, y: 150, aci: 0.3, ayna: 1, ozellik: { w: 280 } },
       { tip: 'top', x: 790, y: 85 },
       { tip: 'zil', x: 1345, y: 502, ozellik: { zincir: 400 } },
+      { tip: 'raf', x: 1425, y: 470, aci: 1.5708, ozellik: { w: 160 } }, // ikinci zilden sekip üçüncüye gitmesin
       ask(1130, 440, 0.32, 300, -0.3, 24, 50), ask(1130, 440, 0.32, 300, 0.3, 24, 50),
       // alt sıra: bant yolu
-      { tip: 'rampa', x: 840, y: 550, aci: 0.3, ayna: 1, ozellik: { w: 280 } },
-      { tip: 'top', x: 770, y: 485, ozellik: { renk: '#f2b52c' } },
+      { tip: 'rampa', x: 900, y: 550, aci: 0.3, ayna: 1, ozellik: { w: 280 } },
+      { tip: 'top', x: 830, y: 485, ozellik: { renk: '#f2b52c' } },
       { tip: 'zil', x: 1475, y: 607, ozellik: { zincir: 500 } },
       ask(1260, 680, 0, 320, -0.3, 30, 50), ask(1260, 680, 0, 320, 0.3, 30, 50)
     ],

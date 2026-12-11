@@ -12,7 +12,7 @@
       { tip: 'raf', x: 210, y: 450, aci: 0.22, ozellik: { w: 300 } },
       { tip: 'araba', x: 130, y: 382, aci: 0.22 },
       { tip: 'raf', x: 850, y: 620, aci: 0, ozellik: { w: 420 } },
-      { tip: 'domino', x: 720, y: 554 },
+      { tip: 'domino', x: 680, y: 554 },
       { tip: 'domino', x: 960, y: 554 },
       { tip: 'domino', x: 1030, y: 554 },
       { tip: 'raf', x: 945, y: 430, aci: 0, ozellik: { w: 530 } }, // tavan kirişi: yukarıdan bir şey düşüp dominoya/zile değmesin

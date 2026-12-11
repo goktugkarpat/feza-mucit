@@ -96,3 +96,16 @@ Olaylar: `bolumBasladi {no}`, `parcaAlindi {p}`, `parcaBirakildi {p, yuva}`, `ca
   Anlatıcı: `ad_boru`, `ad_sarkac`, `ad_cark`. Tepsiden alınan parçada `ozellik` boştur; `ozellik` yalnız sabit parçada.
 - Grafik: `atolye.js`/`efekt.js` zenginleştirildi (hedef `kareMs` < 4 ms); `parcalar.js` çizimleri cilalandı, fizik aynı.
 - Sesler: b21–b50 `giris`/`bitis` cümleleri `gen_voice.py` içindeki `BOLUM` sözlüğünde kalıcıdır.
+
+## 5. TUR EKLERİ (100 bölüm, yeni parçalar, yeni odalar) — ayrıntı: `PLAN100.md`
+- **100 bölüm**, sırayla açılır (kural aynı). FİNAL = 100 (altın kart, en büyük kutlama, `final` sesi); 10, 20 … 90 ara final (bakır kart).
+  Yeni bölüm dosyaları: `src/bolumler15.js` (51–55), `bolumler16.js` (56–60), `bolumler17.js` (61–65), `bolumler18.js` (66–70), `bolumler19.js` (71–75),
+  `bolumler20.js` (76–80), `bolumler21.js` (81–85), `bolumler22.js` (86–90), `bolumler23.js` (91–95), `bolumler24.js` (96–100). index.html sırası bolumler14.js'ten sonra.
+- **Şaşırtmaca kuralı (ebeveyn düzeltmesi):** gereksiz parça YALNIZ `no % 5 === 0` bölümlerde ve en çok 1 tane; öteki bölümlerde tepsideki her parça gereklidir.
+- **Yeni parça tipleri** (27 tip): `src/parcalar2.js` → `miknatis`, `firlatici`, `asansor`; `src/parcalar3.js` → `dugme`, `kapi`, `isinlayici`, `ampul` (hedef).
+  Yazım ve sınırlar: PLAN100.md sonundaki "kullanım notu". `top` için `ozellik.metal:true` (mıknatıs çeker). Kanal mantığı: düğme basılır / ampul yanar (`acar`) → aynı `kanal`daki kapı açılır, ampul yanar. Asansörlü bölümlerde `sure` 15 yaz.
+  Anlatıcı adları: `ad_miknatis`, `ad_firlatici`, `ad_asansor`, `ad_dugme`, `ad_kapi`, `ad_isinlayici`, `ad_ampul`.
+- **Atölye odaları** (`ATOLYE.oda(no)` → `bal` 1–50, `gece` 51–60, `sera` 61–70, `cati` 71–80, `kis` 81–90, `altin` 91–100): yalnız arka plan/pano/şerit görünümü değişir, fizik aynı;
+  ara finallerde (60, 70, 80, 90) odaya özgü kutlama, 100'de en büyük final. Test için `ATOLYE.odaZorla('gece')`.
+- **Menü:** 10 sayfa × 10 kart; sayfa/kart rengi odaya göre tonlanır; 100. kart büyük altın.
+- Sesler: `b51`–`b100` `giris`/`bitis` cümleleri ve yeni `ad_*` cümleleri `gen_voice.py` içindeki `GENEL`/`BOLUM` sözlüklerinde kalıcıdır (toplam 215 cümle).

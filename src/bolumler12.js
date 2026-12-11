@@ -15,7 +15,7 @@
       { tip: 'raf', x: 880, y: 726, aci: 0.04, ozellik: { w: 320 } },
       { tip: 'sepet', x: 1430, y: 905 }
     ],
-    tepsi: [{ tip: 'boru', adet: 1 }, { tip: 'rampa', adet: 1 }, { tip: 'domino', adet: 1 }],
+    tepsi: [{ tip: 'boru', adet: 1 }, { tip: 'rampa', adet: 1 }],
     yuvalar: [
       { tip: 'boru', x: 560, y: 570, aci: 0, ayna: 1 },
       { tip: 'rampa', x: 1190, y: 787, aci: 0.32, ayna: 1 }
@@ -35,7 +35,7 @@
       { tip: 'raf', x: 1305, y: 296, aci: 0, ozellik: { w: 260 } },
       { tip: 'zil', x: 1305, y: 380, ozellik: { zincir: 0 } }
     ],
-    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'yay', adet: 1 }, { tip: 'kutu', adet: 1 }],
+    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'yay', adet: 1 }],
     yuvalar: [
       { tip: 'rampa', x: 950, y: 625, aci: 0.32, ayna: 1 },
       { tip: 'yay', x: 1281, y: 965, aci: -0.1, ayna: 1 }
@@ -45,7 +45,6 @@
 
   // 38 — Su Çarkı (çark ilk kez): top eğik raftan yuvarlanır, rafın ucundan çukura düşecek →
   // (çark) topu yakalayıp çukurun üstünden öbür rafa taşır → raf biter → (yürüyen bant) → huniden sepete düşer.
-  // Şaşırtmaca: sandık.
   bolum({
     no: 38, ad: 'Su Çarkı', konu: 'çark topu çukurdan geçirir', sure: 18,
     sabit: [
@@ -57,7 +56,7 @@
       { tip: 'huni', x: 1445, y: 720 },
       { tip: 'sepet', x: 1445, y: 905 }
     ],
-    tepsi: [{ tip: 'cark', adet: 1 }, { tip: 'bant', adet: 1 }, { tip: 'kutu', adet: 1 }],
+    tepsi: [{ tip: 'cark', adet: 1 }, { tip: 'bant', adet: 1 }],
     yuvalar: [
       { tip: 'cark', x: 462, y: 470, aci: 0, ayna: 1 },
       { tip: 'bant', x: 1120, y: 643, aci: 0, ayna: 1 }
@@ -75,7 +74,7 @@
       { tip: 'raf', x: 815, y: 376, aci: 0, ozellik: { w: 230 } },
       { tip: 'cicek', x: 1480, y: 900, ozellik: { gerek: 3 } }
     ],
-    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'kova', adet: 1 }, { tip: 'boru', adet: 1 }, { tip: 'huni', adet: 1 }],
+    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'kova', adet: 1 }, { tip: 'boru', adet: 1 }],
     yuvalar: [
       { tip: 'rampa', x: 572, y: 329, aci: 0.32, ayna: 1 },
       { tip: 'kova', x: 860, y: 315, aci: 0, ayna: 1 },

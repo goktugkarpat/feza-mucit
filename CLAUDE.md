@@ -20,8 +20,11 @@ hızlı yanıp sönme yok. Dokunma alanları ≥ 70 pt, sürükle-bırak cömert
 | `index.html`, `src/ortak.js`, `SPEC.md`, `sw.js`, `manifest.webmanifest` | çatı, ortak yardımcılar (`MF`, `OLAY`), internetsiz çalışma |
 | `src/oyun.js` | döngü, kamera, Matter motoru, sürükle-bırak, Çalıştır/Hoppala/kazanma, `?oto` |
 | `src/parcalar.js` | parça tipleri (`PARCA.TIPLER`, 20 tip; yeni: `boru`, `sarkac`, `cark`): fizik + çizim + tepsi ikonu |
+| `src/parcalar2.js` | 5. tur yeni tipler: `miknatis`, `firlatici`, `asansor` (+ metal top çizimi) |
+| `src/parcalar3.js` | 5. tur yeni tipler: `dugme`, `kapi`, `isinlayici`, `ampul` (hedef; kanal mantığı) |
 | `src/bolumler.js` … `bolumler14.js` | 50 bölüm (1–5, 6–8, 9–10, 11–12, 13–14, 15–16, 17–18, 19–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50; `BOLUMLER.push`): sabit parçalar, tepsi, çözüm yuvaları, sesler (1–20 eski alanlar yok sayılır: yardım kalktı) |
-| `src/atolye.js` | atölye arka planı ve ön plan ışığı (`ATOLYE`) |
+| `src/bolumler15.js` … `bolumler24.js` | 51–100 (beşer bölüm: 51–55 … 96–100); 100 = en büyük final |
+| `src/atolye.js` | atölye arka planı ve ön plan ışığı (`ATOLYE`); 5 yeni oda: gece, sera, çatı katı, kış, altın salon (`ATOLYE.oda(no)`, test: `ATOLYE.odaZorla`) |
 | `src/arayuz.js`, `style.css` | tepsi, düğmeler, başlık/bölüm seçimi, kazanma ekranı (`ARAYUZ`) |
 | `src/efekt.js` | toz, kıvılcım, konfeti, su, yıldız (`EFEKT`) |
 | `src/ses.js`, `gen_voice.py`, `sesler/*.mp3` | efekt sentezi + anlatıcı kayıtları (`SES`) |
@@ -32,7 +35,7 @@ hızlı yanıp sönme yok. Dokunma alanları ≥ 70 pt, sürükle-bırak cömert
 ## Test
 Her zaman görünmez tarayıcı + sessiz: `index.html?sessiz`. Bayraklar: `&atla` (başlığı atla), `&bolum=N`, `&oto` (kendi çözer),
 `&hiz=N`, `&sw0` (service worker kapalı). Durum: `OYUN.bilgi()` → `{durum, bolum, deneme, kazanilan, hatalar, kareMs}`; hatalar `MF.hatalar`'da.
-Ayrıca `&hepsiAcik` (kilitleri aç). Örnek: `index.html?sessiz&atla&bolum=1&oto&hiz=4` 50 bölümü sırayla çözmeli; büyük final son bölümdedir (`BOLUMLER.length` = 50); hata listesi boş kalmalı.
+Ayrıca `&hepsiAcik` (kilitleri aç). Örnek: `index.html?sessiz&atla&bolum=1&oto&hiz=6` 100 bölümü sırayla çözmeli (parçalar hâlinde denenir); büyük final son bölümdedir (`BOLUMLER.length` = 100); hata listesi boş kalmalı.
 Fizikte rastgelelik parça kimliğine (`p.id`, oyunda artan sayaç) BAĞLANMASIN: aynı bölüm tek başına çözülüp önceki bölümden gelince
 çözülmeyebiliyor (16'da oldu). Kova damlaları bu yüzden kovanın yerine bağlı (`parcalar.js`). Bölüm değişince hem tek başına hem 1→50 zincirle dene.
 
@@ -57,3 +60,12 @@ Yalnız ebeveyn "yükle / GitHub'a gönder" deyince: `yayinla.command` (depo `go
 - **Tek seferlik sıfırlama**: belirteç `mucitFezaSifir = '2026-12-11'`; ilk açılışta yalnız `mucitFeza*` kayıtları silinir (Feza baştan başlar). Belirteci değiştirmek yeniden sıfırlar.
 - Test bayrağı `?hepsiAcik` bütün kilitleri açar.
 - Seslerde `gen_voice.py` yeni edge-tts sürümü ister (`pip install -U edge-tts`; eski sürüm 403 verdi); Windows'ta ffmpeg PATH'te olmalı.
+
+## Ebeveyn kararı (11 Aralık 2026) — ikinci karar: 100 bölüm, ayrıntı `PLAN100.md`
+- "Feza bu oyunu çok beğendi, **100 bölüme** çıkaralım; yeni bölümlere yeni eklemeler, ilginçlikler isteriz." → 51–100 eklendi; yardımsız oyun, alt kenar kuralı, sıralı kilit aynen.
+- **Odalar** (yalnız görünüm): 1–50 bal rengi atölye, 51–60 gece, 61–70 sera, 71–80 çatı katı, 81–90 kış, 91–100 altın mucit salonu. Her oda ilk bakışta belli (pano rengi, çerçeve, zemin şeridi, şerit nesneleri).
+  60/70/80/90 ara finallerinde odaya özgü kutlama; 100 en büyük final.
+- **Yeni tipler** (7, toplam 27 parça sınıfı; hedef olan ampul dahil): `miknatis`, `firlatici`, `asansor` (`parcalar2.js`); `dugme`, `kapi`, `isinlayici`, `ampul` (`parcalar3.js`). Anlatıcı adları `ad_*`.
+- **Şaşırtmaca düzeltmesi:** "Alakasız araçlar çıkıyor ve onları kullanmadan bölüm tamamlanabiliyor." → gereksiz parça yalnız `no % 5 === 0` bölümlerde ve en çok 1 tane; öteki her bölümde tepsideki HER parça gerekli (biri eksikse kazanılmaz).
+- Asansörlü bölümlerde `sure: 15`; menü 10 sayfa × 10 kart.
+- Sesler: b51–b100 ve yeni `ad_*` cümleleri `gen_voice.py` içinde kalıcı (215 cümle; yeni cümle için `pip install -U edge-tts` ve ffmpeg PATH'te olsun).

@@ -14,7 +14,7 @@
       { tip: 'raf', x: 820, y: 500, aci: 0.12, ozellik: { w: 300 } },
       { tip: 'sepet', x: 1450, y: 945 }
     ],
-    tepsi: [{ tip: 'boru', adet: 2 }, { tip: 'rampa', adet: 1 }, { tip: 'balon', adet: 1 }],
+    tepsi: [{ tip: 'boru', adet: 2 }, { tip: 'rampa', adet: 1 }],
     yuvalar: [
       { tip: 'boru', x: 640, y: 222, aci: 1.5708, ayna: -1 },
       { tip: 'boru', x: 1100, y: 536, aci: 1.5708, ayna: -1 },
@@ -37,7 +37,7 @@
       { tip: 'domino', x: 1350, y: 667 },
       { tip: 'zil', x: 1490, y: 640, ozellik: { zincir: 400 } }
     ],
-    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'sarkac', adet: 1 }, { tip: 'domino', adet: 2 }, { tip: 'kutu', adet: 1 }],
+    tepsi: [{ tip: 'rampa', adet: 1 }, { tip: 'sarkac', adet: 1 }, { tip: 'domino', adet: 2 }],
     yuvalar: [
       { tip: 'rampa', x: 560, y: 520, aci: 0.32, ayna: 1 },
       { tip: 'sarkac', x: 1040, y: 420, aci: 0, ayna: 1 },
@@ -56,7 +56,7 @@
       { tip: 'raf', x: 880, y: 575, aci: 0.06, ozellik: { w: 360 } },
       { tip: 'yildiz_kavanoz', x: 1480, y: 450, ozellik: { ters: true } }
     ],
-    tepsi: [{ tip: 'cark', adet: 1 }, { tip: 'rampa', adet: 1 }, { tip: 'yay', adet: 1 }, { tip: 'huni', adet: 1 }],
+    tepsi: [{ tip: 'cark', adet: 1 }, { tip: 'rampa', adet: 1 }, { tip: 'yay', adet: 1 }],
     yuvalar: [
       { tip: 'cark', x: 590, y: 440 },
       { tip: 'rampa', x: 1130, y: 700, aci: 0.32, ayna: 1 },
@@ -77,7 +77,7 @@
       { tip: 'top', x: 1330, y: 240 },
       { tip: 'sepet', x: 685, y: 945 }
     ],
-    tepsi: [{ tip: 'boru', adet: 2 }, { tip: 'rampa', adet: 1 }, { tip: 'kova', adet: 1 }],
+    tepsi: [{ tip: 'boru', adet: 2 }, { tip: 'rampa', adet: 1 }],
     yuvalar: [
       { tip: 'boru', x: 329, y: 560, aci: 3.1416, ayna: 1 },
       { tip: 'boru', x: 756, y: 523, aci: 1.5708, ayna: 1 },

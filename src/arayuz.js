@@ -550,6 +550,7 @@
     g.save(); yd(g, ix, iy, iw, ih, rad); g.clip();
     var fg = g.createLinearGradient(0, iy, 0, iy + ih);
     fg.addColorStop(0, '#42643f'); fg.addColorStop(1, '#2b4630');
+    if (global.YENIMENU) fg = global.YENIMENU.kece(g, iy, ih);
     g.fillStyle = fg; g.fillRect(ix, iy, iw, ih);
     var R = rnd(tohum || 77), nn = Math.min(9000, Math.round(iw * ih / (55 * u * u)));
     for (var i = 0; i < nn; i++) {
@@ -979,7 +980,13 @@
     } catch (e) { hata('baslik', e); try { ctx.restore(); } catch (x) { } }
   };
 
+  function oynat() {
+    try { if (global.SES && SES.ac) SES.ac(); } catch (e) { }
+    ses('tik'); ic.ekran = 'secim'; komut('basla');
+  }
   function girisCiz(ctx, ew, eh, o, z, u, dik, m) {
+    var b = global.YENIMENU && global.YENIMENU.kapak(ctx, ew, eh, z, altYasak(u));
+    if (b) return hedefEkle('oynat', b.x, b.y, b.r * 1.15, oynat);
     // tabela (iplerle asılı, çok hafif salınım)
     var tw = dik ? ew * 0.86 : Math.min(ew * 0.62, eh * 1.05), th = tw * 0.27;
     var tx = ew / 2, ty = dik ? eh * 0.07 : eh * 0.06;
@@ -1014,10 +1021,7 @@
     ctx.save(); ctx.translate(px, py); ctx.scale(s, s); ctx.translate(-px, -py);
     atolyeDugme(ctx, px, py, pr, 'yesil', basmaP('oynat', z), gUcgen, -z * 0.6 * 10 / 18);
     ctx.restore();
-    hedefEkle('oynat', px, py, pr * 1.15, function () {
-      try { if (global.SES && SES.ac) SES.ac(); } catch (e) { }
-      ses('tik'); ic.ekran = 'secim'; komut('basla');
-    });
+    hedefEkle('oynat', px, py, pr * 1.15, oynat);
   }
 
   function hedefTipi(B) {
@@ -1309,6 +1313,7 @@
     tahta(g, pad, pad, w, h, k * 0.1, 300 + no * 17, false);
     var ton = odaTon(no);
     if (ton) { g.fillStyle = 'rgba(' + ton.rgb + ',' + ton.kart + ')'; yd(g, pad, pad, w, h, k * 0.1); g.fill(); }
+    if (global.YENIMENU) global.YENIMENU.kart(g, pad, w, h, k, no, yd, vida);
     var bv = g.createLinearGradient(0, pad, 0, pad + h);   // üst kenar ışığı, alt kenar gölgesi (kabartma)
     bv.addColorStop(0, 'rgba(255,240,200,0.28)'); bv.addColorStop(0.12, 'rgba(255,240,200,0)'); bv.addColorStop(0.88, 'rgba(40,15,0,0)'); bv.addColorStop(1, 'rgba(40,15,0,0.3)');
     g.fillStyle = bv; yd(g, pad, pad, w, h, k * 0.1); g.fill();

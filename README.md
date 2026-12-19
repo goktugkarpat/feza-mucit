@@ -102,8 +102,9 @@ Kutlama konfetisi de odanın renklerini alır. 60, 70, 80 ve 90'da odaya özgü 
 
 ## Yapım
 
-Bu oyun, Feza'nın babası **Göktuğ Karpat** (@goktugkarpat) ile yapay zekâ yardımcısı **Claude Code** (Anthropic) birlikte çalışarak yapılmıştır.
-Fikir ve kararlar ailenindir; kod, çizimler, bölüm tasarımları ve seslendirme düzenlemeleri bu yardımcıyla birlikte yazılmıştır.
+Bu oyun, Feza'nın babası **Göktuğ Karpat** (@goktugkarpat) ile yapay zekâ yardımcıları **Claude Code** (Anthropic) ve **Codex** (OpenAI) birlikte çalışarak yapılmıştır.
+Fikir ve kararlar ailenindir; kod, çizimler, bölüm tasarımları ve seslendirme düzenlemeleri bu yardımcılarla birlikte yazılmıştır.
 Fizik için [Matter.js](https://brm.io/matter-js/) (MIT lisansı, `lib/LICENSE-matter.txt`) kullanılır. Oyun içindeki Feza, ailenin onayladığı
 3B modelden (Kayıp Işıklar oyunu) çıkarılmış resimlerdir; açılış resmi ve atölye panosu bu oyun için ayrıca hazırlanmış çizimlerdir.
+GitHub'daki kayıtlarda bu yardımcılar ortak yazar olarak görünür: [Claude](https://github.com/claude) ve [Codex](https://github.com/codex).
 Oyun yalnızca Feza için, kâr amacı olmadan yapılmış bir aile projesidir.

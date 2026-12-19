@@ -26,11 +26,13 @@ hızlı yanıp sönme yok. Dokunma alanları ≥ 70 pt, sürükle-bırak cömert
 | `src/bolumler15.js` … `bolumler24.js` | 51–100 (beşer bölüm: 51–55 … 96–100); 100 = en büyük final |
 | `src/atolye.js` | atölye arka planı ve ön plan ışığı (`ATOLYE`); 5 yeni oda: gece, sera, çatı katı, kış, altın salon (`ATOLYE.oda(no)`, test: `ATOLYE.odaZorla`) |
 | `src/arayuz.js`, `style.css` | tepsi, düğmeler, başlık/bölüm seçimi, kazanma ekranı (`ARAYUZ`) |
+| `src/yenipano.js`, `resim/board.webp` | yeni atölye görünümü: ahşap/pirinç çerçeveli turkuaz pano (`ATOLYE.ciz`/`cizOn`'u sarar; odalar panoda yalnız renk tonuyla ayrılır, tablonun dışı kalan geniş/dik ekranda eski oda çizimi görünür) |
+| `src/yenimenu.js`, `resim/cover.webp` | resimli açılış (kapak + yeşil oynat düğmesi) ve onluk gruplara göre renkli bölüm kartları (`YENIMENU`; `arayuz.js` çağırır) |
 | `src/efekt.js` | toz, kıvılcım, konfeti, su, yıldız (`EFEKT`) |
 | `src/ses.js`, `gen_voice.py`, `sesler/*.mp3` | efekt sentezi + anlatıcı kayıtları (`SES`) |
 | `src/feza.js`, `resim/feza_*.png` | Feza'nın pozları (`FEZA`) |
 | `lib/matter.min.js` | Matter.js 0.20.0 (global `Matter`, ES module değil) |
-| `icons/`, `README.md`, `yayinla.command` | simgeler (180/192/512), tanıtım, yayınlama |
+| `icons/`, `README.md`, `ekran/*.jpg`, `yayinla.command` | simgeler (180/192/512), tanıtım ve ekran görüntüleri, yayınlama |
 
 ## Test
 Her zaman görünmez tarayıcı + sessiz: `index.html?sessiz`. Bayraklar: `&atla` (başlığı atla), `&bolum=N`, `&oto` (kendi çözer),

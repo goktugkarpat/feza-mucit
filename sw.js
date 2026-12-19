@@ -4,7 +4,7 @@
    Dosya eklenince/değişince listeyi ve sürümü yenile (paket_swliste.py). */
 'use strict';
 const PREFIX = 'feza-mucit-';
-const CACHE = PREFIX + 'vAtolye19c';
+const CACHE = PREFIX + 'vAtolye19d';
 const DOSYALAR = [
   'src/yenipano.js', 'src/yenimenu.js', 'resim/board.webp', 'resim/cover.webp',
   './',

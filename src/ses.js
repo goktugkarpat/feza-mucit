@@ -520,15 +520,16 @@
       return SES.konus('ovgu');
     } catch (e) { hata('ovgu', e); return false; }
   };
-  // parça adı: konuşma sürüyorsa ya da aynı ad az önce söylendiyse geçer
-  var adSon = {};
+  // Aynı parça adını oturumda bir kez söyle, peş peşe ad sayma.
+  var duyulanAd = new Set(), sonAd = -Infinity;
   SES.parcaAdi = function (tip) {
     try {
-      if (!tip || simdiki) return false;
       var simdi = Date.now();
-      if (adSon[tip] && simdi - adSon[tip] < 12000) return false;
-      adSon[tip] = simdi;
-      return SES.konus('ad_' + tip);
+      if (!tip || simdiki || bekleyen || duyulanAd.has(tip) || simdi - sonAd < 15000) return false;
+      if (!SES.konus('ad_' + tip)) return false;
+      duyulanAd.add(tip);
+      sonAd = simdi;
+      return true;
     } catch (e) { hata('parcaAdi', e); return false; }
   };
 
@@ -563,7 +564,7 @@
 
   /* ---------------- oyun olaylarına bağlı konuşmalar ----------------
      Motor yalnız bölümün giris/ipucu/bitis cümlelerini söyler; gerisini SES olaylardan yürütür. */
-  var bolumNo = 0, bolumCalisma = 0;
+  var bolumNo = 0, tur = 0, ogretildi = new Set(), denendi = new Set();
   function bolumSes(ad) {
     try {
       var L = global.BOLUMLER || [];
@@ -591,22 +592,31 @@
   try {
     var O = global.OLAY;
     if (O && O.on) {
-      O.on('bolumBasladi', function (v) { bolumNo = v && v.no || 0; bolumCalisma = 0; });
+      O.on('bolumBasladi', function (v) { bolumNo = v && v.no || 0; tur++; });
       O.on('parcaAlindi', function (v) {
         var p = v && v.p; if (!p || p.sabit) return;
         SES.parcaAdi(p.tip);
       });
       O.on('calisti', function () {
-        bolumCalisma++;
-        var og = bolumCalisma === 1 && bolumSes('ogret');
-        if (og) { SES.konus(og); return; }  // ilk çalıştırmada fizik fikri anlatılır (giriş sürüyorsa ardından)
-        if (!simdiki && Math.random() < 0.35) SES.konus('calistir');
+        tur++;
+        var og = bolumSes('ogret');
+        if (og && !ogretildi.has(og) && !simdiki && SES.konus(og)) ogretildi.add(og);
       });
-      O.on('hoppala', function () { setTimeout(function () { SES.konus('hoppala'); }, 350); });
+      O.on('hoppala', function () {
+        var no = bolumNo, an = tur;
+        if (!no || denendi.has(no)) return;
+        denendi.add(no);
+        setTimeout(function () {
+          if (an === tur && !simdiki && !bekleyen && (!global.OYUN || global.OYUN.durumVerisi().hoppala))
+            SES.konus('hoppala');
+        }, 350);
+      });
       // oyun sonu: son bölüm (BOLUMLER.length) bitince "final" cümlesi (övgünün yerine); 'bitti'de söylenmediyse orada
       O.on('kazandi', function (v) {
         var no = v && v.no || bolumNo;
+        tur++;
         if (sonBolum(no)) { finalDe(); return; }
+        if (bolumSes('bitis')) return;
         setTimeout(function () { susunca(function () { setTimeout(function () { SES.ovgu(); }, 300); }); }, 400);
       });
       O.on('bitti', function () { if (Date.now() - finalSon > 30000) { finalSon = Date.now(); SES.sus(); SES.konus('final'); } });

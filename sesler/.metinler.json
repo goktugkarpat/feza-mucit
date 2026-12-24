@@ -1,280 +1,942 @@
 {
- "hosgeldin": "Mucit atölyesine hoş geldin Feza!",
- "calistir_1": "Haydi bakalım, makineyi çalıştıralım!",
- "calistir_2": "Makine çalışıyor. Bak bak!",
- "hoppala_1": "Hoppala! Bir daha deneyelim.",
- "hoppala_2": "Hoppala! Olsun, yine deneriz.",
- "hoppala_3": "Hoppala! Biraz değiştirip tekrar deneyelim mi?",
- "ovgu_1": "Aferin Feza!",
- "ovgu_2": "Harika bir makine yaptın!",
- "ovgu_3": "Sen gerçek bir mucitsin!",
- "ovgu_4": "Vay, ne güzel çalıştı!",
- "ovgu_5": "Süpersin, küçük mucit!",
- "ad_rampa": "Rampa!",
- "ad_domino": "Domino!",
- "ad_yay": "Zıplayan yay!",
- "ad_kaldirac": "Tahterevalli!",
- "ad_top": "Top!",
- "ad_raf": "Tahta raf!",
- "ad_kova": "Kova!",
- "b1_giris": "Top sepete gitmek istiyor. Ona bir rampa koyar mısın?",
- "b1_ogret": "Top aşağı yuvarlanır, çünkü her şey aşağı düşer!",
- "b1_ipucu": "Rampayı boşluğun üstüne koy. Parlayan yere bak!",
- "b1_bitis": "Top rampadan yuvarlandı, sepete girdi!",
- "b2_giris": "Zili çaldırmak için dominoları sıraya diz!",
- "b2_ogret": "Bir domino ötekini iter, hepsi sırayla devrilir!",
- "b2_ipucu": "Dominoları yan yana, zile doğru diz.",
- "b2_bitis": "Dın dın! Dominolar zili çaldı!",
- "b3_giris": "Top yukarıdaki sepete nasıl çıkar? Bir yay dene!",
- "b3_ogret": "Top yaya çarpınca geri sıçrar, yukarı zıplar!",
- "b3_ipucu": "Yayı topun düştüğü yere koy.",
- "b3_bitis": "Hop! Top zıpladı, sepete girdi!",
- "b4_giris": "Küçük top zile uçmak istiyor. Tahterevalliyi kur!",
- "b4_ogret": "Bir uca bastırınca öbür uç yukarı kalkar!",
- "b4_ipucu": "Tahterevalliyi büyük topun altına koy.",
- "b4_bitis": "Fırladı! Zil çaldı!",
- "b5_giris": "Çiçek susamış! Kovayı rafa koy, top kovayı devirsin.",
- "b5_ogret": "Kova devrilince su aşağı akar!",
- "b5_ipucu": "Kovayı rafa, rampayı boşluğa koy. Parlayan yerlere bak!",
- "b5_bitis": "Çiçek suyu içti ve açtı!",
- "ad_pervane": "Pervane!",
- "ad_huni": "Huni!",
- "ad_kutu": "Sandık!",
- "final": "Bütün makineleri sen çalıştırdın! Atölyenin en büyük mucidi sensin Feza!",
- "b6_giris": "Top bu boşluğu geçemiyor. Ona rüzgârla yardım edelim!",
- "b6_ogret": "Pervane döndükçe rüzgâr eser, rüzgâr da topu iter.",
- "b6_ipucu": "Pervaneyi topun arkasına koy. Rampayı da iki küçük tahtanın üstüne yerleştir.",
- "b6_bitis": "Vay canına! Rüzgâr topu uçurdu, sepete kondurdu!",
- "b7_giris": "Top yukarıdan düşecek. Onu zile kadar nasıl götürürüz?",
- "b7_ogret": "Huni, düşen topu toplar ve tam ortadan bırakır.",
- "b7_ipucu": "Huniyi topun altına koy. Rampayı iki tahtaya, dominoyu zilin yanına koy.",
- "b7_bitis": "Harika! Huni topu yakaladı, dominolar devrildi, zil çaldı!",
- "b8_giris": "Bu sandık çok ağır. Kayarsa dominoları devirebilir mi?",
- "b8_ogret": "Ağır sandık kayınca önündekini iter. Dominolar da birbirini iter.",
- "b8_ipucu": "Rampayı iki küçük tahtanın üstüne eğik koy. Sandığı da rampanın tepesine yerleştir.",
- "b8_bitis": "Süper! Sandık kaydı, dominolar devrildi, top sepete düştü!",
- "b9_giris": "Top yukarıdaki rafta duruyor. Onu sepete nasıl ulaştırırız?",
- "b9_ogret": "Pervane topu üfler. Huni düşen topu yakalar. Yay da topu zıplatır.",
- "b9_ipucu": "Pervaneyi topun arkasına koy. Huniyi iki tutamağa, yayı tahta altlığa koy.",
- "b9_bitis": "Süper! Top uçtu, huniden geçti, zıpladı ve sepete girdi!",
- "b10_giris": "Şimdi büyük makine! Her şey sırayla çalışacak. Eksik üç parçayı bul!",
- "b10_ogret": "Bir parça ötekini iter, o da sonrakini. Hepsi sırayla çalışır.",
- "b10_ipucu": "Pervaneyi topun arkasına koy. Rampayı boşluğa, yayı yerdeki altlığa koy.",
- "b10_bitis": "Yaşasın! Zil çaldı, çiçek açtı, top sepete girdi. Ne büyük bir makine!",
- "ad_araba": "Araba!",
- "ad_balon": "Balon!",
- "ad_bant": "Yürüyen bant!",
- "b11_giris": "Bu tahta arabanın tekerlekleri var! Araba zili çalabilir mi?",
- "b11_ogret": "Araba yokuştan iner, düz yolda uzun uzun gider ve önündekini iter.",
- "b11_ipucu": "Arabayı yukarıdaki rampanın tepesine koy. Diğer rampayı da yoldaki boşluğa yerleştir.",
- "b11_bitis": "Vay! Araba yokuştan indi, yolda gitti, zili çaldı!",
- "b12_giris": "Yıldız kavanozu bir top bekliyor! Topu oraya kim taşıyacak?",
- "b12_ogret": "Yürüyen bant üstündeki topu taşır. Huni de topu tam aşağıya bırakır.",
- "b12_ipucu": "Bandı tahtanın ucuna koy. Huniyi de iki direğin arasına koy.",
- "b12_bitis": "Harika! Bant taşıdı, huni bıraktı, kavanoz ışıl ışıl yandı!",
- "b17_giris": "Küçük araba topa gitmek istiyor. Ama yol kopuk!",
- "b17_ogret": "Pervane arabayı üfler. Yürüyen bant da üstündekini taşır.",
- "b17_ipucu": "Pervaneyi arabanın arkasına koy. Bandı da yoldaki boşluğa yerleştir.",
- "b17_bitis": "Harika! Araba bantta gitti, topu sepete düşürdü!",
- "b18_giris": "Bugün zil konseri var! Top üç zili de çalabilir mi?",
- "b18_ogret": "Rampa topu yana yollar. Yay da topu yukarı zıplatır.",
- "b18_ipucu": "Rampayı ilk zilin altına koy. Yayı da alttaki rampanın ucuna, yere koy.",
- "b18_bitis": "Bravo! Üç zil de çaldı. Ne güzel bir şarkı!",
- "b19_giris": "Balon postası! Araba balonu itsin, balon da yıldız kavanozuna uçsun.",
- "b19_ogret": "Yürüyen bant üstündekini taşır. Balon çok hafiftir, yukarı süzülür.",
- "b19_ipucu": "Rampayı arabanın önündeki boşluğa koy. Bandı da yerdeki boş yere yerleştir.",
- "b19_bitis": "Yaşasın! Balon postası yerine ulaştı!",
- "b20_giris": "Bu senin en büyük makinen! Eksik üç parçayı bul!",
- "b20_ogret": "Araba iter, bant taşır, balon uçar, top zıplar. Hepsi birlikte çalışır.",
- "b20_ipucu": "Bandı iki rafın arasına koy. Rampayla yayı da parlayan yerlere koy.",
- "b20_bitis": "Yaşasın! Bütün makine çalıştı!",
- "b13_giris": "Balon yukarı uçmak istiyor! Zile kadar nasıl gidecek?",
- "b13_ogret": "Balon hep yukarı süzülür. Eğik tahta, balona yol gösterir.",
- "b13_ipucu": "Tahtaları merdivendeki boş basamaklara koy. Balon tahtaların altından zile kayar.",
- "b13_bitis": "Vay canına! Balon süzüldü, zil çaldı!",
- "b14_giris": "İki top, iki yol! İkisi de yerine ulaşsın.",
- "b14_ogret": "İki yolda da bir parça eksik. İki topa da yardım et.",
- "b14_ipucu": "Rampayı soldaki boşluğa koy. Huniyi de kavanozun üstüne yerleştir.",
- "b14_bitis": "Harika! İki top da aynı anda yerine ulaştı!",
- "b15_giris": "Top merdivenden inmek istiyor. Ama iki basamak kayıp!",
- "b15_ogret": "Top basamaktan basamağa iner. Yürüyen bant da onu geri taşır.",
- "b15_ipucu": "Boşluklara bak. Kayıp basamakları oraya koy.",
- "b15_bitis": "Hop hop hop! Top merdivenden indi, kavanoz ışıl ışıl yandı!",
- "b16_giris": "İki çiçek susamış, zil de çalmak istiyor. Hepsini birden yapabilir misin?",
- "b16_ogret": "Kovaya bir şey değince devrilir, su akar. Yay da topu yukarı zıplatır.",
- "b16_ipucu": "Sandığı en üstteki kaydırağa koy. Yayı da topun düştüğü yere yerleştir.",
- "b16_bitis": "Vay! İki çiçek de açtı, zil de çaldı!",
- "yardim_koy": "Bir parçayı parmağınla tut, yukarı sürükle.",
- "yardim_yer": "Parlayan yere bak! Parça oraya gidebilir.",
- "yardim_calistir": "Hepsi yerinde! Şimdi yuvarlak düğmeye bas.",
- "ad_boru": "Boru!",
- "ad_sarkac": "Sarkaç!",
- "ad_cark": "Su çarkı!",
- "b21_giris": "Arabayı dominolara çarptırıp zili çaldırabilir misin?",
- "b21_bitis": "Harika! Dominolar tek tek devrildi, zil çaldı!",
- "b22_giris": "Topu sepete ulaştırabilir misin?",
- "b22_bitis": "Çok güzel! Top sepete düştü!",
- "b23_giris": "Balonla suyu çiçeğe ulaştırabilir misin?",
- "b23_bitis": "Süper! Çiçek su içti ve açıldı!",
- "b24_giris": "Topu yıldız kavanozuna ulaştırabilir misin?",
- "b24_bitis": "Yıldızlar ışıl ışıl yandı!",
- "b25_giris": "Sandığı fırlatıp zili çaldırabilir misin?",
- "b25_bitis": "Vay canına! Sandık uçtu, zil çaldı!",
- "b26_giris": "Balon yukarı süzülüyor. Onu yıldız kavanozuna ulaştırabilir misin?",
- "b26_bitis": "Harika! Balon yıldız kavanozuna uçtu.",
- "b27_giris": "Top zili çaldırabilir mi? Hadi dene.",
- "b27_bitis": "Çın çın! Zil çaldı.",
- "b28_giris": "Dominolar devrilince zil çalabilir mi? Dene bakalım.",
- "b28_bitis": "Bütün dominolar devrildi ve zil çaldı!",
- "b29_giris": "İki çiçek de çok susamış. Onlara su verebilir misin?",
- "b29_bitis": "Çiçekler suyunu içti ve açtı!",
- "b30_giris": "Büyük makine hazır. Zil, çiçek ve yıldız kavanozu hep birlikte çalışabilir mi?",
- "b30_bitis": "Süper mucit! Büyük makine bütün işleri yaptı.",
- "b31_giris": "Top yukarıdan aşağı zikzak yaparak inecek. Onu sepete ulaştırabilir misin?",
- "b31_bitis": "Harika! Top sepete girdi!",
- "b32_giris": "Çiçek çok susamış. Ona su ulaştırabilir misin?",
- "b32_bitis": "Çiçek açtı! Ne güzel!",
- "b33_giris": "Yıldız kavanozunu ışıldatıp zili çaldırabilir misin?",
- "b33_bitis": "Kavanoz parladı, zil çaldı! Süper!",
- "b34_giris": "Top rafta duruyor. Onu sepete ulaştırabilir misin?",
- "b34_bitis": "Bravo! Top sepete düştü!",
- "b35_giris": "Üç tane zil var. Hepsini çaldırabilir misin?",
- "b35_bitis": "Üç zil de çaldı! Müthiş!",
- "b36_giris": "Topu sepete götürebilir misin?",
- "b36_bitis": "Çok güzel! Top boruda döndü ve sepete girdi!",
- "b37_giris": "Demir topla zili çaldırabilir misin?",
- "b37_bitis": "Harika! Demir top sallandı, zil çaldı!",
- "b38_giris": "Topu çukurdan geçirip sepete ulaştırabilir misin?",
- "b38_bitis": "Süper! Su çarkı topu karşıya taşıdı!",
- "b39_giris": "Çiçeğe su ulaştırabilir misin?",
- "b39_bitis": "Çok güzel! Su boruda aktı, çiçek açıldı!",
- "b40_giris": "Topu sepete, suyu da çiçeğe ulaştırabilir misin?",
- "b40_bitis": "Müthiş! Atölyedeki iki makine de çalıştı!",
- "b41_giris": "Topu sepete ulaştırabilir misin?",
- "b41_bitis": "Harika! Top boruların içinden geçip sepete girdi!",
- "b42_giris": "Zili çaldırabilir misin?",
- "b42_bitis": "Çın çın! Sarkaç dominoları devirdi, zil çaldı!",
- "b43_giris": "Topu yıldız kavanozuna ulaştırabilir misin?",
- "b43_bitis": "Bravo! Çark topu aşağı taşıdı, yıldızlar parladı!",
- "b44_giris": "Balonla zili çaldırıp topu sepete ulaştırabilir misin?",
- "b44_bitis": "Çok güzel! Balon zili çaldı, top da sepete girdi!",
- "b45_giris": "Çiçeği sulayabilir misin?",
- "b45_bitis": "Yaşasın! Sarkaçlar kovayı devirdi, çiçek su içti!",
- "b46_giris": "Topu sepete ulaştırabilir misin?",
- "b46_bitis": "Harika! Bakır boru topu doğru yere taşıdı.",
- "b47_giris": "Topu zile ulaştırabilir misin?",
- "b47_bitis": "Çok güzel! Zil çaldı.",
- "b48_giris": "Su çiçeğe ulaşabilir mi?",
- "b48_bitis": "Yaşasın! Çiçek açtı.",
- "b49_giris": "Balonu yıldız kavanozuna götürebilir misin?",
- "b49_bitis": "Süper! Balon yıldızlara ulaştı.",
- "b50_giris": "Üç makineyi birlikte çalıştırabilir misin?",
- "b50_bitis": "Bravo Mucit Feza! En büyük makineyi sen yaptın!",
- "ad_miknatis": "Mıknatıs!",
- "ad_firlatici": "Fırlatıcı!",
- "ad_asansor": "Asansör!",
- "ad_dugme": "Düğme!",
- "ad_kapi": "Kapı!",
- "ad_isinlayici": "Sihirli tüp!",
- "ad_ampul": "Ampul!",
- "b51_bitis": "Yaşasın! Top sepete girdi, balon yıldız kavanozuna uçtu!",
- "b51_giris": "Top aşağı inecek, balon yukarı çıkacak. İkisini de varış yerine ulaştırabilir misin?",
- "b52_bitis": "Harika yolculuk! Top sepete girdi!",
- "b52_giris": "Top uzun bir yolculuğa çıkacak. Onu sepete ulaştırabilir misin?",
- "b53_bitis": "Yaşasın! Top duvarın üstünden uçtu, sepete girdi!",
- "b53_giris": "Duvarın ötesindeki sepeti doldurabilir misin?",
- "b54_bitis": "Çok güzel! Top fırladı, su aktı, çiçek açtı!",
- "b54_giris": "Çiçeği sulayabilir misin?",
- "b55_bitis": "Çın çın! Zil çaldı, top sepete girdi! Harikasın!",
- "b55_giris": "Zili çaldırıp topu sepete ulaştırabilir misin?",
- "b56_bitis": "Yaşasın! İki top da yarışı bitirdi!",
- "b56_giris": "Kırmızı top ile mavi top yarışıyor. İkisini de varış yerine ulaştırabilir misin?",
- "b57_bitis": "Çın çın! Top gitti, geri geldi, zil çaldı!",
- "b57_giris": "Top sağa gidip geri dönecek. Zili çaldırabilir misin?",
- "b58_bitis": "Bravo! Araba koştu, balon uçtu, çiçek açtı!",
- "b58_giris": "Çiçeği sulayıp yıldız kavanozunu da ışıldatabilir misin?",
- "b59_bitis": "Harika! Top huniden boruya, borudan sepete gitti!",
- "b59_giris": "Topu sepete ulaştırabilir misin?",
- "b60_bitis": "Muhteşem! Yıldızlar gecesi çok güzel oldu! Sen gerçek bir mucitsin!",
- "b60_giris": "Sepeti, zili, çiçeği ve yıldız kavanozunu birlikte çalıştırabilir misin?",
- "b61_bitis": "Yaşasın! Mıknatıs topu çekti, top sepete girdi!",
- "b61_giris": "Demir top yolunu şaşırmış. Onu sepete ulaştırabilir misin?",
- "b62_bitis": "Bravo! Demir top sepete, tahta top zile gitti!",
- "b62_giris": "İki top yola çıktı. Zili çaldırıp sepeti de doldurabilir misin?",
- "b63_bitis": "Hop! Top havada uçtu, sepete düştü!",
- "b63_giris": "Top çok uzağa gidecek. Onu sepete ulaştırabilir misin?",
- "b64_bitis": "Çın çın! Zil çaldı, top sepete girdi!",
- "b64_giris": "Topu zile çarptırıp sepete düşürebilir misin?",
- "b65_bitis": "Harika! Çiçek suyunu içti, serada her yer güzel!",
- "b65_giris": "Çiçek susamış. Onu sulayabilir misin?",
- "b66_bitis": "Yaşasın! Top yukarı çıktı, rüzgâr da onu sepete üfledi!",
- "b66_giris": "Topu yukarı çıkarıp sepete ulaştırabilir misin?",
- "b67_bitis": "Harika! Araba yolculuk yaptı, çiçek su içti!",
- "b67_giris": "Arabayı yolculuğa çıkarıp çiçeği sulayabilir misin?",
- "b68_bitis": "Bravo! Düğmeye bastın, kapı açıldı!",
- "b68_giris": "Topu sepete ulaştırabilir misin?",
- "b69_bitis": "Süper! Balon düğmeye bastı, kapı açıldı!",
- "b69_giris": "Kapıyı açıp topu sepete götürebilir misin?",
- "b70_bitis": "Muhteşem! Sera şenliği başladı! Sen gerçek bir mucitsin!",
- "b70_giris": "Sepeti doldurup çiçeği de sulayabilir misin?",
- "b71_bitis": "Harika! Top sihirli tüpe girdi, duvarın ötesinden çıktı!",
- "b71_giris": "Topu sepete ulaştırabilir misin?",
- "b72_bitis": "Bravo! Mıknatıs topu havaya çekti, yay da zili çaldırdı!",
- "b72_giris": "Demir topu zile ulaştırabilir misin?",
- "b73_bitis": "Yaşasın! Bir ampul yandı, ötekisi de ışıldadı!",
- "b73_giris": "İki ampulü de yakabilir misin?",
- "b74_bitis": "Çın çın! Işık yandı, kapı açıldı, araba zili çaldı!",
- "b74_giris": "Ampulü yakıp zili çaldırabilir misin?",
- "b75_bitis": "Muhteşem! Rüzgâr, ışık ve sihirli tüp birlikte çalıştı!",
- "b75_giris": "Ampulü yakıp mavi topu sepete ulaştırabilir misin?",
- "b76_bitis": "Yaşasın! Mavi demir top zile, kırmızı top çiçeğe gitti!",
- "b76_giris": "Kırmızı top ile mavi top yola çıkıyor. İkisini de hedefine ulaştırabilir misin?",
- "b77_bitis": "Vay canına! Top büyülü tüpten girdi, sepetin tepesinde çıktı!",
- "b77_giris": "Top yola çıkıyor. Onu sepete ulaştırabilir misin?",
- "b78_bitis": "Harika! Işıklar sırayla yandı!",
- "b78_giris": "İki top ve iki ampul var. İkisini de yakabilir misin?",
- "b79_bitis": "Yaşasın! Balon uçtu, kapı açıldı, top fırladı, çiçek suya kavuştu!",
- "b79_giris": "Çiçek çok susamış. Onu sulayabilir misin?",
- "b80_bitis": "Muhteşem! Çatı katı gösterisi harika oldu! Sen gerçek bir mucitsin!",
- "b80_giris": "Çatı katında iki top yola çıkıyor. Çiçeği, zili ve sepeti çalıştırabilir misin?",
- "b81_bitis": "Yaşasın! Düğmeye basıldı, kapı açıldı, mavi top sepete girdi!",
- "b81_giris": "İki top var, biri düğmenin yanında. Mavi topu sepete ulaştırabilir misin?",
- "b82_bitis": "Çın çın! Mancınık fırlattı, ampul yandı, zil çaldı!",
- "b82_giris": "Top asansörün üstünde bekliyor. Ampulü yakıp zili çaldırabilir misin?",
- "b83_bitis": "Harika! Top tüpe girdi, öbür tüpten yukarı fırladı ve ampul yandı!",
- "b83_giris": "Top yolculuğa çıkıyor. Onu sihirli tüpten geçirip ampulü yakabilir misin?",
- "b84_bitis": "Bravo! Balon uçtu, düğmeye bastı, mavi top sepete girdi!",
- "b84_giris": "Mavi top kapının arkasında bekliyor. Onu sepete ulaştırabilir misin?",
- "b85_bitis": "Muhteşem! Işık yandı, kapı açıldı, mavi top tüpten geçip sepete düştü!",
- "b85_giris": "Ampulü yakıp mavi topu sepete ulaştırabilir misin?",
- "b86_bitis": "Vay canına! Top bir yerden girdi, başka yerden çıktı!",
- "b86_giris": "Kırmızı top çok uzaklara gitmek istiyor. Onu sepete ulaştırabilir misin?",
- "b87_bitis": "Harika! Kapı açıldı, mavi top sepete gitti!",
- "b87_giris": "Mavi top kapının arkasında bekliyor. Onu sepete ulaştırabilir misin?",
- "b88_bitis": "Bravo! Top yükseldi, su aktı, çiçek açtı!",
- "b88_giris": "Kırmızı top yukarı çıkacak. Çiçeği sulayabilir misin?",
- "b89_bitis": "Muhteşem! Çelik top yıldızlara kadar uçtu!",
- "b89_giris": "Çelik top karşı tarafa gitmek istiyor. Yıldız kavanozunu ışıldatabilir misin?",
- "b90_bitis": "Yaşasın! Kış şenliği başladı! Sen gerçek bir mucitsin!",
- "b90_giris": "Ampulü yakabilir, zili çaldırabilir ve sepeti de doldurabilir misin?",
- "b91_bitis": "Yaşasın! Ampuller sırayla yandı, top sepete girdi!",
- "b91_giris": "Üç top, iki ampul ve bir sepet var. Hepsini sırayla çalıştırabilir misin?",
- "b92_bitis": "Harika! Top sihirli tüpten uçtu, sepete girdi!",
- "b92_giris": "Top sihirli tüpten geçip öbür tarafa gidecek. Sepete ulaştırabilir misin?",
- "b93_bitis": "Çok güzel! Araba düğmeye bastı, çiçek açtı!",
- "b93_giris": "Araba asansörle yukarı çıkacak. Çiçeği sulayabilir misin?",
- "b94_bitis": "Bravo! Mıknatıs topu savurdu, balon yıldızlara uçtu!",
- "b94_giris": "Çelik topu ve balonu yolculuğa çıkarabilir misin?",
- "b95_bitis": "Muhteşem! Ampul yandı, dominolar devrildi, zil çaldı!",
- "b95_giris": "Salınan demir top her şeyi başlatacak. Zili çaldırabilir misin?",
- "b96_bitis": "Harika! Işık yandı, kapı açıldı, çiçek açtı!",
- "b96_giris": "Kırmızı topla ışığı yakıp kapıyı açabilir misin? Sonra mavi topu da çiçeğe ulaştırabilir misin?",
- "b97_bitis": "Vay! Top yukarı çıktı, ışınlandı ve sepete girdi!",
- "b97_giris": "Asansördeki topu sepete ulaştırabilir misin?",
- "b98_bitis": "Yaşasın! Mıknatıs demir topu çekti, ampul yandı, zil çaldı!",
- "b98_giris": "Kırmızı topla zili çaldırıp demir topla ampulü yakabilir misin?",
- "b99_bitis": "Bravo! Balon düğmeye bastı, kapı açıldı, top uçtu!",
- "b99_giris": "Balonla düğmeye basıp topu sepete uçurabilir misin?",
- "b100_bitis": "Muhteşem! Altın salon ışıl ışıl oldu! Sen en büyük mucitsin!",
- "b100_giris": "Zili, ampulü, yıldız kavanozunu ve sepeti birlikte çalıştırabilir misin?"
+ "kapi_acilis": {
+  "m": "Merhaba Feza! Burada iki kapı var. Hangisini açalım?",
+  "s": 3.96
+ },
+ "kapi_bir": {
+  "m": "Zilli, çiçekli makineler! Haydi, içeri girelim.",
+  "s": 3.54
+ },
+ "kapi_iki": {
+  "m": "Kırmızı top sepetine gitmek istiyor. Ona yardım edelim!",
+  "s": 3.56
+ },
+ "raf": {
+  "m": "İşte ödül rafın! Kazandığın her şey burada.",
+  "s": 3.13
+ },
+ "hosgeldin": {
+  "m": "Merhaba Feza! Atölyemiz yepyeni makinelerle doldu.",
+  "s": 3.69
+ },
+ "calistir_1": {
+  "m": "Hazır mısın? Makine başlıyor!",
+  "s": 1.86
+ },
+ "calistir_2": {
+  "m": "Bak, makine çalışmaya başladı!",
+  "s": 2.08
+ },
+ "hoppala_1": {
+  "m": "Hoppala! Olsun, parçalar yerinde duruyor.",
+  "s": 3.14
+ },
+ "hoppala_2": {
+  "m": "Az kaldı! Bir şeyi değiştirip yine bakalım.",
+  "s": 3.06
+ },
+ "hoppala_3": {
+  "m": "Bu sefer olmadı. Sence neyi oynatalım?",
+  "s": 2.62
+ },
+ "ovgu_1": {
+  "m": "Bravo Feza!",
+  "s": 0.94
+ },
+ "ovgu_2": {
+  "m": "Bu makineyi sen kurdun, harika!",
+  "s": 2.15
+ },
+ "ovgu_3": {
+  "m": "Tam bir mucit gibi düşündün!",
+  "s": 1.65
+ },
+ "ovgu_4": {
+  "m": "Vay, nasıl da güzel çalıştı!",
+  "s": 1.83
+ },
+ "ovgu_5": {
+  "m": "Çok güzel buldun Feza!",
+  "s": 1.45
+ },
+ "final": {
+  "m": "Elli makinenin hepsi çalıştı! Bu atölyenin baş mucidi sensin Feza!",
+  "s": 4.26
+ },
+ "yardim_koy": {
+  "m": "Aşağıdan bir parça tut, makineye doğru sürükle.",
+  "s": 3.03
+ },
+ "yardim_yer": {
+  "m": "Bir parça daha bekliyor. Sence nereye koyalım?",
+  "s": 2.96
+ },
+ "yardim_calistir": {
+  "m": "Bütün parçalar hazır! Şimdi yeşil düğmeye dokun.",
+  "s": 3.16
+ },
+ "oda_bal": {
+  "m": "Burası bal odası! Mis gibi bal kokuyor.",
+  "s": 2.69
+ },
+ "oda_sera": {
+  "m": "Seraya geldik! Her yer çiçek dolu.",
+  "s": 2.34
+ },
+ "oda_deniz": {
+  "m": "Deniz fenerine geldik! Pencereden deniz görünüyor.",
+  "s": 3.39
+ },
+ "oda_kis": {
+  "m": "Kış odasına geldik! Dışarıda lapa lapa kar yağıyor.",
+  "s": 3.32
+ },
+ "oda_gece": {
+  "m": "Gece oldu! Yıldızlar pencereden bize bakıyor.",
+  "s": 3.41
+ },
+ "oda_orman": {
+  "m": "Orman kulübesine geldik! Ağaçlar ne kadar büyük!",
+  "s": 3.32
+ },
+ "oda_cati": {
+  "m": "Çatı katına çıktık! Eski oyuncaklar burada saklanmış.",
+  "s": 3.61
+ },
+ "oda_gar": {
+  "m": "Oyuncak tren garına geldik! Trenler yola hazır.",
+  "s": 3.27
+ },
+ "oda_gokyuzu": {
+  "m": "Gökyüzüne çıktık! Bulutlar ne kadar yakın!",
+  "s": 2.93
+ },
+ "oda_altin": {
+  "m": "Altın odaya geldik! En büyük makineler burada.",
+  "s": 3.13
+ },
+ "ad_rampa": {
+  "m": "Kaydırak gibi bir rampa!",
+  "s": 1.53
+ },
+ "ad_domino": {
+  "m": "Tık diye devrilen domino!",
+  "s": 1.62
+ },
+ "ad_yay": {
+  "m": "Hop hop, zıplatan yay!",
+  "s": 1.66
+ },
+ "ad_kaldirac": {
+  "m": "İnip çıkan tahterevalli!",
+  "s": 1.66
+ },
+ "ad_top": {
+  "m": "Yuvarlanan bir top!",
+  "s": 1.13
+ },
+ "ad_raf": {
+  "m": "Dümdüz bir tahta!",
+  "s": 1.09
+ },
+ "ad_kova": {
+  "m": "Küçük bir kova!",
+  "s": 1.04
+ },
+ "ad_pervane": {
+  "m": "Rüzgâr yapan pervane!",
+  "s": 1.52
+ },
+ "ad_huni": {
+  "m": "Kocaman ağızlı huni!",
+  "s": 1.63
+ },
+ "ad_kutu": {
+  "m": "Tahta bir sandık!",
+  "s": 1.12
+ },
+ "ad_araba": {
+  "m": "Bak, tekerlekli bir araba!",
+  "s": 2.03
+ },
+ "ad_balon": {
+  "m": "Havada uçan balon!",
+  "s": 1.23
+ },
+ "ad_bant": {
+  "m": "Bu, yürüyen bant!",
+  "s": 1.25
+ },
+ "ad_boru": {
+  "m": "İçi boş bir boru!",
+  "s": 1.17
+ },
+ "ad_sarkac": {
+  "m": "Bir o yana, bir bu yana sallanan sarkaç!",
+  "s": 2.84
+ },
+ "ad_cark": {
+  "m": "Suyla dönen çark!",
+  "s": 1.18
+ },
+ "ad_miknatis": {
+  "m": "Demiri çeken mıknatıs!",
+  "s": 1.55
+ },
+ "ad_firlatici": {
+  "m": "Güçlü bir fırlatıcı!",
+  "s": 1.39
+ },
+ "ad_asansor": {
+  "m": "Yukarı çıkan asansör!",
+  "s": 1.5
+ },
+ "ad_dugme": {
+  "m": "Kocaman bir düğme!",
+  "s": 1.4
+ },
+ "ad_kapi": {
+  "m": "Açılıp kapanan kapı!",
+  "s": 1.7
+ },
+ "ad_isinlayici": {
+  "m": "Işıl ışıl, sihirli bir tüp!",
+  "s": 1.72
+ },
+ "ad_ampul": {
+  "m": "Pırıl pırıl bir ampul!",
+  "s": 1.5
+ },
+ "iki:cover": {
+  "m": "Kırmızı topun atölyesine hoş geldin Feza!",
+  "s": 2.53
+ },
+ "iki:map": {
+  "m": "Sıradaki makine hangisi? Dokun, başlayalım!",
+  "s": 3.48
+ },
+ "iki:hint": {
+  "m": "Önce bir parça seç, sonra makinede bir yere dokun.",
+  "s": 3.27
+ },
+ "iki:run": {
+  "m": "Yeşil düğmeye dokun, kırmızı top yola çıksın!",
+  "s": 2.86
+ },
+ "iki:retry": {
+  "m": "Bir parça daha bekliyor. Onu da koyup yine deneyelim!",
+  "s": 3.79
+ },
+ "iki:tryagain": {
+  "m": "Top nereden geçti, gördün mü? Bir parçayı biraz oynatalım.",
+  "s": 3.61
+ },
+ "iki:praise1": {
+  "m": "Bak, kırmızı top sepetine kavuştu!",
+  "s": 2.38
+ },
+ "iki:praise2": {
+  "m": "Yolu sen buldun Feza, bravo!",
+  "s": 2.18
+ },
+ "iki:praise3": {
+  "m": "Yaşasın! Top doğruca sepete girdi.",
+  "s": 2.69
+ },
+ "iki:locked": {
+  "m": "Burası henüz kapalı. Önce sıradaki makineyi çalıştıralım.",
+  "s": 4.4
+ },
+ "iki:final": {
+  "m": "Bu atölyenin bütün makineleri çalışıyor! Haydi kutlayalım!",
+  "s": 3.75
+ },
+ "iki:allDone": {
+  "m": "Elli makinenin hepsi çalışıyor! Sen büyük bir mucitsin Feza!",
+  "s": 3.79
+ },
+ "iki:express": {
+  "m": "Yıldız Ekspresi geldi! Bütün oyuncaklarını getirmiş. Haydi, trene dokun!",
+  "s": 5.05
+ },
+ "iki:encore": {
+  "m": "Şimdi müzik zamanı! Renkli tuşlara dokun, şarkını çal.",
+  "s": 4.16
+ },
+ "iki:page0": {
+  "m": "Çılgın makineler! Rampalar, yaylar, rüzgârlar burada.",
+  "s": 4.54
+ },
+ "iki:page1": {
+  "m": "Paket atölyesi! Bantlar durmadan yürüyor.",
+  "s": 3.05
+ },
+ "iki:page2": {
+  "m": "Ritim bahçesi! Davullar topu zıplatmaya hazır.",
+  "s": 3.3
+ },
+ "iki:page3": {
+  "m": "Gökyüzü iskelesi! Asansörler bulutlara çıkıyor.",
+  "s": 3.68
+ },
+ "iki:page4": {
+  "m": "Fıskiye bahçesi! Sular havaya fışkırıyor.",
+  "s": 2.82
+ },
+ "iki:page5": {
+  "m": "Köpük adası! Köpükler topu uçurmak istiyor.",
+  "s": 2.92
+ },
+ "iki:page6": {
+  "m": "Sirk çadırı! Gösteri birazdan başlıyor.",
+  "s": 2.58
+ },
+ "iki:page7": {
+  "m": "Dönen köprüler! Bu köprüler topu taşımayı çok seviyor.",
+  "s": 3.64
+ },
+ "iki:page8": {
+  "m": "Gezegen salıncağı! Top yıldızların arasında sallanacak.",
+  "s": 3.76
+ },
+ "iki:page9": {
+  "m": "Roket şenliği! Bütün roketler uçmaya hazır.",
+  "s": 2.86
+ },
+ "iki:earlyBelt": {
+  "m": "Bant hep yürür, üstündeki topu okun gösterdiği yere taşır.",
+  "s": 3.96
+ },
+ "iki:earlyDrum": {
+  "m": "Top davula düşünce hop diye havaya zıplar.",
+  "s": 3.01
+ },
+ "iki:earlyLift": {
+  "m": "Top asansöre biner, yukarı çıkar, sonra okun yönüne gider.",
+  "s": 4.4
+ },
+ "iki:midJet": {
+  "m": "Fıskiyenin suyu topu yukarı fırlatır.",
+  "s": 2.2
+ },
+ "iki:midBubble": {
+  "m": "Köpük topu içine alır, yavaş yavaş yukarı taşır.",
+  "s": 3.07
+ },
+ "iki:midCannon": {
+  "m": "Bu sirk oyuncağı topu havaya fırlatır!",
+  "s": 2.33
+ },
+ "iki:lateBridge": {
+  "m": "Top köprüye konunca köprü döner, topu öbür yana bırakır.",
+  "s": 3.73
+ },
+ "iki:latePlanet": {
+  "m": "Gezegen topu yakalar, çevresinde döndürüp fırlatır.",
+  "s": 3.11
+ },
+ "iki:lateRocket": {
+  "m": "Top rokete biner, gökyüzüne çıkar, sonra ileri uçar.",
+  "s": 4.14
+ },
+ "m1_giris": {
+  "m": "Yolun ortası kopmuş! Sarı top sepete nasıl iner?",
+  "s": 3.38
+ },
+ "m1_bitis": {
+  "m": "Top yuvarlandı, zili çaldı, sepete düştü!",
+  "s": 3.06
+ },
+ "m2_giris": {
+  "m": "Taşlar sırayla devrilecek ama biri eksik!",
+  "s": 2.91
+ },
+ "m2_bitis": {
+  "m": "Tık tık tık! Bütün taşlar birbirini devirdi.",
+  "s": 3.09
+ },
+ "m3_giris": {
+  "m": "Mor topun sepeti yukarıda kalmış. Oraya nasıl çıkacak?",
+  "s": 3.44
+ },
+ "m3_bitis": {
+  "m": "Hop, hop, hop! Ne güzel zıpladı!",
+  "s": 3.19
+ },
+ "m4_giris": {
+  "m": "Küçük top yüksekteki zile uçmak istiyor. Büyük top da sepetine!",
+  "s": 4.29
+ },
+ "m4_bitis": {
+  "m": "Büyük top indi, küçük top havalanıp zili çaldı!",
+  "s": 2.88
+ },
+ "m5_giris": {
+  "m": "Çiçek çok uzakta ve susamış. Suyu ona ulaştıralım!",
+  "s": 3.43
+ },
+ "m5_bitis": {
+  "m": "Su kaydıraktan aktı, çiçek gülümsedi!",
+  "s": 2.65
+ },
+ "m6_giris": {
+  "m": "Toplar rafta uyuyor. Onları kim uçuracak?",
+  "s": 2.82
+ },
+ "m6_bitis": {
+  "m": "Rüzgâr esti, toplar uçtu!",
+  "s": 1.62
+ },
+ "m7_giris": {
+  "m": "Yeşil top hep uçup kaçıyor. Onu yakalayıp yukarı gönderelim!",
+  "s": 3.8
+ },
+ "m7_bitis": {
+  "m": "Huni yakaladı, yay fırlattı!",
+  "s": 2.21
+ },
+ "m8_giris": {
+  "m": "Yolda derin bir çukur var. Top nasıl geçecek?",
+  "s": 2.73
+ },
+ "m8_bitis": {
+  "m": "Sandık köprü oldu, top karşıya geçti!",
+  "s": 2.59
+ },
+ "m9_giris": {
+  "m": "İki top, iki ayrı yol! İkisi de evine varsın.",
+  "s": 3.38
+ },
+ "m9_bitis": {
+  "m": "Biri kavanoza, biri sepete. İkisi de vardı!",
+  "s": 3.7
+ },
+ "m10_giris": {
+  "m": "Kocaman bir sera makinesi! İki parçası eksik kalmış.",
+  "s": 4.06
+ },
+ "m10_bitis": {
+  "m": "Rüzgâr, top, taşlar, su… Çiçek açtı!",
+  "s": 3.2
+ },
+ "m11_giris": {
+  "m": "Top iskelenin ucunda bekliyor. Onu sepete kim itecek?",
+  "s": 3.94
+ },
+ "m11_bitis": {
+  "m": "Araba topu itti, zil de şarkı söyledi!",
+  "s": 2.65
+ },
+ "m12_giris": {
+  "m": "Top yıldızlı kavanoza varırsa bütün yıldızlar parlayacak.",
+  "s": 3.86
+ },
+ "m12_bitis": {
+  "m": "Kavanozdaki yıldızlar ışıl ışıl parladı, ne güzel!",
+  "s": 3.19
+ },
+ "m13_giris": {
+  "m": "Balonu uçuralım, zili çalıp yıldızlara çıksın.",
+  "s": 2.91
+ },
+ "m13_bitis": {
+  "m": "Balon denizin üstünden yıldızlara uçtu!",
+  "s": 2.33
+ },
+ "m14_giris": {
+  "m": "Araba yola çıksın, iki çiçek de su içsin.",
+  "s": 2.52
+ },
+ "m14_bitis": {
+  "m": "Çiçekler suyunu içti, ikisi de gülümsedi!",
+  "s": 2.78
+ },
+ "m15_giris": {
+  "m": "Araba yola çıksın, balonları uçursun, zili çalsın.",
+  "s": 3.48
+ },
+ "m15_bitis": {
+  "m": "Balon postası yerine ulaştı! Deniz feneri sana göz kırpıyor!",
+  "s": 4.09
+ },
+ "m16_giris": {
+  "m": "Kartopu yuvarlansın, bütün dominolar sırayla devrilsin.",
+  "s": 3.56
+ },
+ "m16_bitis": {
+  "m": "Domino yılanı kıvrıla kıvrıla sepete vardı!",
+  "s": 2.74
+ },
+ "m17_giris": {
+  "m": "Balon rafın altında kalmış, çiçek de çok susamış.",
+  "s": 3.0
+ },
+ "m17_bitis": {
+  "m": "Balon kovayı devirdi, kışın çiçek açtı!",
+  "s": 2.7
+ },
+ "m18_giris": {
+  "m": "Kartopu yukarıdaki yıldızlı kavanoza girmek istiyor.",
+  "s": 3.14
+ },
+ "m18_bitis": {
+  "m": "Hop! Kartopu zıpladı, yıldızlara kadar çıktı!",
+  "s": 3.42
+ },
+ "m19_giris": {
+  "m": "Kocaman kartopu gelsin, paket havalanıp zili çalsın.",
+  "s": 3.48
+ },
+ "m19_bitis": {
+  "m": "Paket havaya uçtu, zil çınladı!",
+  "s": 2.2
+ },
+ "m20_giris": {
+  "m": "Kar dağından iki top inecek. İkisi de yerine ulaşsın!",
+  "s": 3.57
+ },
+ "m20_bitis": {
+  "m": "Kar dağındaki makine çalıştı! Yıldızlar, çiçek ve sepet, hepsi tamam!",
+  "s": 4.32
+ },
+ "m21_giris": {
+  "m": "Top aydan kayarak gelecek. Hem zili çalsın hem sepete girsin!",
+  "s": 4.1
+ },
+ "m21_bitis": {
+  "m": "Dönerek indi, zili de çaldı! Boru harika bir kaydırak.",
+  "s": 4.13
+ },
+ "m22_giris": {
+  "m": "Kırmızı top karşıya geçemiyor. Mavi topu kim uyandıracak?",
+  "s": 4.16
+ },
+ "m22_bitis": {
+  "m": "Tık diye vurdu, mavi top uyandı, dominolar da zili çaldı!",
+  "s": 4.02
+ },
+ "m23_giris": {
+  "m": "Yıldız kavanozu çukurun öbür yanında bekliyor.",
+  "s": 2.74
+ },
+ "m23_bitis": {
+  "m": "Döne döne geçti, kavanoz pırıl pırıl oldu!",
+  "s": 2.96
+ },
+ "m24_giris": {
+  "m": "Yolda iki yüksek duvar var. Sepet en arkada bekliyor.",
+  "s": 3.36
+ },
+ "m24_bitis": {
+  "m": "Hop, bir daha hop! İki duvarın üstünden de atladı.",
+  "s": 3.62
+ },
+ "m25_giris": {
+  "m": "Gece şenliği başlıyor! Zil, sepet ve kavanoz seni bekliyor.",
+  "s": 4.17
+ },
+ "m25_bitis": {
+  "m": "Zil çaldı, yıldızlar yandı! Gece şenliği çok güzel oldu.",
+  "s": 4.0
+ },
+ "m26_giris": {
+  "m": "Orman çiçeği çok susamış, araba da yola çıkmaya hazır.",
+  "s": 3.32
+ },
+ "m26_bitis": {
+  "m": "Şırıl şırıl aktı, çiçek kocaman açtı!",
+  "s": 2.61
+ },
+ "m27_giris": {
+  "m": "Kırmızı ve mavi top yarışıyor. İkisi de evine varsın!",
+  "s": 3.89
+ },
+ "m27_bitis": {
+  "m": "İkisi de kazandı, ne tatlı bir yarış oldu!",
+  "s": 2.61
+ },
+ "m28_giris": {
+  "m": "Küçük araba uyuyor. Top uzun yoldan gelip onu uyandırsın!",
+  "s": 3.53
+ },
+ "m28_bitis": {
+  "m": "Araba uyandı, düt düt gidip zili çaldı!",
+  "s": 2.84
+ },
+ "m29_giris": {
+  "m": "Balon yukarı, top aşağı gidecek. İkisine de yol yapalım!",
+  "s": 3.86
+ },
+ "m29_bitis": {
+  "m": "Balon yıldızlara, top sepete vardı!",
+  "s": 2.27
+ },
+ "m30_giris": {
+  "m": "Orman şenliğinde hem çiçek açsın hem sepet dolsun!",
+  "s": 2.96
+ },
+ "m30_bitis": {
+  "m": "Çark döndü, su aktı, çiçek açtı! Şenlik başladı.",
+  "s": 2.94
+ },
+ "m31_giris": {
+  "m": "Bu top demirden. Onu sepete götürecek makineyi kurar mısın?",
+  "s": 3.88
+ },
+ "m31_bitis": {
+  "m": "Demir top mıknatısı görünce yolunu değiştirdi.",
+  "s": 3.26
+ },
+ "m32_giris": {
+  "m": "Top, bacanın öbür yanındaki kavanoza ulaşmak istiyor.",
+  "s": 3.55
+ },
+ "m32_bitis": {
+  "m": "Hop! Top bacanın üstünden uçup kavanoza indi.",
+  "s": 3.18
+ },
+ "m33_giris": {
+  "m": "Sarı top aşağıda kalmış. Yukarıdaki zili çalmasına yardım eder misin?",
+  "s": 5.1
+ },
+ "m33_bitis": {
+  "m": "Top yukarı çıktı, sonra zıpladı ve zili çaldı!",
+  "s": 3.16
+ },
+ "m34_giris": {
+  "m": "Araba kapının arkasında bekliyor. Çiçek de çok susamış.",
+  "s": 3.61
+ },
+ "m34_bitis": {
+  "m": "Top bastı, kapı açıldı, araba çiçeği suladı!",
+  "s": 3.42
+ },
+ "m35_giris": {
+  "m": "Yüksek duvar yolu kapatmış. Mor top öbür yana nasıl geçer?",
+  "s": 3.46
+ },
+ "m35_bitis": {
+  "m": "Top burada kayboldu, orada ortaya çıktı!",
+  "s": 2.64
+ },
+ "m36_giris": {
+  "m": "Oyuncak gar karanlık kalmış. Lambaları yakalım mı?",
+  "s": 3.5
+ },
+ "m36_bitis": {
+  "m": "Bir lamba yandı, bütün gar aydınlandı!",
+  "s": 2.56
+ },
+ "m37_giris": {
+  "m": "Araba kalkış lambasını bekliyor. Varınca zili çalacak.",
+  "s": 3.37
+ },
+ "m37_bitis": {
+  "m": "Lamba yandı, araba kalktı, varış zili çaldı!",
+  "s": 2.86
+ },
+ "m38_giris": {
+  "m": "Tramvay arabayı getiriyor. Yeşil top sepete varsın.",
+  "s": 3.34
+ },
+ "m38_bitis": {
+  "m": "Araba itti, yeşil top dönüp sepete girdi.",
+  "s": 2.74
+ },
+ "m39_giris": {
+  "m": "Balon yukarıdaki düğmeye basabilir mi? Çiçek su bekliyor.",
+  "s": 3.54
+ },
+ "m39_bitis": {
+  "m": "Balon bastı, top uçtu, çiçek suya kavuştu!",
+  "s": 3.02
+ },
+ "m40_giris": {
+  "m": "Garda şenlik var! Zil, sepet ve lambalar seni bekliyor.",
+  "s": 3.64
+ },
+ "m40_bitis": {
+  "m": "Zil çaldı, lambalar yandı, gar bayram yerine döndü!",
+  "s": 3.7
+ },
+ "m41_giris": {
+  "m": "Balon rafın altında sıkışmış, mavi top da kapının arkasında bekliyor.",
+  "s": 4.79
+ },
+ "m41_bitis": {
+  "m": "Balon kapıyı açtı, top da yıldızların yanına indi!",
+  "s": 3.39
+ },
+ "m42_giris": {
+  "m": "Çelik top yıldız kavanozuna gitmek istiyor. Kavanoz çok yukarıda!",
+  "s": 3.89
+ },
+ "m42_bitis": {
+  "m": "Çelik top uçtu, bütün yıldızlar parladı!",
+  "s": 2.76
+ },
+ "m43_giris": {
+  "m": "Top ampulü yakabilirse balon da özgür kalacak.",
+  "s": 2.99
+ },
+ "m43_bitis": {
+  "m": "Ampul yandı, balon yıldızlara kavuştu!",
+  "s": 2.52
+ },
+ "m44_giris": {
+  "m": "Araba asansörle göğe çıkıyor, çiçek de susamış.",
+  "s": 3.11
+ },
+ "m44_bitis": {
+  "m": "Araba zili çaldı, çiçek de suyunu içti!",
+  "s": 2.89
+ },
+ "m45_giris": {
+  "m": "Balonlar evlerinde uyuyor, uzaktaki düğme çatıyı açıyor.",
+  "s": 3.61
+ },
+ "m45_bitis": {
+  "m": "Çatı açıldı, balonlar gökyüzünde şenlik yaptı!",
+  "s": 3.23
+ },
+ "m46_giris": {
+  "m": "Işıklar bu kez aşağıdan yukarıya sırayla yanacak.",
+  "s": 3.19
+ },
+ "m46_bitis": {
+  "m": "Bütün ışıklar yandı, yeşil top sepete ışınlandı!",
+  "s": 3.33
+ },
+ "m47_giris": {
+  "m": "Zil çalsın, kuruyan çiçek de su içsin.",
+  "s": 2.88
+ },
+ "m47_bitis": {
+  "m": "Zil çınladı, çiçek kocaman açtı!",
+  "s": 2.26
+ },
+ "m48_giris": {
+  "m": "Sarkaç hazır bekliyor. Altın ışığı yakabilir miyiz?",
+  "s": 3.3
+ },
+ "m48_bitis": {
+  "m": "Dominolar devrildi, altın ışık yandı!",
+  "s": 2.55
+ },
+ "m49_giris": {
+  "m": "Top kuleden inip uzaktaki sepete varmak istiyor.",
+  "s": 3.0
+ },
+ "m49_bitis": {
+  "m": "Top bir kayboldu, bir göründü, sepete kondu!",
+  "s": 2.68
+ },
+ "m50_giris": {
+  "m": "Altın salonda büyük şenlik var, bütün makineler sırasını bekliyor.",
+  "s": 4.15
+ },
+ "m50_bitis": {
+  "m": "Bütün makineler birlikte çalıştı, şenlik başladı!",
+  "s": 3.21
+ },
+ "iki:n1": {
+  "m": "Yolun bir parçası kopmuş. Top sepete nasıl iner?",
+  "s": 3.47
+ },
+ "iki:n2": {
+  "m": "Yolda direkler var. Top onları nasıl aşacak?",
+  "s": 3.16
+ },
+ "iki:n3": {
+  "m": "Top rafta uyuyakalmış. Onu yukarıdaki sepete uçuralım.",
+  "s": 3.86
+ },
+ "iki:n4": {
+  "m": "Taşlar sırayla devrilsin, uyuyan topu uyandırsın.",
+  "s": 3.47
+ },
+ "iki:n5": {
+  "m": "Top çukura düştü. Onu çukurdan kim kaldıracak?",
+  "s": 3.83
+ },
+ "iki:n6": {
+  "m": "Paket bir sağa bir sola gitsin, sepete insin.",
+  "s": 2.99
+ },
+ "iki:n7": {
+  "m": "Sepet bu kez yukarıda. Paket oraya nasıl çıkar?",
+  "s": 3.3
+ },
+ "iki:n8": {
+  "m": "Paket duvarın öbür yanına nasıl geçer?",
+  "s": 2.27
+ },
+ "iki:n9": {
+  "m": "Taşlar devrilince ikinci paket yola çıkar.",
+  "s": 2.51
+ },
+ "iki:n10": {
+  "m": "Paket bütün atölyeyi dolaşsın, sepete varsın.",
+  "s": 2.82
+ },
+ "iki:n11": {
+  "m": "Top güm diye zıplamak istiyor. Haydi ona yardım edelim!",
+  "s": 3.56
+ },
+ "iki:n12": {
+  "m": "Bu kez sepet çok yukarıda. Top oraya nasıl çıkar?",
+  "s": 3.32
+ },
+ "iki:n13": {
+  "m": "Bahçenin öbür ucunda bir davul bekliyor. Top oraya gitsin!",
+  "s": 3.37
+ },
+ "iki:n14": {
+  "m": "Taşlar sırayla devrilecek, ikinci top uyanacak. Bakalım nereye gidecek?",
+  "s": 4.77
+ },
+ "iki:n15": {
+  "m": "Bütün davullar sırayla çalacak. Büyük şölen başlasın!",
+  "s": 4.1
+ },
+ "iki:n16": {
+  "m": "Yüksek duvarın arkasında bir davul var. Top nasıl aşar?",
+  "s": 3.49
+ },
+ "iki:n17": {
+  "m": "Sepet duvarın öbür yanında. Top bulutların üstünden geçsin!",
+  "s": 3.82
+ },
+ "iki:n18": {
+  "m": "Top bir yukarı, bir aşağı gezmek istiyor. Ona yol açalım!",
+  "s": 3.97
+ },
+ "iki:n19": {
+  "m": "Gizemli kapı topu nereye götürecek? Birlikte bakalım!",
+  "s": 3.31
+ },
+ "iki:n20": {
+  "m": "İskelenin en uzun yolculuğu bu. Hazırsan başlayalım!",
+  "s": 3.76
+ },
+ "iki:n21": {
+  "m": "Havuz çok geniş! Top karşı kıyıya nasıl geçer?",
+  "s": 2.85
+ },
+ "iki:n22": {
+  "m": "Top salyangozun kaydırağından iniyor. Onu sepete ulaştıralım!",
+  "s": 3.97
+ },
+ "iki:n23": {
+  "m": "Bahçede sihirli bir halka parlıyor. Top oraya nasıl ulaşır?",
+  "s": 3.96
+ },
+ "iki:n24": {
+  "m": "Karşıdaki mıknatıs topu bekliyor. Top oraya nasıl varır?",
+  "s": 3.68
+ },
+ "iki:n25": {
+  "m": "Top sarayın sepetine gitmek istiyor. Yolu biraz uzun!",
+  "s": 3.39
+ },
+ "iki:n26": {
+  "m": "Kaydırak çok yukarıda kalmış. Topu oraya kim taşıyacak?",
+  "s": 3.88
+ },
+ "iki:n27": {
+  "m": "Pervane dönüyor! Top onun rüzgârına nasıl ulaşır?",
+  "s": 3.42
+ },
+ "iki:n28": {
+  "m": "Top denizin öbür yanındaki sepete gitmek istiyor.",
+  "s": 2.78
+ },
+ "iki:n29": {
+  "m": "Top inci gibi kayacak. Denizi dolaşıp sepetine dönsün!",
+  "s": 3.81
+ },
+ "iki:n30": {
+  "m": "Deniz şenliği başlasın! Bütün oyuncaklar topu bekliyor.",
+  "s": 3.17
+ },
+ "iki:n31": {
+  "m": "Top, sirk sahnesinin üstünden uçmak istiyor!",
+  "s": 3.05
+ },
+ "iki:n32": {
+  "m": "Sihirli çember topu bekliyor. Bakalım top nereden çıkacak?",
+  "s": 4.61
+ },
+ "iki:n33": {
+  "m": "Top basamak basamak en yukarıdaki sepete tırmanacak!",
+  "s": 3.49
+ },
+ "iki:n34": {
+  "m": "Palyaço topu bekliyor. Top çadırda uzun bir tur atsın!",
+  "s": 3.34
+ },
+ "iki:n35": {
+  "m": "Bütün sirk hazır! Top trapezden sepete insin!",
+  "s": 3.93
+ },
+ "iki:n36": {
+  "m": "Köprünün yolu kopmuş. Top yüksekteki sepete nasıl ulaşır?",
+  "s": 4.02
+ },
+ "iki:n37": {
+  "m": "Top denize düşmeden karşıdaki sepete varmak istiyor.",
+  "s": 3.61
+ },
+ "iki:n38": {
+  "m": "Taşlar tıkır tıkır devrilsin, bekleyen top sepetine insin!",
+  "s": 4.51
+ },
+ "iki:n39": {
+  "m": "Top iskelenin üstünde geziyor. Sepetine dönebilir mi?",
+  "s": 3.43
+ },
+ "iki:n40": {
+  "m": "Kaptan top bütün iskeleleri dolaşacak. Yolunu tamamlayalım!",
+  "s": 3.99
+ },
+ "iki:n41": {
+  "m": "Ay bebek topu sallamak istiyor. Haydi sepete ulaştıralım!",
+  "s": 3.69
+ },
+ "iki:n42": {
+  "m": "Top halkalı gezegenin yanından sihirli kapıya gitmek istiyor.",
+  "s": 3.92
+ },
+ "iki:n43": {
+  "m": "Roket hazır! İkiz uydular topu birbirine atmak istiyor.",
+  "s": 3.63
+ },
+ "iki:n44": {
+  "m": "Yıldızlar kayıyor! Top iki gezegende de sallanmak istiyor.",
+  "s": 3.81
+ },
+ "iki:n45": {
+  "m": "Samanyolu ışıl ışıl! Topu uzun bir uzay turuna çıkaralım.",
+  "s": 3.92
+ },
+ "iki:n46": {
+  "m": "Sepet yukarıda bekliyor. Üç, iki, bir, uçuşa hazır mıyız?",
+  "s": 4.23
+ },
+ "iki:n47": {
+  "m": "Gökyüzü şenliği başlıyor! Topu yıldızların arasında uçuralım.",
+  "s": 3.82
+ },
+ "iki:n48": {
+  "m": "Top çok yükseğe çıkacak. Orada onu kim yakalasın?",
+  "s": 3.46
+ },
+ "iki:n49": {
+  "m": "Uzay kuleleri hazır. Topu yıldızlara gönderelim!",
+  "s": 3.31
+ },
+ "iki:n50": {
+  "m": "Bütün oyuncaklar sahnede! Büyük uzay şenliğini başlatalım.",
+  "s": 4.39
+ }
 }

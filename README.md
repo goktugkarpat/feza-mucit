@@ -1,59 +1,80 @@
-# Mucit Feza ⚙️🔔🌷
+# Mucit Feza ⚙️🔔🧺
 
-5 yaşındaki Feza için yapılmış, sıcak bir mucit atölyesinde geçen iki boyutlu fizik bulmacası.
-Pirinç perçinli ahşap çerçeveli derin turkuaz bir pano, üstünde sarmaşıklı pencere, yel değirmeni ve sıcak fenerler, önünde bal rengi tezgâh…
-Feza tepsideki parçaları (rampa, domino, yay, huni, pervane, araba, balon, yürüyen bant, boru, sarkaç, su çarkı, mıknatıs, fırlatıcı, asansör, düğme ve kapı, sihirli tüp, ampul…) parmağıyla panoya yerleştirir,
-yeşil **Çalıştır** düğmesine basar ve zincirleme makinesini izler: top sepete girer, zil çalar, çiçek açar, yıldız kavanozu parlar.
+5 yaşındaki Feza için yapılmış, boyalı bir mucit atölyesinde geçen zincirleme makine bulmacası: **iki kapı, yüz makine**.
+Feza tepsideki parçaları (rampa, domino, yay, pervane, mıknatıs, bant, davul, köpük, roket…) parmağıyla panoya koyar,
+yeşil düğmeye basar ve makineyi izler. Her makinede yol bir yerinden kopuktur; eksik parçayı bulmak Feza'nın işidir.
 
-Kaybetmek yoktur: makine amacına ulaşmazsa anlatıcı "Hoppala!" der, sahne olduğu gibi birkaç saniye kalır (Feza topun nereye
-düştüğünü görür), sonra parçalar yumuşakça yerine döner ve Feza yeniden dener. **Hiçbir yardım yoktur**: yer gösteren hayalet,
-ipucu ışığı ya da el çıkmaz; Feza oyunu öğrendi, kendi düşünür. Feza okuma bilmediği için her şey resimle ve
-doğal bir Türkçe kadın sesiyle anlatılır. Ekranda başlık ve rakamlar dışında yazı yoktur.
-
-Oyun resimli bir açılışla başlar: atölyede Feza, dişlili bir kuş, dominolar, zil ve kıvrımlı bir kaydırak; altta tek bir büyük yeşil oynat düğmesi.
+Kaybetmek yoktur: süre, can ve ceza yok. Makine amacına ulaşmazsa parçalar yerinde kalır, topun gittiği yol noktalarla görünür,
+Feza bir şeyi değiştirip yeniden dener. Parçanın yerini kimse göstermez. Okuma bilmek gerekmez: görevi doğal bir Türkçe kadın sesi anlatır.
 
 **Oyna:** https://goktugkarpat.github.io/feza-mucit/
 
-![Başlık ekranı](ekran/baslik.jpg)
+![Açılış: iki kapı ve ödül rafı](ekran/baslik.jpg)
 
-## 100 bölüm
+## İki kapı
 
-Bölümler **sırayla açılır**: 1. bölüm açıktır, bir bölümü bitirince sonraki açılır. Her onluğun kartları kendi renginde
-(1–10 turkuaz, 11–20 turuncu, 21–30 mavi … 91–100 bal sarısı); 10, 20 … 90 ara final (bakır çerçeveli kart), 100 büyük final (altın çerçeveli kart). Gereksiz parça (**şaşırtmaca**) yalnız 5'in katı bölümlerde ve en çok bir tane olur; öteki bölümlerde tepsideki her parça gerekir.
-41'den itibaren bakır **boru**, **sarkaç** ve **su çarkı**; 51'den sonra yeni parçalar ve odalar (aşağıda).
+Eskiden iki ayrı oyun olan Mucit Feza ile Mucit Feza 2 artık tek simgenin altında. İki kapı da baştan açıktır; Feza istediğine girer, ev düğmesiyle geri döner.
 
-1. Yuvarlan 2. Domino 3. Zıpla 4. Tahterevalli 5. Su 6. Rüzgâr 7. Huni 8. Sandık 9. Üfle, Yakala, Zıplat 10. Büyük Makine (ara final)
-11. Araba 12. Bant 13. Balon 14. İki Yol 15. Merdiven 16. Su Yolu 17. Rüzgâr Arabası 18. Zil Konseri 19. Balon Postası 20. Şaheser (ara final)
-21. Araba Dominosu 22. Çukur 23. Balon ve Kova 24. Yıldız Yolu 25. Mancınık 26. Rüzgârlı Balon 27. Yay Merdiveni 28. Domino Yılanı
-29. Bahçe Arabası 30. Büyük Makine (ara final) 31. Zikzak 32. Geri Dönüş 33. Tahterevalli ve Balon 34. Rüzgâr Yolu 35. Üç Zil
-36. Dirsek Borusu 37. Demir Top 38. Su Çarkı 39. Su Borusu 40. Mucit Atölyesi (ara final) 41. Boru Labirenti 42. Sarkaç Şelalesi
-43. Çark Asansörü 44. Baca ve Boru 45. Çifte Sarkaç 46. Bakır Boru 47. Salıncak Vuruşu 48. Dönen Kanatlar 49. Balon Rüzgârı
-50. Mucit Feza'nın En Büyük Makinesi (ilk büyük final: üç makine birlikte)
+- **Yeşil kapı (zil ve çiçek):** her makinenin amacı başkadır. Zil çalar, çiçek açar, top sepete girer, ampul yanar, yıldız kavanozu parlar.
+- **Kırmızı kapı (kırmızı top ve sepet):** amaç hep aynıdır, kırmızı topu sepete ulaştırmak. Yoldaki çanlar, ampuller ve fırıldaklar top değince çalar.
 
-51'den 100'e her yeni bölümün kendi fikri var: topla balonun yarışı, sahnenin ucundan ucuna giden zincirler, ampulün kapıyı açması, sihirli tüple sahnenin üstünden altına geçen top, asansörle taşınan araba…
-100. bölüm altın salondaki **en büyük final**dir.
+Her kapıda 10 oda, her odada 5 makine var. Makineler kolaydan zora sıralıdır ve sırayla açılır: ilkleri tek parçayla çözülür, sonlara doğru üç dört parça gerekir.
+Tepsideki her parça gereklidir. Her odanın beşinci makinesinde küçük bir kutlama, ellincide büyük final vardır.
+
+## Yeşil kapının odaları
+
+| Makine | Oda | Yeni neler var? |
+|---|---|---|
+| 1–5 | Bal atölyesi | rampa, domino, yay, tahterevalli, su kovası |
+| 6–10 | Sera | pervane, huni, sandık |
+| 11–15 | Deniz feneri | araba, yürüyen bant, balon |
+| 16–20 | Kış atölyesi | domino yılanı, kartopu zıplaması, paket mancınığı |
+| 21–25 | Gece atölyesi | boru, sarkaç, su çarkı |
+| 26–30 | Orman kulübesi | su yolu, baca, uyuyan araba |
+| 31–35 | Çatı katı | mıknatıs, fırlatıcı, asansör, düğme ile kapı, sihirli tüp |
+| 36–40 | Oyuncak tren garı | ampuller ve geçen küçük tren |
+| 41–45 | Balonlu gözlem evi | balonlarla ve yıldızlarla göğe çıkan makineler |
+| 46–50 | Altın salon | hepsi bir arada; 50. makine büyük final |
 
 | | |
 |---|---|
-| ![Bölüm seçimi: 6. sayfa (51–60)](ekran/secim.jpg) | ![Bölüm seçimi: son sayfa ve altın 100. kart](ekran/secim100.jpg) |
-| ![2. bölüm: Domino](ekran/domino.jpg) | ![36. bölüm: Dirsek Borusu](ekran/boru.jpg) |
-| ![38. bölüm: Su Çarkı](ekran/cark.jpg) | ![42. bölüm: Sarkaç Şelalesi](ekran/sarkac.jpg) |
+| ![Sera](ekran/sera.jpg) | ![Deniz feneri](ekran/deniz.jpg) |
+| ![Kış atölyesi](ekran/kis.jpg) | ![Gece atölyesi](ekran/gece.jpg) |
+| ![Orman kulübesi](ekran/orman.jpg) | ![Çatı katı](ekran/cati.jpg) |
+| ![Oyuncak tren garı](ekran/gar.jpg) | ![Balonlu gözlem evi](ekran/gokyuzu.jpg) |
+| ![Altın salon](ekran/altin.jpg) | ![Büyük final: kupa, tren ve balonlar](ekran/final_bir.jpg) |
 
-![50. bölüm: ilk büyük final](ekran/buyuk_final.jpg)
+## Kırmızı kapının atölyeleri
 
-### Yeni parçalar (51–100)
-**Mıknatıs** (metal topu kendine çeker), **fırlatıcı** (topu yaylı kaşıkla fırlatır), **asansör** (yukarı-aşağı ya da yana gider gelir, üstündekini taşır),
-**düğme ve kapı** (düğmeye basılınca kapı açılır), **sihirli tüp** (bir ağızdan giren öteki ağızdan çıkar) ve **ampul** (bir şey çarpınca ya da düğmeye basılınca yanar).
-
-### Yeni atölye odaları
-Bölümler ilerledikçe atölyenin ışığı ve panonun rengi değişir (yalnız görünüm; oynanış aynı): **gece atölyesi** (51–60, koyu lacivert),
-**sera** (61–70, yeşil), **çatı katı** (71–80, akşam ışığı), **kış atölyesi** (81–90, buz mavisi) ve **altın mucit salonu** (91–100, altın ışık).
-Kutlama konfetisi de odanın renklerini alır. 60, 70, 80 ve 90'da odaya özgü bir kutlama vardır (yıldız, çiçek, uçurtma, kar); 100'de en büyük final.
-
-| | | |
+| Makine | Atölye | Yeni oyuncak |
 |---|---|---|
-| ![Gece atölyesi (55)](ekran/oda_gece.jpg) | ![Sera (65)](ekran/oda_sera.jpg) | ![Çatı katı (75)](ekran/oda_cati.jpg) |
-| ![Kış atölyesi (85)](ekran/oda_kis.jpg) | ![Altın salon (95)](ekran/oda_altin.jpg) | ![100. bölüm: en büyük final](ekran/final100.jpg) |
+| 1–5 | Çılgın Makineler | rampa, yay, pervane, domino, mıknatıs |
+| 6–10 | Paket Atölyesi | taşıma bandı, ışın tüneli |
+| 11–15 | Ritim Bahçesi | zıp zıp davul |
+| 16–20 | Gökyüzü İskelesi | balon asansörü |
+| 21–25 | Fıskiye Bahçesi | fıskiye |
+| 26–30 | Köpük Adası | uçan köpük |
+| 31–35 | Sirk Çadırı | kırmızı topu fırlatan sirk topu |
+| 36–40 | Dönen Köprüler | topu kepçesiyle taşıyan köprü |
+| 41–45 | Gezegen Salıncağı | topu çevresinde döndüren gezegen |
+| 46–50 | Roket Şenliği | roket; 50. makine büyük uzay şenliği |
+
+| | |
+|---|---|
+| ![Çılgın Makineler](ekran/cilgin.jpg) | ![Paket Atölyesi](ekran/paket.jpg) |
+| ![Ritim Bahçesi](ekran/ritim.jpg) | ![Gökyüzü İskelesi](ekran/iskele.jpg) |
+| ![Fıskiye Bahçesi](ekran/fiskiye.jpg) | ![Köpük Adası](ekran/kopuk.jpg) |
+| ![Sirk Çadırı](ekran/sirk.jpg) | ![Dönen Köprüler](ekran/kopru.jpg) |
+| ![Gezegen Salıncağı](ekran/gezegen.jpg) | ![Roket Şenliği](ekran/roket.jpg) |
+
+![Kırmızı kapının büyük finali: oyuncak treni](ekran/final_iki.jpg)
+
+## Ödül rafı
+
+Açılışta Feza'nın önündeki küçük dolaba dokununca iki kapının ortak rafı açılır. Yeşil kapının her odası bir **madalya**,
+kırmızı kapının her makinesi kurmalı bir **oyuncak** kazandırır. Kazanılmayanların yalnız gölgesi görünür; oyuncağa dokununca büyür ve oynar.
+
+![Ödül rafı](ekran/raf.jpg)
 
 ## Nasıl açılır
 
@@ -63,7 +84,7 @@ Kutlama konfetisi de odanın renklerini alır. 60, 70, 80 ve 90'da odaya özgü 
   2. **Paylaş** düğmesine dokun (kutudan yukarı çıkan ok).
   3. Listeden **Ana Ekrana Ekle**'yi seç, sonra **Ekle**'ye dokun.
   4. Ana ekrandaki simgeye dokununca oyun tam ekran, uygulama gibi açılır.
-  5. İlk açılışta internet gerekir; dosyalar indikten sonra **internetsiz de çalışır**.
+  5. İlk açılışta internet gerekir; dosyalar indikten sonra **internetsiz de çalışır** (iki kapı birden, yaklaşık 20 MB).
 - **Bilgisayarda:** klasördeki `index.html` dosyasına çift tıkla. Kurulum gerekmez.
 - **Sessiz açma:** adresin sonuna `?sessiz` ekle.
 - **Yeni sürüm gelince:** internet varken oyunu kapatıp yeniden aç; kendiliğinden güncellenir.
@@ -71,41 +92,35 @@ Kutlama konfetisi de odanın renklerini alır. 60, 70, 80 ve 90'da odaya özgü 
 
 ## Nasıl oynanır
 
-- **Parça koymak:** tepsideki parçayı parmakla tut, panoya sürükle ve bırak. Çok yakına bırakılırsa küçük bir "tık" ile yerine oturur; başka yardım yoktur.
-- **Çevirmek:** yerleşmiş parçaya kısa dokununca yönü değişir.
-- **Geri almak:** parçayı tepsiye geri sürükle.
-- **Çalıştır:** sağ şeritteki (dik tutulunca alt bandın sağındaki) yeşil dişli düğme makineyi çalıştırır. Makine çalışırken aynı yerde
-  kırmızı bir düğme belirir; ona dokununca her şey hemen başa sarar.
-- **Kazanınca:** sağ şeritte madalya belirir (dik tutulunca sahnenin üstünde); yeşil "sonraki bölüm" okuyla küçük "tekrar" düğmesi çıkar. Sonraki bölüm açılır.
-  100. bölümden sonra ok yerine ev düğmesi çıkar.
-- **Alt kenar:** iPad'in ana ekrana kaydırması oyunu arkaya atmasın diye ekranın en altında dokunulacak hiçbir düğme yoktur.
-- **Bölüm seçimi:** açılıştaki büyük yeşil oynat düğmesinden 10 sayfalık bölüm panosuna gidilir (her sayfada 10 renkli kart; büyük oklar, rakamlı sayfa
-  noktaları ya da parmakla yana kaydırma). Her kartta o bölümün hedefi (sepet, zil, çiçek, ampul…) ve öne çıkan parçası çizilidir.
-  Biten bölümde altın yıldız yanar, kapalı bölümde kilit görünür (dokununca kilit sallanır), sıradaki bölüm hafifçe parlar;
-  bütün bölümleri biten sayfanın noktasında da küçük bir yıldız çıkar. Menü her açılışta sıradaki bölümün sayfasından başlar.
-- **Ev düğmesi:** oyun sırasında sağ şeridin en üstündeki (dik tutulunca sol üstteki) pirinç çerçeveli ev düğmesi bölüm seçimine döner.
-  Tepsiden parça alınmışsa yanlışlıkla çıkılmasın diye kısa bir süre basılı tutmak gerekir (düğmenin çevresinde altın bir halka dolar).
-  Bölüm seçimindeki sol üst ev düğmesi açılışa döner.
+- **Parça koymak:** tepsideki parçayı parmakla tut, panoya sürükle ve bırak. Doğru yere çok yakın bırakılırsa küçük bir "tık" ile oturur.
+- **Geri almak:** parçayı tepsiye geri sürükle. Kırmızı kapıda dönen ok düğmesi hepsini tepsiye toplar.
+- **Çalıştırmak:** sağ alttaki yeşil düğme. Makine çalışırken aynı yerde kırmızı durdurma düğmesi vardır.
+- **Yavaş izlemek:** makine çalışırken **kaplumbağaya** dokununca her şey yavaşlar, **tavşana** dokununca eski hızına döner.
+- **Kırmızı kapıdaki ampul düğmesi** tepsideki parçanın ne işe yaradığını gösterir; nereye konacağını söylemez.
+- **Sıradaki makine:** kazanınca sağ alttaki yeşil ok. Küçük dönen ok düğmesi aynı makineyi yeniden kurar.
+- **Makine seçmek:** bir kapıya girince odanın beş kartı görünür; oklarla ya da parmakla kaydırarak öbür odalara geçilir. Biten makinede yıldız, kapalı olanda kilit vardır.
+- **Ev düğmesi** (sol üst) bir adım geri götürür: makineden odaya, odadan iki kapıya.
+- Ekranın en altında bilerek hiçbir düğme yoktur; iPad'in ana ekrana kaydırması oyunu kapatmasın diye.
 
-![iPad dik tutulunca](ekran/dikey.jpg)
+| | |
+|---|---|
+| ![Oda ve makine kartları](ekran/secim.jpg) | ![iPad dik tutulunca](ekran/dikey.jpg) |
 
 ## Ebeveyn için notlar
 
-- **Baştan başlama:** 11 Aralık sürümü ilk açıldığında kayıtlı ilerleme bir kereliğine silindi (Feza 1. bölümden başladı).
-  Bu sıfırlama her cihazda yalnız bir kez olur; sonraki güncellemeler (yeni atölye, açılış ve kartlar dahil) ilerlemeyi silmez.
-- **Bütün bölümleri açmak (deneme için):** `?hepsiAcik`. **Doğrudan bir bölüm:** `?atla&bolum=N` (N = 1–100), kilidi yok sayar.
-- **Oyunun kendini oynaması:** `?atla&bolum=1&oto` — parçaları kendisi yerleştirip bölümleri sırayla çözer (`&hiz=4` ile hızlanır).
-- Biten bölümler cihazda saklanır.
-- **Ses:** anlatım doğal bir Türkçe kadın sesiyle (Emel) önceden kaydedildi; makine sesleri oyunun içinde üretilir. Övgü ara sıra ve çeşitlidir.
-  Anlatıcı kendini tekrarlamaz: bir parçanın adını oyun açık kaldığı sürece yalnız bir kez söyler; konuşurken gelen kısa sözleri
-  ("Hoppala!", övgü) atlar, önemli bir cümleyi de yarıda kesmeden sıraya alır.
+- **Ebeveyn ayarı:** açılış ekranında **sağ üst köşeye 3 saniye basılı tut**. Açılan kutuda her kapıda kaç makinenin bitmiş sayılacağını değiştirebilir
+  ya da bir kapıyı baştan başlatabilirsin. Köşede görünür bir işaret yoktur.
+- **Baştan başlama:** makineler yenilendiği için bu sürümde Feza iki kapıda da birinci makineden başlar. Eski oyunların kayıtları silinmez, yalnız kullanılmaz.
+- Biten makineler ve oyuncaklar cihazda saklanır.
+- **Deneme için:** yeşil kapıda `?hepsiAcik` bütün makineleri açar, `?atla&bolum=N` doğrudan N. makineyi açar, `&oto` makineyi kendisi çözer.
+- **Ses:** anlatıcı, Dinozor Vadisi ve Meyve Şöleni'ndeki sesin aynısıdır; bilgisayarda çalışan açık bir modelle önceden kaydedildi. Övgü ara sıra ve çeşitlidir.
 - **GitHub'a göndermek:** klasördeki `yayinla.command` dosyasına çift tıkla.
 
 ## Yapım
 
 Bu oyun, Feza'nın babası **Göktuğ Karpat** (@goktugkarpat) ile yapay zekâ yardımcıları **Claude Code** (Anthropic) ve **Codex** (OpenAI) birlikte çalışarak yapılmıştır.
-Fikir ve kararlar ailenindir; kod, çizimler, bölüm tasarımları ve seslendirme düzenlemeleri bu yardımcılarla birlikte yazılmıştır.
-Fizik için [Matter.js](https://brm.io/matter-js/) (MIT lisansı, `lib/LICENSE-matter.txt`) kullanılır. Oyun içindeki Feza, ailenin onayladığı
-3B modelden (Kayıp Işıklar oyunu) çıkarılmış resimlerdir; açılış resmi ve atölye panosu bu oyun için ayrıca hazırlanmış çizimlerdir.
+Fikir ve kararlar ailenindir; kod, çizimler, makine tasarımları ve seslendirme düzenlemeleri bu yardımcılarla birlikte yapılmıştır.
+Yeşil kapının fiziği için [Matter.js](https://brm.io/matter-js/) (MIT lisansı, `lib/LICENSE-matter.txt`) kullanılır; kırmızı kapının kendi küçük fizik motoru vardır.
+Odalar, parçalar ve oyuncaklar bilgisayarda çalışan bir resim modeliyle boyandı.
 GitHub'daki kayıtlarda bu yardımcılar ortak yazar olarak görünür: [Claude](https://github.com/claude) ve [Codex](https://github.com/codex).
 Oyun yalnızca Feza için, kâr amacı olmadan yapılmış bir aile projesidir.

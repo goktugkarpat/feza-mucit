@@ -1,73 +1,64 @@
 # Mucit Feza (`feza-mucit`) — çalışma notları (AGENTS.md ile aynı)
 
-`../CLAUDE.md` (bütün Feza oyunlarının kuralları: PWA + internetsiz, dokunmatik, Türkçe kadın anlatıcı `tr-TR-EmelNeural`,
-`file://` ile çalışır, test `?sessiz`, GitHub'a yalnız ebeveyn "gönder" deyince) BAĞLAYICIDIR.
-Modül sözleşmesi, adlar ve imzalar: **`SPEC.md`** (önce onu oku; adları değiştirme, ekleme serbest).
+`../CLAUDE.md` (bütün Feza oyunlarının kuralları) BAĞLAYICIDIR; tek fark ses: burada Emel değil, Dinozor Vadisi ve Meyve Şöleni'nin anlatıcısı konuşur (aşağıda).
+24 Aralık 2026'da Mucit Feza ile Mucit Feza 2 birleşti: **tek simge, iki kapı, 50 + 50 makine**. Eski 100'er bölümden kalan dosyalar yalnız malzeme deposudur.
 
-## Ebeveynin isteği (özü)
-"Çılgın makine" fikri, adı **Mucit Feza**. Serbest mod yok. Mekân sıcak, gerçek bir mucit atölyesi (bal rengi ahşap tezgâh,
-asılı aletler, vidalı kavanozlar, dişliler, sıcak lambalar, pencereden gün ışığı) — bulut/masal diyarı değil. Matter.js ile 2D.
-Az ama CİLALI bölüm. Feza yalnız onaylı 3B modelden çıkarılmış resimlerle görünür (`../feza-kayip-isiklar`, salt okunur); elle Feza çizme.
+## Yapı
+- **1. kapı (yeşil, zil ve çiçek)** = kök klasör. Fizik: Matter.js. Odalar: bal, sera, deniz, kis, gece, orman, cati, gar, gokyuzu, altin.
+- **2. kapı (kırmızı, top ve sepet)** = `iki/`. Kendi motoru (`engine.js` + `early/middle/late.js`), kendi sayfası `iki/index.html`.
+  İki motor birbirine karışmaz: makineler, parçalar ve kayıtlar ayrıdır.
+- İki kapıda da 10 oda × 5 makine; oda = `floor((n-1)/5)`. Her 5. makine küçük kutlama, 50 büyük final. Kapılar baştan açık, makineler sırayla açılır.
 
-## Oyuncu için kurallar
-Yazı yok (başlık "MUCİT FEZA" ve rakamlar hariç). Kaybetmek/ceza yok; korkutucu şey, böcek, ekran sarsıntısı, vuruşta donma,
-hızlı yanıp sönme yok. Dokunma alanları ≥ 70 pt, sürükle-bırak cömert (yuvaya 40 birimden yakın → "tık" diye oturur; başka yardım yok). Yatay öncelikli, dikeyde bozulmasın.
-Çizimde her karede rastgele sayı kullanma (`MF.rnd(tohum)`), ağır şeyleri önbellek tuvaline çiz. Hedef: iPad'de 60 fps, `OYUN.bilgi().kareMs` < 4 ms.
-
-## Dosyalar ve sahipleri
 | Dosya | İçerik |
 |---|---|
-| `index.html`, `src/ortak.js`, `SPEC.md`, `sw.js`, `manifest.webmanifest` | çatı, ortak yardımcılar (`MF`, `OLAY`), internetsiz çalışma |
-| `src/oyun.js` | döngü, kamera, Matter motoru, sürükle-bırak, Çalıştır/Hoppala/kazanma, `?oto` |
-| `src/parcalar.js` | parça tipleri (`PARCA.TIPLER`, 20 tip; yeni: `boru`, `sarkac`, `cark`): fizik + çizim + tepsi ikonu |
-| `src/parcalar2.js` | 5. tur yeni tipler: `miknatis`, `firlatici`, `asansor` (+ metal top çizimi) |
-| `src/parcalar3.js` | 5. tur yeni tipler: `dugme`, `kapi`, `isinlayici`, `ampul` (hedef; kanal mantığı) |
-| `src/bolumler.js` … `bolumler14.js` | 50 bölüm (1–5, 6–8, 9–10, 11–12, 13–14, 15–16, 17–18, 19–20, 21–25, 26–30, 31–35, 36–40, 41–45, 46–50; `BOLUMLER.push`): sabit parçalar, tepsi, çözüm yuvaları, sesler (1–20 eski alanlar yok sayılır: yardım kalktı) |
-| `src/bolumler15.js` … `bolumler24.js` | 51–100 (beşer bölüm: 51–55 … 96–100); 100 = en büyük final |
-| `src/atolye.js` | atölye arka planı ve ön plan ışığı (`ATOLYE`); 5 yeni oda: gece, sera, çatı katı, kış, altın salon (`ATOLYE.oda(no)`, test: `ATOLYE.odaZorla`) |
-| `src/arayuz.js`, `style.css` | tepsi, düğmeler, başlık/bölüm seçimi, kazanma ekranı (`ARAYUZ`) |
-| `src/yenipano.js`, `resim/board.webp` | yeni atölye görünümü: ahşap/pirinç çerçeveli turkuaz pano (`ATOLYE.ciz`/`cizOn`'u sarar; odalar panoda yalnız renk tonuyla ayrılır, tablonun dışı kalan geniş/dik ekranda eski oda çizimi görünür) |
-| `src/yenimenu.js`, `resim/cover.webp` | resimli açılış (kapak + yeşil oynat düğmesi) ve onluk gruplara göre renkli bölüm kartları (`YENIMENU`; `arayuz.js` çağırır) |
-| `src/efekt.js` | toz, kıvılcım, konfeti, su, yıldız (`EFEKT`) |
-| `src/ses.js`, `gen_voice.py`, `sesler/*.mp3` | efekt sentezi + anlatıcı kayıtları (`SES`) |
-| `src/feza.js`, `resim/feza_*.png` | Feza'nın pozları (`FEZA`) |
-| `lib/matter.min.js` | Matter.js 0.20.0 (global `Matter`, ES module değil) |
-| `icons/`, `README.md`, `ekran/*.jpg`, `yayinla.command` | simgeler (180/192/512), tanıtım ve ekran görüntüleri, yayınlama |
+| `src/kapilar.js`, `src/raf.js`, `src/ebeveyn.js` | iki kapılı açılış, ortak ödül rafı (madalya + oyuncak), ebeveyn kutusu (sağ üst köşeye 3 sn basılı tut) |
+| `src/m1.js` … `m5.js`, `src/duzen.js` | 1. kapının 50 makinesi (onar onar) ve onları sıraya koyan dosya |
+| `src/bolumler*.js` | eski 100 bölüm; `duzen.js` yalnız yenisi eksikse kullanır. Yeni makineyi buraya yazma |
+| `src/oyun.js`, `src/arayuz.js` | döngü, fizik, sürükleme, çalıştır/yavaşlat; tepsi, düğmeler, menü, kazanma ve hediyeler |
+| `src/parcalar*.js`, `src/boya_a.js`, `src/boya_b.js` | parçaların fiziği ve eski çizimi; üstüne oturan boyalı çizim |
+| `src/atolye.js`, `src/yenipano.js` | odalar: `yenipano.js` boyalı oda resmini basar, resim gelene dek `atolye.js` çizer |
+| `src/efekt.js`, `src/ses.js`, `src/feza.js` | konfeti, kutlama, tren; ses; Feza'nın duruşları |
+| `iki/m1.js` … `m5.js`, `iki/duzen.js` | 2. kapının 50 makinesi. `level.eski` = eski sıra; oyuncak ve ezgi buna bağlıdır, değiştirme |
+| `iki/game.js`, `iki/world.js`, `iki/scenery.js` | 2. kapının ekranları, odaları, kıpırtıları |
+| `iki/toys.js`, `iki/tray.js`, `iki/boya.js` | parçalar ve tepsi; `boya.js` boyalı çizim (index.html'de `tray.js`'den sonra gelir) |
+| `iki/*Prizes.js`, `iki/prizes.js` | 50 ödül oyuncağı (raf da bunları kullanır) |
+| `iki/voice.js`, `iki/workshopVoice.js`, `iki/narrator.js` | 2. kapının sesleri; `gen_voice.py` yazar, elle değiştirme |
+| `resim/b/` | iki kapının ortak boyalı resimleri: `o1_`/`atolye` odalar, `c1_`/`a2_` canlılar, `p1_`/`b2_`/`p3_` parçalar, `oy` oyuncaklar, `k_` kutlama, `kp_`/`km_` kapı, düğme, rozet |
+| `tools/sw_uret.py`, `tools/simge_uret.py` | internetsiz çalışma listesi, simgeler |
 
-## Test
-Her zaman görünmez tarayıcı + sessiz: `index.html?sessiz`. Bayraklar: `&atla` (başlığı atla), `&bolum=N`, `&oto` (kendi çözer),
-`&hiz=N`, `&sw0` (service worker kapalı). Durum: `OYUN.bilgi()` → `{durum, bolum, deneme, kazanilan, hatalar, kareMs}`; hatalar `MF.hatalar`'da.
-Ayrıca `&hepsiAcik` (kilitleri aç). Örnek: `index.html?sessiz&atla&bolum=1&oto&hiz=6` 100 bölümü sırayla çözmeli (parçalar hâlinde denenir); büyük final son bölümdedir (`BOLUMLER.length` = 100); hata listesi boş kalmalı.
-Fizikte rastgelelik parça kimliğine (`p.id`, oyunda artan sayaç) BAĞLANMASIN: aynı bölüm tek başına çözülüp önceki bölümden gelince
-çözülmeyebiliyor (16'da oldu). Kova damlaları bu yüzden kovanın yerine bağlı (`parcalar.js`). Bölüm değişince hem tek başına hem 1→50 zincirle dene.
+`SPEC.md`, `PLAN50.md`, `PLAN100.md` eski oyunun belgeleridir: modül adları ve parça ölçüleri için geçerli, bölüm sayısı/ses/yardım bilgisi eski.
 
-## sw.js (internetsiz çalışma)
-- Önbellek adı `feza-mucit-v…`; eski önbellekleri silerken YALNIZ `k.startsWith('feza-mucit-') && k !== CACHE` (aynı sitedeki diğer oyunlar silinmesin).
-- `index.html` önce ağ, diğer her şey önce önbellek.
-- **Dosya eklendiğinde/silindiğinde/değiştiğinde** (yeni `src/*.js`, `sesler/*.mp3`, `resim/*.png`, simge) `sw.js` içindeki dosya listesini ve
-  sürüm adını GÜNCELLE; yoksa iPad eski kopyayı gösterir ya da yeni dosya internetsiz açılmaz. Yayından önce son adım budur.
+## Oyuncu için kurallar
+- Feza okuma bilmez: yazıya bağlı hiçbir şey yok (oyun adı, rakam ve 2. kapının süs levhaları hariç). Ceza, süre, korku, sarsıntı, vuruşta donma, hızlı yanıp sönme yok.
+- **Parçanın yerini gösteren yardım yok.** Olmayan denemede parçalar iki kapıda da YERİNDE kalır. 2. kapıdaki ampul yalnız parçanın ne yaptığını gösterir.
+- Ev sol üstte, Başlat sağ alt köşede. Dokunma alanı ≥ 70 px; ekranın altındaki 64 px ile üstündeki 24 px'te düğme yok (iPad'in kaydırması oyunu kapatıyor).
+- **Düz, çıkartma gibi duran çizim yok (ebeveyn kararı):** her nesne boyalı, ışık sol üstten, koyu kahve kontur, pirinç ve cilalı ahşap. Yeni bir şey eklenirse resmi de boyanır.
+- Feza yalnız `resim/feza_*.webp`, `iki/resim/` ve `resim/kapi_feza.webp` ile görünür; elle Feza çizme, fotoğraf kullanma.
+- Resimlerde `getImageData`/`toDataURL` yok (`file://` ile açılınca hata verir). Kare süresi hedefi: iPad'de 6 ms'nin altı.
 
-## Yayın
-Yalnız ebeveyn "yükle / GitHub'a gönder" deyince: `yayinla.command` (depo `goktugkarpat/feza-mucit`, doğrudan `main`, PR yok).
+## Makine yazma
+- Zorluk: 1–5 tek parça (4 ve 5'te iki olabilir), 6–20 en çok 2, 21–35 2–3, 36–50 3–4 parça.
+- Tepsideki her parça gerekli: biri eksikse ve tepsi boşken kazanılmaz. Çözüm yeri 12 birim kaydırılınca da çözülsün.
+- Her makinenin sözü `soz:{giris,bitis}` (2. kapıda `giris`): 5–12 sözcük, görevi söyler, çözümü söylemez.
+- Fizikte rastgelelik parça kimliğine (`p.id`) bağlanmasın; aynı makine tek başına ve önceki makineden gelince aynı sonucu versin.
 
-## Ebeveyn kararları (10 Aralık 2026)
-- 20 bölüm (ilk 10'u 10 Aralık'ta, 11–20 aynı gece; hiçbir bölüm 5 yaşına çok zor olmasın: zorluk değil çeşitlilik, yapışma 110–130, ipucu 1–2 denemede); ilk 3'te yer gösterilir, sonrasında gösterilmez (çok kolay oluyordu).
-- Düğmeler atölye tarzında (pirinç dişli çerçeve, emaye/ahşap) ve hiçbir oyun nesnesini örtmez: kazanma/tekrar/ileri tepside, madalya sağ şeritte.
-- Pano sahnenin tamamını kaplar; atölye dekoru yalnız sahne dışındaki şeritlerde (kamera yatayda sahneyi ekran genişliğinin %76'sına sığdırır).
+## Kayıtlar
+1. kapı `mucit3-bir` (biten makinelerin JSON listesi); 2. kapı `mucit3-iki` ve `mucit3-iki-completed` (sayı), `-notes`, `-mute`.
+Eski oyunların kayıtlarına (`mucitFeza*`, 2. oyunun anahtarları) dokunma, okuma.
 
-## Ebeveyn kararları (11 Aralık 2026) — ayrıntı `PLAN50.md`
-- **Yardımlar kaldırıldı** ("oyunu öğrendi, çok kolay"): yuva hayaleti, ipucu, el, boşta yardım, mıknatıs yok. Yanlış yerleşimde makine çalışır, Feza topun nereye düştüğünü görür (Hoppala ≥ 2,5 sn sahne kalır).
-- **50 bölüm**, sırayla açılır (N'yi bitirince N+1); menü 5 sayfa × 10 kart. 10/20/30/40 ara final, 50 büyük final. Yeni parçalar: boru, sarkaç, su çarkı.
-- **Alt kenar kuralı**: iPad'in ana ekrana kaydırması oyunu arkaya atıyor; ekranın altından `max(safe-area-bottom + 48, 64)` px içinde dokunulacak HİÇBİR şey olmasın.
-- **Tek seferlik sıfırlama**: belirteç `mucitFezaSifir = '2026-12-11'`; ilk açılışta yalnız `mucitFeza*` kayıtları silinir (Feza baştan başlar). Belirteci değiştirmek yeniden sıfırlar.
-- Test bayrağı `?hepsiAcik` bütün kilitleri açar.
-- Seslerde `gen_voice.py` yeni edge-tts sürümü ister (`pip install -U edge-tts`; eski sürüm 403 verdi); Windows'ta ffmpeg PATH'te olmalı.
+## Test (hep görünmez pencere ve sessiz)
+- 1. kapı: `index.html?sessiz&sw0&atla&hepsiAcik&bolum=N&oto&hiz=4`. Durum: `OYUN.bilgi()`, `OYUN.durum()`; hatalar `MF.hatalar`; dokunma yerleri `ARAYUZ.hedefler()`; hediyeler `ARAYUZ.odulDene(i)`.
+  `&eksik=i` bir parçayı çıkarır, `&kay=dx,dy` çözümü kaydırır.
+- 2. kapı: `iki/index.html?sessiz&sw0`, konsolda `TEST2(n)` kurar, `TEST2run()` çalıştırır, `TEST2durum()` söyler. Raf dolu görünsün: `?raf=hepsi`.
+- Makine değişince ellisi de denenir; ekran ölçüleri 1194×834, 1024×768 ve 834×1194.
 
-## Ebeveyn kararı (11 Aralık 2026) — ikinci karar: 100 bölüm, ayrıntı `PLAN100.md`
-- "Feza bu oyunu çok beğendi, **100 bölüme** çıkaralım; yeni bölümlere yeni eklemeler, ilginçlikler isteriz." → 51–100 eklendi; yardımsız oyun, alt kenar kuralı, sıralı kilit aynen.
-- **Odalar** (yalnız görünüm): 1–50 bal rengi atölye, 51–60 gece, 61–70 sera, 71–80 çatı katı, 81–90 kış, 91–100 altın mucit salonu. Her oda ilk bakışta belli (pano rengi, çerçeve, zemin şeridi, şerit nesneleri).
-  60/70/80/90 ara finallerinde odaya özgü kutlama; 100 en büyük final.
-- **Yeni tipler** (7, toplam 27 parça sınıfı; hedef olan ampul dahil): `miknatis`, `firlatici`, `asansor` (`parcalar2.js`); `dugme`, `kapi`, `isinlayici`, `ampul` (`parcalar3.js`). Anlatıcı adları `ad_*`.
-- **Şaşırtmaca düzeltmesi:** "Alakasız araçlar çıkıyor ve onları kullanmadan bölüm tamamlanabiliyor." → gereksiz parça yalnız `no % 5 === 0` bölümlerde ve en çok 1 tane; öteki her bölümde tepsideki HER parça gerekli (biri eksikse kazanılmaz).
-- Asansörlü bölümlerde `sure: 15`; menü 10 sayfa × 10 kart.
-- Sesler: b51–b100 ve yeni `ad_*` cümleleri `gen_voice.py` içinde kalıcı (215 cümle; yeni cümle için `pip install -U edge-tts` ve ffmpeg PATH'te olsun).
+## İnternetsiz çalışma ve yayın
+- Dosya değişince/eklenince `python3 tools/sw_uret.py` çalıştır: `sw.js` listesi ve sürümü kendiliğinden yazılır, elle değiştirme. `--rapor` kullanılmayan dosyaları söyler.
+  `yayinla.command` bunu gönderimden önce kendisi yapar.
+- Önbellek öneki `feza-mucit-kapi-…`; silme kuralı `feza-mucit-2` ile öteki oyunlara dokunmaz.
+- Yalnız ebeveyn "yükle / GitHub'a gönder" deyince `yayinla.command` (depo `goktugkarpat/feza-mucit`, doğrudan `main`).
+- README resimleri `ekran/` altındadır; görünüş değişince yeniden çek.
+
+## Ses
+`gen_voice.py`: bilgisayarda çalışan model, metinler internete gitmez; örnek ses `sesler/.anlatici_ornek.flac` (silme). Yalnız yeni/değişen sözü kaydeder.
+Kullanımı dosyanın başında yazar. "Aa", "Oo" gibi kısaltmaya benzeyen sözcük kullanma.

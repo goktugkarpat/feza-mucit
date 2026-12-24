@@ -115,7 +115,7 @@ Her yeni tip için `boy`, `ikon`, sesler (`SES.cal` mevcut adlarla), `ad_<tip>` 
 `index.html`'de `bolumler9.js`…`bolumler14.js` satırları ve boş dosyalar HAZIR (Opus koydu).
 
 ## Test aracı (herkes)
-- `C:\Users\gktgk\AppData\Local\Temp\claude\bcbb18b75291b379\023091a0-ddeb-40f4-93c0-92dd0f71414e\scratchpad\mucit\mlib.py` —
+- `mlib.py` (yalnız o günkü deneme aracı) —
   görünmez GPU tarayıcı (aynı anda en çok 3; kilit kendisi bekler). `with Tarayici('?atla&bolum=21&oto&hiz=3', kim='bolum21') as b:` …
   `bilgi(b)`, `b.ev(js)`, `foto(b, ad)` (→ `mucit/ss/`), `b.dokun(x, y)`, `b.logs`. Dikey: `w=820, h=1180`.
   `with` bloğunu KISA tut (≤ 3 dk); kendi başına msedge açma; başka tarayıcı açma.

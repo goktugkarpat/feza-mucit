@@ -524,17 +524,19 @@
   }
 
   // =====================================================================================
-  // 5. TUR: ATÖLYE ODALARI (51–100). Fizik/sahne aynı; yalnız arka plan, ışık, dekor, süs.
-  //   bal (1–50, DEĞİŞMEZ) · gece (51–60) · sera (61–70) · çatı katı (71–80) · kış (81–90) · altın salon (91–100)
+  // ATÖLYE ODALARI: fizik/sahne aynı; yalnız arka plan, ışık, dekor, süs. Oda sırası: ODALAR.
   // =====================================================================================
-  function odaNo(no) { no = +no || 1; return no <= 50 ? 'bal' : no <= 60 ? 'gece' : no <= 70 ? 'sera' : no <= 80 ? 'cati' : no <= 90 ? 'kis' : 'altin'; }
+  // 24 Aralık: 50 bölüm, her 5 bölümde bir oda. Asıl tablolar yenipano.js'te; buradaki eski çizim yalnız tablonun dışını (dikey ekran) ve ilk anı doldurur.
+  var ODALAR = ['bal', 'sera', 'deniz', 'kis', 'gece', 'orman', 'cati', 'gar', 'gokyuzu', 'altin'];
+  var BENZER = { deniz: 'kis', orman: 'sera', gar: 'cati', gokyuzu: 'kis' };
+  function odaNo(no) { no = Math.floor(+no) || 1; return ODALAR[Math.max(0, Math.min(ODALAR.length - 1, Math.floor((no - 1) / 5)))]; }
   var zorlaOda = null, odaSon = { ad: 'bal', t: -9 };
   function odaAdi(zaman) {
     if (zorlaOda) return zorlaOda;
     zaman = zaman || 0;
     if (zaman >= odaSon.t && zaman - odaSon.t < 0.25) return odaSon.ad;
     odaSon.t = zaman; var ad = 'bal';
-    try { if (global.OYUN && OYUN.bilgi) ad = odaNo(OYUN.bilgi().bolum); } catch (e) {}
+    try { var mb = global.ARAYUZ && ARAYUZ.menuBolum && OYUN.durum() === 'baslik' ? ARAYUZ.menuBolum() : 0; if (mb) ad = odaNo(mb); else if (global.OYUN && OYUN.bilgi) ad = odaNo(OYUN.bilgi().bolum); } catch (e) {}
     return (odaSon.ad = ad);
   }
   // renk paletleri (bal = bugünkü değerler, AYNEN)
@@ -1350,7 +1352,7 @@
     ciz: function (ctx, ew, eh, K, zaman) {
       try {
         zaman = zaman || 0;
-        var a = anahtar(ew, eh, K), oda = odaAdi(zaman);
+        var a = anahtar(ew, eh, K), oda = odaAdi(zaman); oda = BENZER[oda] || oda;
         // kamera kayarsa (aynı ekran boyu) en çok 0.3 sn'de bir yeniden kur: her karede ağır çizim olmasın; oda değişince hemen yenile
         if (!onb || onb.oda !== oda || (onb.anahtar !== a && (onb.ew !== ew || onb.eh !== eh || Math.abs(zaman - onb.t) > 0.3))) {
           onb = kur(ew, eh, K, oda); onb.ew = ew; onb.eh = eh; onb.t = zaman;
@@ -1402,9 +1404,10 @@
       } catch (e) { MF.hata('atolye on', e); }
     },
     sifirla: function () { onb = null; },
-    // 5. tur: oda adı ('bal'|'gece'|'sera'|'cati'|'kis'|'altin'); no verilmezse şu anki bölümün odası
+    // oda adı (ODALAR); no verilmezse şu anki bölümün odası
     oda: function (no) { return no == null ? odaAdi(0.0001 + (global.performance ? performance.now() / 1000 : 0)) : odaNo(no); },
-    odaZorla: function (ad) { zorlaOda = (ad && PAL[ad]) ? ad : null; onb = null; }
+    odaZorla: function (ad) { zorlaOda = ODALAR.indexOf(ad) >= 0 ? ad : null; onb = null; },
+    odalar: ODALAR.slice()
   };
   global.ATOLYE = ATOLYE;
 })(window);

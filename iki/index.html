@@ -1,0 +1,89 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Mucit Feza</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Mucit Feza"><meta name="theme-color" content="#5a3b22">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../icons/icon-180.png"><link rel="icon" href="../icons/icon-192.png">
+<link rel="preload" as="image" href="board.webp">
+<style>*{-webkit-tap-highlight-color:transparent;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html{background:#5a3b22}body{position:fixed;inset:0;margin:0;background:linear-gradient(rgba(46,18,6,.42),rgba(46,18,6,.42)),#6b3d1c url(../resim/b/kp_ahsap.webp) center/max(100vw,640px) auto;display:grid;place-items:center}canvas,#boot{box-shadow:0 0 0 3px #4a2417,0 0 0 9px #d79a3c,0 0 0 12px #4a2417,0 10px 40px 14px rgba(20,6,0,.6)}canvas{width:min(100vw,175vh);height:min(100vh,77vw);position:absolute;cursor:pointer}
+#boot{width:min(100vw,175vh);height:min(100vh,77vw);position:absolute;background:url(board.webp) center/100% 100%;display:grid;place-items:center}
+#boot button{border:0;background:none;padding:40px;cursor:pointer}
+#boot svg{width:min(17vw,20vh);height:auto;display:block;animation:spin 4s linear infinite}
+#boot button svg{animation:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#boot svg{animation:none}}
+@supports(height:100dvh){canvas,#boot{width:min(100vw,175dvh);height:min(100dvh,77vw)}}
+canvas:not([data-scene]){visibility:hidden}
+canvas[data-scene]+#boot{display:none}
+</style></head>
+<body><canvas aria-label="Mucit Feza, kırmızı top makineleri"></canvas>
+<div id="boot" role="status" aria-label="Hazırlanıyor"><svg viewBox="-22 -22 44 44" aria-hidden="true"><g fill="#ffd766" stroke="#4a2417" stroke-width="1.4"><rect x="-3.4" y="-20" width="6.8" height="9" rx="1"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(45)"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(90)"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(135)"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(180)"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(225)"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(270)"/><rect x="-3.4" y="-20" width="6.8" height="9" rx="1" transform="rotate(315)"/><circle r="14.5"/></g><circle r="9" fill="#a34c16"/><circle r="7" fill="#f8aa37"/><circle r="4.4" fill="#08494d"/></svg></div>
+<script>
+// Eski tablet tarayıcılarında yuvarlak köşe yoksa tamamla.
+for(const proto of [CanvasRenderingContext2D.prototype,Path2D.prototype]){
+ if(!proto.roundRect)Object.defineProperty(proto,'roundRect',{configurable:true,writable:true,value:function(x,y,w,h,r=0){
+  if(w<0){x+=w;w=-w}
+  if(h<0){y+=h;h=-h}
+  r=Math.min(+r,w/2,h/2);
+  this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);
+  this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);
+  this.closePath()
+ }})
+}
+// Bir dosya gelmezse yarım atölye gösterme: bir kez kendiliğinden, sonra düğmeyle yeniden dene.
+(()=>{
+ const startURL=new URL(location.href),retried=startURL.searchParams.has('mfRetry'),cv=document.querySelector('canvas');
+ let stopped=false;
+ window.failedBoot=()=>{
+  if(stopped||cv.dataset.scene)return;
+  stopped=true;
+  const retry=document.createElement('button');
+  retry.setAttribute('aria-label','Yeniden dene');
+  retry.innerHTML='<svg viewBox="-22 -22 44 44"><circle r="20" fill="#ffd766" stroke="#4a2417" stroke-width="1.6"/><circle r="15.5" fill="#2f8a46" stroke="#4a2417"/><path d="M6.6 -6.6A9.3 9.3 0 1 0 9.3 1" fill="none" stroke="#fff3c7" stroke-width="3.4" stroke-linecap="round"/><path d="M10.5 -12V-2.5H1Z" fill="#fff3c7"/></svg>';
+  retry.onclick=()=>location.reload();
+  document.querySelector('#boot').replaceChildren(retry);
+  if(!retried&&location.protocol.startsWith('http')){startURL.searchParams.set('mfRetry','1');location.replace(startURL.href)}
+ };
+ window.beginWorkshop=()=>{
+  if(stopped)return false;
+  if(retried){startURL.searchParams.delete('mfRetry');try{history.replaceState(history.state,'',startURL.href)}catch{}}
+  return true
+ };
+ // Ses dosyaları gelmese de oyun oynanır.
+ window.addEventListener('error',e=>{
+  const src=e.target?.tagName==='SCRIPT'?e.target.src:e.filename;
+  if(src&&/\.js(?:[?#]|$)/i.test(src)&&!/voice|narrator|ses/i.test(src.split('/').pop()))window.failedBoot()
+ },true);
+})();
+</script>
+<script src="engine.js"></script>
+<script src="toys.js"></script>
+<script src="voice.js"></script>
+<script src="music.js"></script>
+<script src="chimes.js"></script>
+<script src="bird.js"></script>
+<script src="prizes.js"></script>
+<script src="early.js"></script>
+<script src="middle.js"></script>
+<script src="late.js"></script>
+<script src="anchors.js"></script>
+<script src="scenery.js"></script>
+<script src="world.js"></script>
+<script src="earlyPrizes.js"></script>
+<script src="midPrizes.js"></script>
+<script src="latePrizes.js"></script>
+<script src="signals.js"></script>
+<script src="m1.js"></script>
+<script src="m2.js"></script>
+<script src="m3.js"></script>
+<script src="m4.js"></script>
+<script src="m5.js"></script>
+<script src="duzen.js"></script>
+<script src="workshopVoice.js"></script>
+<script src="narrator.js"></script>
+<script src="festival.js"></script>
+<script src="finale.js"></script>
+<script src="parade.js"></script>
+<script src="encore.js"></script>
+<script src="lesson.js"></script>
+<script src="tray.js"></script>
+<script src="boya.js"></script>
+<script src="game.js"></script>
+</body></html>

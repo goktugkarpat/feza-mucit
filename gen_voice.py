@@ -1,374 +1,296 @@
 #!/usr/bin/env python3
-"""Mucit Feza – anlatıcı seslerini kaydeder: sesler/<anahtar>.mp3
+"""Mucit Feza – iki kapının bütün anlatıcı sözlerini kaydeder.
 
-Gerekenler:  python3 -m pip install edge-tts  (kayıt sırasında internet)  ve ffmpeg
-Çalıştır:    python3 gen_voice.py            yalnız yeni/değişen cümleler kaydedilir
-             python3 gen_voice.py --liste    yalnız listele (YENİ = henüz kaydedilmemiş); ağ yok
-             python3 gen_voice.py --hepsi    hepsini yeniden kaydet
+YÖNTEM: bilgisayarda çalışan açık model; hiçbir metin internete gitmez. Ses, Dinozor Vadisi ve Meyve Şöleni'ndeki anlatıcının AYNISIDIR.
+  Model : openbmb/VoxCPM2 (Apache-2.0)
+  Ses   : sesler/.anlatici_ornek.flac — gerçek kimseye ait değil; modele yazılı tarifle ("sıcak, doğal, genç kadın sesi") ürettirildi.
+  Seçim : her cümle en çok DENEME kez üretilir; Whisper geri yazar, harfi harfine tutmayan elenir; kalanlardan doğallık puanı (DistillMOS),
+          hızı ve perdesi en iyi olan alınır. Hiçbiri tutmazsa cümle KAYDEDİLMEZ, uyarı çıkar.
+  Son   : baş/son sessizliği kırpılır, -17 LUFS, tepe en çok -1,5 dB, 24 kHz mono 48k mp3.
 
-Ses: tr-TR-EmelNeural (doğal Türkçe kadın sesi), baş/son sessizlik ffmpeg ile kırpılır, ses düzeyi eşitlenir.
-Cümleler: aşağıdaki GENEL + BOLUM sözlükleri; ayrıca proje dışındaki istekler dosyası varsa oradaki
-  `→ ses: b1_giris = "…"` satırları (bolum ajanının yazdıkları) BOLUM'ün üstüne yazar.
-Hangi cümlenin kaydedildiği sesler/.metinler.json'da tutulur (metin değişince yeniden kaydedilir).
-Kural: "Aa", "Oo" gibi kısaltmaya benzeyen sözcük yok; kısa, sıcak, çocuk diliyle.
+SÖZLER:  BIR = 1. kapının genel sözleri, IKI = 2. kapının genel sözleri (aşağıda).
+         Bölüm sözlerini kendisi okur (node ile): src/m1–m5.js `soz:{giris,bitis}` → m<no>_giris, m<no>_bitis; iki/m1–m5.js `giris` → n<no>.
+ÇIKTI :  1. kapı → sesler/<anahtar>.mp3
+         2. kapı → iki/voice.js (açılışta gereken genel sözler), iki/workshopVoice.js (atölye ve oyuncak sözleri), iki/narrator.js (n1–n50); hepsi window.VOICE içinde veri adresi.
+         sesler/.metinler.json hangi sözün kaydedildiğini tutar; söz değişince yalnız o yeniden kaydedilir.
+
+Çalıştır:  python gen_voice.py                   yalnız yeni/değişen sözler
+           python gen_voice.py --genel           yalnız genel sözlerin yenileri  (--bolum: yalnız bölüm sözleri)
+           python gen_voice.py --liste           listele (YENİ = henüz kaydedilmemiş)
+           python gen_voice.py --yalniz=raf,iki:map   bunları yeniden kaydet (2. kapının sözleri iki: ile başlar)
+           python gen_voice.py --denetle         paketteki SON kayıtları ölç ve yeniden yazdır (--genel / --bolum ile daraltılır)
+           python gen_voice.py --paketle         kayıt yapmadan 2. kapının paketlerini yeniden yaz, artık kullanılmayan mp3'leri söyle
+Modeller ve Python ortamı (yalnız okunur): DINO_SES ortam değişkeni, yoksa <kullanıcı>/dino-atolye/ses_tts (kurulumu Dinozor Vadisi/gen_voice.py başında).
+Denemelerin yazıldığı yer: MUCIT_SES, yoksa <kullanıcı>/oyun-atolye/mucit/ses/ham
+Kural: "Aa", "Oo" gibi kısaltmaya benzeyen sözcük, İngilizce sözcük, azarlama yok; söz çözümü söylemez."""
+import base64, json, os, re, subprocess, sys
+sys.dont_write_bytecode = True
+try: sys.stdout.reconfigure(encoding="utf-8")
+except Exception: pass
+
+BIR = {
+    # --- ortak açılış: iki kapı ve ödül rafı
+    "kapi_acilis": "Merhaba Feza! Burada iki kapı var. Hangisini açalım?",
+    "kapi_bir": "Zilli, çiçekli makineler! Haydi, içeri girelim.",
+    "kapi_iki": "Kırmızı top sepetine gitmek istiyor. Ona yardım edelim!",
+    "raf": "İşte ödül rafın! Kazandığın her şey burada.",
+    # --- 1. kapı
+    "hosgeldin": "Merhaba Feza! Atölyemiz yepyeni makinelerle doldu.",
+    "calistir_1": "Hazır mısın? Makine başlıyor!",
+    "calistir_2": "Bak, makine çalışmaya başladı!",
+    "hoppala_1": "Hoppala! Olsun, parçalar yerinde duruyor.",
+    "hoppala_2": "Az kaldı! Bir şeyi değiştirip yine bakalım.",
+    "hoppala_3": "Bu sefer olmadı. Sence neyi oynatalım?",
+    "ovgu_1": "Bravo Feza!",
+    "ovgu_2": "Bu makineyi sen kurdun, harika!",
+    "ovgu_3": "Tam bir mucit gibi düşündün!",
+    "ovgu_4": "Vay, nasıl da güzel çalıştı!",
+    "ovgu_5": "Çok güzel buldun Feza!",
+    "final": "Elli makinenin hepsi çalıştı! Bu atölyenin baş mucidi sensin Feza!",
+    "yardim_koy": "Aşağıdan bir parça tut, makineye doğru sürükle.",
+    "yardim_yer": "Bir parça daha bekliyor. Sence nereye koyalım?",
+    "yardim_calistir": "Bütün parçalar hazır! Şimdi yeşil düğmeye dokun.",
+    # --- 1. kapının odaları
+    "oda_bal": "Burası bal odası! Mis gibi bal kokuyor.",
+    "oda_sera": "Seraya geldik! Her yer çiçek dolu.",
+    "oda_deniz": "Deniz fenerine geldik! Pencereden deniz görünüyor.",
+    "oda_kis": "Kış odasına geldik! Dışarıda lapa lapa kar yağıyor.",
+    "oda_gece": "Gece oldu! Yıldızlar pencereden bize bakıyor.",
+    "oda_orman": "Orman kulübesine geldik! Ağaçlar ne kadar büyük!",
+    "oda_cati": "Çatı katına çıktık! Eski oyuncaklar burada saklanmış.",
+    "oda_gar": "Oyuncak tren garına geldik! Trenler yola hazır.",
+    "oda_gokyuzu": "Gökyüzüne çıktık! Bulutlar ne kadar yakın!",
+    "oda_altin": "Altın odaya geldik! En büyük makineler burada.",
+    # --- parça alınınca kısa ad
+    "ad_rampa": "Kaydırak gibi bir rampa!",
+    "ad_domino": "Tık diye devrilen domino!",
+    "ad_yay": "Hop hop, zıplatan yay!",
+    "ad_kaldirac": "İnip çıkan tahterevalli!",
+    "ad_top": "Yuvarlanan bir top!",
+    "ad_raf": "Dümdüz bir tahta!",
+    "ad_kova": "Küçük bir kova!",
+    "ad_pervane": "Rüzgâr yapan pervane!",
+    "ad_huni": "Kocaman ağızlı huni!",
+    "ad_kutu": "Tahta bir sandık!",   # tip adı kutu; Feza'ya "sandık" denir
+    "ad_araba": "Bak, tekerlekli bir araba!",
+    "ad_balon": "Havada uçan balon!",
+    "ad_bant": "Bu, yürüyen bant!",
+    "ad_boru": "İçi boş bir boru!",
+    "ad_sarkac": "Bir o yana, bir bu yana sallanan sarkaç!",
+    "ad_cark": "Suyla dönen çark!",
+    "ad_miknatis": "Demiri çeken mıknatıs!",
+    "ad_firlatici": "Güçlü bir fırlatıcı!",
+    "ad_asansor": "Yukarı çıkan asansör!",
+    "ad_dugme": "Kocaman bir düğme!",
+    "ad_kapi": "Açılıp kapanan kapı!",
+    "ad_isinlayici": "Işıl ışıl, sihirli bir tüp!",
+    "ad_ampul": "Pırıl pırıl bir ampul!",
+}
+IKI = {
+    # --- açılışta hemen gerekenler (iki/voice.js)
+    "cover": "Kırmızı topun atölyesine hoş geldin Feza!",
+    "map": "Sıradaki makine hangisi? Dokun, başlayalım!",
+    "hint": "Önce bir parça seç, sonra makinede bir yere dokun.",
+    "run": "Yeşil düğmeye dokun, kırmızı top yola çıksın!",
+    "retry": "Bir parça daha bekliyor. Onu da koyup yine deneyelim!",
+    "tryagain": "Top nereden geçti, gördün mü? Bir parçayı biraz oynatalım.",
+    "praise1": "Bak, kırmızı top sepetine kavuştu!",
+    "praise2": "Yolu sen buldun Feza, bravo!",
+    "praise3": "Yaşasın! Top doğruca sepete girdi.",
+    "locked": "Burası henüz kapalı. Önce sıradaki makineyi çalıştıralım.",
+    # --- kutlama, atölyeler, oyuncaklar (iki/workshopVoice.js)
+    "final": "Bu atölyenin bütün makineleri çalışıyor! Haydi kutlayalım!",
+    "allDone": "Elli makinenin hepsi çalışıyor! Sen büyük bir mucitsin Feza!",
+    "express": "Yıldız Ekspresi geldi! Bütün oyuncaklarını getirmiş. Haydi, trene dokun!",
+    "encore": "Şimdi müzik zamanı! Renkli tuşlara dokun, şarkını çal.",
+    "page0": "Çılgın makineler! Rampalar, yaylar, rüzgârlar burada.",
+    "page1": "Paket atölyesi! Bantlar durmadan yürüyor.",
+    "page2": "Ritim bahçesi! Davullar topu zıplatmaya hazır.",
+    "page3": "Gökyüzü iskelesi! Asansörler bulutlara çıkıyor.",
+    "page4": "Fıskiye bahçesi! Sular havaya fışkırıyor.",
+    "page5": "Köpük adası! Köpükler topu uçurmak istiyor.",
+    "page6": "Sirk çadırı! Gösteri birazdan başlıyor.",
+    "page7": "Dönen köprüler! Bu köprüler topu taşımayı çok seviyor.",
+    "page8": "Gezegen salıncağı! Top yıldızların arasında sallanacak.",
+    "page9": "Roket şenliği! Bütün roketler uçmaya hazır.",
+    "earlyBelt": "Bant hep yürür, üstündeki topu okun gösterdiği yere taşır.",
+    "earlyDrum": "Top davula düşünce hop diye havaya zıplar.",
+    "earlyLift": "Top asansöre biner, yukarı çıkar, sonra okun yönüne gider.",
+    "midJet": "Fıskiyenin suyu topu yukarı fırlatır.",
+    "midBubble": "Köpük topu içine alır, yavaş yavaş yukarı taşır.",
+    "midCannon": "Bu sirk oyuncağı topu havaya fırlatır!",
+    "lateBridge": "Top köprüye konunca köprü döner, topu öbür yana bırakır.",
+    "latePlanet": "Gezegen topu yakalar, çevresinde döndürüp fırlatır.",
+    "lateRocket": "Top rokete biner, gökyüzüne çıkar, sonra ileri uçar.",
+}
+ON = "cover map hint run retry tryagain praise1 praise2 praise3 locked".split()   # iki/voice.js; gerisi workshopVoice.js
+OKUNUS = [(r"\bFeza\b", "Fezâ")]   # uzatma işareti olmazsa model "Feyza" okuyor
+SAYI = {"50": "elli", "100": "yüz", "10": "on", "5": "beş", "4": "dört", "3": "üç", "2": "iki", "1": "bir"}   # Whisper sayıları rakamla yazar
+ROOT = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(ROOT, "sesler"); KAYIT = os.path.join(OUT, ".metinler.json")
+EV = os.path.expanduser("~"); ATOLYE = os.environ.get("DINO_SES") or os.path.join(EV, "dino-atolye", "ses_tts")
+HAM = os.environ.get("MUCIT_SES") or os.path.join(EV, "oyun-atolye", "mucit", "ses", "ham")
+ORNEK = os.path.join(OUT, ".anlatici_ornek.flac")
+ORNEK_METIN = "Merhaba! Bugün seninle birlikte kocaman bir ormana gidiyoruz. Bak bakalım, orada kimler varmış? Hadi, elimi tut, hiç korkma!"
+DENEME, YETER, ESIK, COKIYI, LUFS = 12, 2, 3.5, 4.0, -17.0   # ESIK üstü YETER kayıt ya da COKIYI üstü tek kayıt çıkınca durur; puan hızlı okumayı ağır cezalandırır: 5 yaş için hece/sn 5,5 civarı
+
+# Bölüm sözleri: dosyaları olduğu gibi çalıştırır; biri bozuksa ötekiler yine okunur.
+OKU_JS = r"""
+const fs=require('fs'),p=require('path'),vm=require('vm'),R=process.argv[1],o={},not=[];
+const kur=()=>{const w={console:{log(){},warn(){},error(){}},location:{search:''},URLSearchParams,setTimeout(){},Path2D:function(){},Math,JSON};w.window=w;w.globalThis=w;w.global=w;return vm.createContext(w)};
+const kos=(w,f,zor)=>{try{vm.runInContext(fs.readFileSync(p.join(R,f),'utf8'),w,{filename:f})}catch(e){not.push(f+': '+e.message)}};
+let w=kur();for(let i=1;i<6;i++)kos(w,'src/m'+i+'.js');
+for(const b of w.BOLUMLER||[]){if(!b||b.no<1||b.no>50)continue;const s=b.soz||{};if(s.giris)o['m'+b.no+'_giris']=s.giris;if(s.bitis)o['m'+b.no+'_bitis']=s.bitis;}
+w=kur();for(const f of 'engine early middle late anchors signals m1 m2 m3 m4 m5'.split(' '))kos(w,'iki/'+f+'.js');
+for(let n=1;n<=50;n++){try{const l=w.YENI2[n](w.LEVELS),g=l.soz&&l.soz.giris||l.giris;if(g)o['iki:n'+n]=g;else not.push('2. kapı '+n+': söz yok')}catch(e){not.push('2. kapı '+n+': '+e.message)}}
+process.stdout.write(JSON.stringify({o,not}));
 """
-import asyncio
-import json
-import os
-import re
-import shutil
-import subprocess
-import sys
-
-try:
-    sys.stdout.reconfigure(encoding="utf-8")
-except Exception:
-    pass
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, "sesler")
-KAYIT = os.path.join(OUT, ".metinler.json")
-VOICE = "tr-TR-EmelNeural"
-RATE, PITCH = "-8%", "+2Hz"   # biraz yavaş, sıcak
-
-GENEL = {
-    "hosgeldin": "Mucit atölyesine hoş geldin Feza!",
-    "calistir_1": "Haydi bakalım, makineyi çalıştıralım!",
-    "calistir_2": "Makine çalışıyor. Bak bak!",
-    "hoppala_1": "Hoppala! Bir daha deneyelim.",
-    "hoppala_2": "Hoppala! Olsun, yine deneriz.",
-    "hoppala_3": "Hoppala! Biraz değiştirip tekrar deneyelim mi?",
-    "ovgu_1": "Aferin Feza!",
-    "ovgu_2": "Harika bir makine yaptın!",
-    "ovgu_3": "Sen gerçek bir mucitsin!",
-    "ovgu_4": "Vay, ne güzel çalıştı!",
-    "ovgu_5": "Süpersin, küçük mucit!",
-    "ad_rampa": "Rampa!",
-    "ad_domino": "Domino!",
-    "ad_yay": "Zıplayan yay!",
-    "ad_kaldirac": "Tahterevalli!",   # bölüm cümleleri de "tahterevalli" diyor: Feza aynı adı duysun
-    "ad_top": "Top!",
-    "ad_raf": "Tahta raf!",
-    "ad_kova": "Kova!",
-    "ad_pervane": "Pervane!",
-    "ad_huni": "Huni!",
-    "ad_kutu": "Sandık!",   # tip adı kutu; Feza'ya "sandık" denir
-    "ad_araba": "Araba!",
-    "ad_balon": "Balon!",
-    "ad_bant": "Yürüyen bant!",
-    "ad_boru": "Boru!",
-    "ad_sarkac": "Sarkaç!",
-    "ad_cark": "Su çarkı!",
-    "ad_miknatis": "Mıknatıs!",
-    "ad_firlatici": "Fırlatıcı!",
-    "ad_asansor": "Asansör!",
-    "ad_dugme": "Düğme!",
-    "ad_kapi": "Kapı!",
-    "ad_isinlayici": "Sihirli tüp!",
-    "ad_ampul": "Ampul!",
-    "final": "Bütün makineleri sen çalıştırdın! Atölyenin en büyük mucidi sensin Feza!",
-}
-
-# bölüm cümleleri (bolum ajanının istekleri; istekler dosyası varsa oradan güncellenir)
-BOLUM = {
-    "b1_giris": "Top sepete gitmek istiyor. Ona bir rampa koyar mısın?",
-    "b1_ogret": "Top aşağı yuvarlanır, çünkü her şey aşağı düşer!",
-    "b1_ipucu": "Rampayı boşluğun üstüne koy. Parlayan yere bak!",
-    "b1_bitis": "Top rampadan yuvarlandı, sepete girdi!",
-    "b2_giris": "Zili çaldırmak için dominoları sıraya diz!",
-    "b2_ogret": "Bir domino ötekini iter, hepsi sırayla devrilir!",
-    "b2_ipucu": "Dominoları yan yana, zile doğru diz.",
-    "b2_bitis": "Dın dın! Dominolar zili çaldı!",
-    "b3_giris": "Top yukarıdaki sepete nasıl çıkar? Bir yay dene!",
-    "b3_ogret": "Top yaya çarpınca geri sıçrar, yukarı zıplar!",
-    "b3_ipucu": "Yayı topun düştüğü yere koy.",
-    "b3_bitis": "Hop! Top zıpladı, sepete girdi!",
-    "b4_giris": "Küçük top zile uçmak istiyor. Tahterevalliyi kur!",
-    "b4_ogret": "Bir uca bastırınca öbür uç yukarı kalkar!",
-    "b4_ipucu": "Tahterevalliyi büyük topun altına koy.",
-    "b4_bitis": "Fırladı! Zil çaldı!",
-    "b5_giris": "Çiçek susamış! Kovayı rafa koy, top kovayı devirsin.",
-    "b5_ogret": "Kova devrilince su aşağı akar!",
-    "b5_ipucu": "Kovayı rafa, rampayı boşluğa koy. Parlayan yerlere bak!",
-    "b5_bitis": "Çiçek suyu içti ve açtı!",
-    # 21-50 (4. tur; yardımsız, yalnız giris/bitis)
-    "b21_giris": "Arabayı dominolara çarptırıp zili çaldırabilir misin?",
-    "b21_bitis": "Harika! Dominolar tek tek devrildi, zil çaldı!",
-    "b22_giris": "Topu sepete ulaştırabilir misin?",
-    "b22_bitis": "Çok güzel! Top sepete düştü!",
-    "b23_giris": "Balonla suyu çiçeğe ulaştırabilir misin?",
-    "b23_bitis": "Süper! Çiçek su içti ve açıldı!",
-    "b24_giris": "Topu yıldız kavanozuna ulaştırabilir misin?",
-    "b24_bitis": "Yıldızlar ışıl ışıl yandı!",
-    "b25_giris": "Sandığı fırlatıp zili çaldırabilir misin?",
-    "b25_bitis": "Vay canına! Sandık uçtu, zil çaldı!",
-    "b26_giris": "Balon yukarı süzülüyor. Onu yıldız kavanozuna ulaştırabilir misin?",
-    "b26_bitis": "Harika! Balon yıldız kavanozuna uçtu.",
-    "b27_giris": "Top zili çaldırabilir mi? Hadi dene.",
-    "b27_bitis": "Çın çın! Zil çaldı.",
-    "b28_giris": "Dominolar devrilince zil çalabilir mi? Dene bakalım.",
-    "b28_bitis": "Bütün dominolar devrildi ve zil çaldı!",
-    "b29_giris": "İki çiçek de çok susamış. Onlara su verebilir misin?",
-    "b29_bitis": "Çiçekler suyunu içti ve açtı!",
-    "b30_giris": "Büyük makine hazır. Zil, çiçek ve yıldız kavanozu hep birlikte çalışabilir mi?",
-    "b30_bitis": "Süper mucit! Büyük makine bütün işleri yaptı.",
-    "b31_giris": "Top yukarıdan aşağı zikzak yaparak inecek. Onu sepete ulaştırabilir misin?",
-    "b31_bitis": "Harika! Top sepete girdi!",
-    "b32_giris": "Çiçek çok susamış. Ona su ulaştırabilir misin?",
-    "b32_bitis": "Çiçek açtı! Ne güzel!",
-    "b33_giris": "Yıldız kavanozunu ışıldatıp zili çaldırabilir misin?",
-    "b33_bitis": "Kavanoz parladı, zil çaldı! Süper!",
-    "b34_giris": "Top rafta duruyor. Onu sepete ulaştırabilir misin?",
-    "b34_bitis": "Bravo! Top sepete düştü!",
-    "b35_giris": "Üç tane zil var. Hepsini çaldırabilir misin?",
-    "b35_bitis": "Üç zil de çaldı! Müthiş!",
-    "b36_giris": "Topu sepete götürebilir misin?",
-    "b36_bitis": "Çok güzel! Top boruda döndü ve sepete girdi!",
-    "b37_giris": "Demir topla zili çaldırabilir misin?",
-    "b37_bitis": "Harika! Demir top sallandı, zil çaldı!",
-    "b38_giris": "Topu çukurdan geçirip sepete ulaştırabilir misin?",
-    "b38_bitis": "Süper! Su çarkı topu karşıya taşıdı!",
-    "b39_giris": "Çiçeğe su ulaştırabilir misin?",
-    "b39_bitis": "Çok güzel! Su boruda aktı, çiçek açıldı!",
-    "b40_giris": "Topu sepete, suyu da çiçeğe ulaştırabilir misin?",
-    "b40_bitis": "Müthiş! Atölyedeki iki makine de çalıştı!",
-    "b41_giris": "Topu sepete ulaştırabilir misin?",
-    "b41_bitis": "Harika! Top boruların içinden geçip sepete girdi!",
-    "b42_giris": "Zili çaldırabilir misin?",
-    "b42_bitis": "Çın çın! Sarkaç dominoları devirdi, zil çaldı!",
-    "b43_giris": "Topu yıldız kavanozuna ulaştırabilir misin?",
-    "b43_bitis": "Bravo! Çark topu aşağı taşıdı, yıldızlar parladı!",
-    "b44_giris": "Balonla zili çaldırıp topu sepete ulaştırabilir misin?",
-    "b44_bitis": "Çok güzel! Balon zili çaldı, top da sepete girdi!",
-    "b45_giris": "Çiçeği sulayabilir misin?",
-    "b45_bitis": "Yaşasın! Sarkaçlar kovayı devirdi, çiçek su içti!",
-    "b46_giris": "Topu sepete ulaştırabilir misin?",
-    "b46_bitis": "Harika! Bakır boru topu doğru yere taşıdı.",
-    "b47_giris": "Topu zile ulaştırabilir misin?",
-    "b47_bitis": "Çok güzel! Zil çaldı.",
-    "b48_giris": "Su çiçeğe ulaşabilir mi?",
-    "b48_bitis": "Yaşasın! Çiçek açtı.",
-    "b49_giris": "Balonu yıldız kavanozuna götürebilir misin?",
-    "b49_bitis": "Süper! Balon yıldızlara ulaştı.",
-    "b50_giris": "Üç makineyi birlikte çalıştırabilir misin?",
-    "b50_bitis": "Bravo Mucit Feza! En büyük makineyi sen yaptın!",
-    # 51-100 (5. tur; yalnız giris/bitis)
-    "b51_bitis": "Yaşasın! Top sepete girdi, balon yıldız kavanozuna uçtu!",
-    "b51_giris": "Top aşağı inecek, balon yukarı çıkacak. İkisini de varış yerine ulaştırabilir misin?",
-    "b52_bitis": "Harika yolculuk! Top sepete girdi!",
-    "b52_giris": "Top uzun bir yolculuğa çıkacak. Onu sepete ulaştırabilir misin?",
-    "b53_bitis": "Yaşasın! Top duvarın üstünden uçtu, sepete girdi!",
-    "b53_giris": "Duvarın ötesindeki sepeti doldurabilir misin?",
-    "b54_bitis": "Çok güzel! Top fırladı, su aktı, çiçek açtı!",
-    "b54_giris": "Çiçeği sulayabilir misin?",
-    "b55_bitis": "Çın çın! Zil çaldı, top sepete girdi! Harikasın!",
-    "b55_giris": "Zili çaldırıp topu sepete ulaştırabilir misin?",
-    "b56_bitis": "Yaşasın! İki top da yarışı bitirdi!",
-    "b56_giris": "Kırmızı top ile mavi top yarışıyor. İkisini de varış yerine ulaştırabilir misin?",
-    "b57_bitis": "Çın çın! Top gitti, geri geldi, zil çaldı!",
-    "b57_giris": "Top sağa gidip geri dönecek. Zili çaldırabilir misin?",
-    "b58_bitis": "Bravo! Araba koştu, balon uçtu, çiçek açtı!",
-    "b58_giris": "Çiçeği sulayıp yıldız kavanozunu da ışıldatabilir misin?",
-    "b59_bitis": "Harika! Top huniden boruya, borudan sepete gitti!",
-    "b59_giris": "Topu sepete ulaştırabilir misin?",
-    "b60_bitis": "Muhteşem! Yıldızlar gecesi çok güzel oldu! Sen gerçek bir mucitsin!",
-    "b60_giris": "Sepeti, zili, çiçeği ve yıldız kavanozunu birlikte çalıştırabilir misin?",
-    "b61_bitis": "Yaşasın! Mıknatıs topu çekti, top sepete girdi!",
-    "b61_giris": "Demir top yolunu şaşırmış. Onu sepete ulaştırabilir misin?",
-    "b62_bitis": "Bravo! Demir top sepete, tahta top zile gitti!",
-    "b62_giris": "İki top yola çıktı. Zili çaldırıp sepeti de doldurabilir misin?",
-    "b63_bitis": "Hop! Top havada uçtu, sepete düştü!",
-    "b63_giris": "Top çok uzağa gidecek. Onu sepete ulaştırabilir misin?",
-    "b64_bitis": "Çın çın! Zil çaldı, top sepete girdi!",
-    "b64_giris": "Topu zile çarptırıp sepete düşürebilir misin?",
-    "b65_bitis": "Harika! Çiçek suyunu içti, serada her yer güzel!",
-    "b65_giris": "Çiçek susamış. Onu sulayabilir misin?",
-    "b66_bitis": "Yaşasın! Top yukarı çıktı, rüzgâr da onu sepete üfledi!",
-    "b66_giris": "Topu yukarı çıkarıp sepete ulaştırabilir misin?",
-    "b67_bitis": "Harika! Araba yolculuk yaptı, çiçek su içti!",
-    "b67_giris": "Arabayı yolculuğa çıkarıp çiçeği sulayabilir misin?",
-    "b68_bitis": "Bravo! Düğmeye bastın, kapı açıldı!",
-    "b68_giris": "Topu sepete ulaştırabilir misin?",
-    "b69_bitis": "Süper! Balon düğmeye bastı, kapı açıldı!",
-    "b69_giris": "Kapıyı açıp topu sepete götürebilir misin?",
-    "b70_bitis": "Muhteşem! Sera şenliği başladı! Sen gerçek bir mucitsin!",
-    "b70_giris": "Sepeti doldurup çiçeği de sulayabilir misin?",
-    "b71_bitis": "Harika! Top sihirli tüpe girdi, duvarın ötesinden çıktı!",
-    "b71_giris": "Topu sepete ulaştırabilir misin?",
-    "b72_bitis": "Bravo! Mıknatıs topu havaya çekti, yay da zili çaldırdı!",
-    "b72_giris": "Demir topu zile ulaştırabilir misin?",
-    "b73_bitis": "Yaşasın! Bir ampul yandı, ötekisi de ışıldadı!",
-    "b73_giris": "İki ampulü de yakabilir misin?",
-    "b74_bitis": "Çın çın! Işık yandı, kapı açıldı, araba zili çaldı!",
-    "b74_giris": "Ampulü yakıp zili çaldırabilir misin?",
-    "b75_bitis": "Muhteşem! Rüzgâr, ışık ve sihirli tüp birlikte çalıştı!",
-    "b75_giris": "Ampulü yakıp mavi topu sepete ulaştırabilir misin?",
-    "b76_bitis": "Yaşasın! Mavi demir top zile, kırmızı top çiçeğe gitti!",
-    "b76_giris": "Kırmızı top ile mavi top yola çıkıyor. İkisini de hedefine ulaştırabilir misin?",
-    "b77_bitis": "Vay canına! Top büyülü tüpten girdi, sepetin tepesinde çıktı!",
-    "b77_giris": "Top yola çıkıyor. Onu sepete ulaştırabilir misin?",
-    "b78_bitis": "Harika! Işıklar sırayla yandı!",
-    "b78_giris": "İki top ve iki ampul var. İkisini de yakabilir misin?",
-    "b79_bitis": "Yaşasın! Balon uçtu, kapı açıldı, top fırladı, çiçek suya kavuştu!",
-    "b79_giris": "Çiçek çok susamış. Onu sulayabilir misin?",
-    "b80_bitis": "Muhteşem! Çatı katı gösterisi harika oldu! Sen gerçek bir mucitsin!",
-    "b80_giris": "Çatı katında iki top yola çıkıyor. Çiçeği, zili ve sepeti çalıştırabilir misin?",
-    "b81_bitis": "Yaşasın! Düğmeye basıldı, kapı açıldı, mavi top sepete girdi!",
-    "b81_giris": "İki top var, biri düğmenin yanında. Mavi topu sepete ulaştırabilir misin?",
-    "b82_bitis": "Çın çın! Mancınık fırlattı, ampul yandı, zil çaldı!",
-    "b82_giris": "Top asansörün üstünde bekliyor. Ampulü yakıp zili çaldırabilir misin?",
-    "b83_bitis": "Harika! Top tüpe girdi, öbür tüpten yukarı fırladı ve ampul yandı!",
-    "b83_giris": "Top yolculuğa çıkıyor. Onu sihirli tüpten geçirip ampulü yakabilir misin?",
-    "b84_bitis": "Bravo! Balon uçtu, düğmeye bastı, mavi top sepete girdi!",
-    "b84_giris": "Mavi top kapının arkasında bekliyor. Onu sepete ulaştırabilir misin?",
-    "b85_bitis": "Muhteşem! Işık yandı, kapı açıldı, mavi top tüpten geçip sepete düştü!",
-    "b85_giris": "Ampulü yakıp mavi topu sepete ulaştırabilir misin?",
-    "b86_bitis": "Vay canına! Top bir yerden girdi, başka yerden çıktı!",
-    "b86_giris": "Kırmızı top çok uzaklara gitmek istiyor. Onu sepete ulaştırabilir misin?",
-    "b87_bitis": "Harika! Kapı açıldı, mavi top sepete gitti!",
-    "b87_giris": "Mavi top kapının arkasında bekliyor. Onu sepete ulaştırabilir misin?",
-    "b88_bitis": "Bravo! Top yükseldi, su aktı, çiçek açtı!",
-    "b88_giris": "Kırmızı top yukarı çıkacak. Çiçeği sulayabilir misin?",
-    "b89_bitis": "Muhteşem! Çelik top yıldızlara kadar uçtu!",
-    "b89_giris": "Çelik top karşı tarafa gitmek istiyor. Yıldız kavanozunu ışıldatabilir misin?",
-    "b90_bitis": "Yaşasın! Kış şenliği başladı! Sen gerçek bir mucitsin!",
-    "b90_giris": "Ampulü yakabilir, zili çaldırabilir ve sepeti de doldurabilir misin?",
-    "b91_bitis": "Yaşasın! Ampuller sırayla yandı, top sepete girdi!",
-    "b91_giris": "Üç top, iki ampul ve bir sepet var. Hepsini sırayla çalıştırabilir misin?",
-    "b92_bitis": "Harika! Top sihirli tüpten uçtu, sepete girdi!",
-    "b92_giris": "Top sihirli tüpten geçip öbür tarafa gidecek. Sepete ulaştırabilir misin?",
-    "b93_bitis": "Çok güzel! Araba düğmeye bastı, çiçek açtı!",
-    "b93_giris": "Araba asansörle yukarı çıkacak. Çiçeği sulayabilir misin?",
-    "b94_bitis": "Bravo! Mıknatıs topu savurdu, balon yıldızlara uçtu!",
-    "b94_giris": "Çelik topu ve balonu yolculuğa çıkarabilir misin?",
-    "b95_bitis": "Muhteşem! Ampul yandı, dominolar devrildi, zil çaldı!",
-    "b95_giris": "Salınan demir top her şeyi başlatacak. Zili çaldırabilir misin?",
-    "b96_bitis": "Harika! Işık yandı, kapı açıldı, çiçek açtı!",
-    "b96_giris": "Kırmızı topla ışığı yakıp kapıyı açabilir misin? Sonra mavi topu da çiçeğe ulaştırabilir misin?",
-    "b97_bitis": "Vay! Top yukarı çıktı, ışınlandı ve sepete girdi!",
-    "b97_giris": "Asansördeki topu sepete ulaştırabilir misin?",
-    "b98_bitis": "Yaşasın! Mıknatıs demir topu çekti, ampul yandı, zil çaldı!",
-    "b98_giris": "Kırmızı topla zili çaldırıp demir topla ampulü yakabilir misin?",
-    "b99_bitis": "Bravo! Balon düğmeye bastı, kapı açıldı, top uçtu!",
-    "b99_giris": "Balonla düğmeye basıp topu sepete uçurabilir misin?",
-    "b100_bitis": "Muhteşem! Altın salon ışıl ışıl oldu! Sen en büyük mucitsin!",
-    "b100_giris": "Zili, ampulü, yıldız kavanozunu ve sepeti birlikte çalıştırabilir misin?",
-}
-
-ISTEKLER = [os.environ.get("MF_ISTEKLER", ""),
-            os.path.join(os.environ.get("TEMP", ""), "claude", "bcbb18b75291b379",
-                         "c808728c-8171-4e41-a6a7-e871c3d240e2", "scratchpad", "mf", "istekler.md")]
-
-# İstekler dosyasının da üstüne yazılanlar (ör. final cümlesiyle üst üste tekrar olmasın)
-# (10. bölüm artık final değil; 'final' cümlesi son bölümden — 20. — sonra söylenir)
-SON_SOZ = {
-}
-
-# Söyleniş düzeltmeleri (yazım aynı kalır)
-PRONOUNCE = [
-    (r"\.\.\.", "."),
-]
+def bolum_sozleri():
+    try: j = json.loads(subprocess.run(["node", "-e", OKU_JS, ROOT], capture_output=True, check=True).stdout.decode("utf-8"))
+    except Exception as e: print("DİKKAT, bölüm sözleri okunamadı:", e); return {}
+    for n in j["not"]: print("DİKKAT", n)
+    sira = lambda k: (k.startswith("iki:"), int(re.search(r"\d+", k)[0]), k.endswith("bitis"))
+    return {k: j["o"][k] for k in sorted(j["o"], key=sira)}
+GENEL = {**BIR, **{"iki:" + k: v for k, v in IKI.items()}}
+BOLUM = bolum_sozleri()
+SOZ = {**GENEL, **BOLUM}
 
 
-def istekleri_oku():
-    for yol in ISTEKLER:
-        if yol and os.path.exists(yol):
-            with open(yol, encoding="utf-8") as f:
-                for satir in f:
-                    # aynı anahtar birden çok kez yazılırsa SON satır geçerli; "→ ses: (not) b5_x = …" biçimi de olur
-                    m = re.match(r'\s*[-*]?\s*→\s*ses:\s*(?:\([^)]*\)\s*)?([a-z0-9_]+)\s*=\s*["“](.+)["”]\s*\.?\s*$', satir)
-                    if m:
-                        BOLUM[m.group(1)] = m.group(2)
-            break
-    BOLUM.update(SON_SOZ)
+def okunus(t):
+    for a, b in OKUNUS: t = re.sub(a, b, t)
+    return t
+def harfler(s):
+    s = re.sub(r"\d+", lambda m: SAYI.get(m[0], m[0]), s)
+    s = s.replace("I", "ı").replace("İ", "i").lower().replace("â", "a").replace("î", "i").replace("haydi", "hadi")
+    return re.sub(r"[^a-zçğıöşü]", "", s)
+def tutar(t, k): return harfler(t) == harfler(SOZ[k])
+def dosya(k): return os.path.join(HAM, "son", k.replace(":", "_") + ".mp3") if k.startswith("iki:") else os.path.join(OUT, k + ".mp3")
+def oku():
+    try: return json.load(open(KAYIT, encoding="utf-8"))
+    except Exception: return {}
+def yaz(P):
+    with open(KAYIT + ".yeni", "w", encoding="utf-8", newline="\n") as f: json.dump({k: P[k] for k in SOZ if k in P} | {k: v for k, v in P.items() if k not in SOZ}, f, ensure_ascii=False, indent=1)
+    os.replace(KAYIT + ".yeni", KAYIT)
+IKI_DOSYA = ("voice.js", "workshopVoice.js", "narrator.js")
+def iki_oku():
+    """2. kapının paketlerindeki kayıtlar: {anahtar: base64}"""
+    V = {}
+    for f in IKI_DOSYA:
+        try: V.update(re.findall(r'"(\w+)":"data:audio/mpeg;base64,([^"]+)"', open(os.path.join(ROOT, "iki", f), encoding="utf-8").read()))
+        except OSError: pass
+    return V
+def paketle():
+    """2. kapının dosyalarını yazar; yalnız bu programın kaydettiği sözler girer."""
+    P, V = oku(), iki_oku(); D = {f: [] for f in IKI_DOSYA}
+    for k in SOZ:
+        if not k.startswith("iki:") or k not in P: continue
+        a = k[4:]
+        if os.path.exists(dosya(k)): b = base64.b64encode(open(dosya(k), "rb").read()).decode()
+        elif a in V: b = V[a]
+        else: continue
+        D["narrator.js" if k in BOLUM else "voice.js" if a in ON else "workshopVoice.js"].append(f'"{a}":"data:audio/mpeg;base64,{b}"')
+    for f, L in D.items():
+        h = os.path.join(ROOT, "iki", f)
+        with open(h + ".yeni", "w", encoding="utf-8", newline="\n") as c:
+            c.write("/* gen_voice.py yazar; elle değiştirme. */\n" + ("window.VOICE={" if f == "voice.js" else "Object.assign(window.VOICE||={},{") + "\n" + ",\n".join(L) + ("\n};\n" if f == "voice.js" else "\n});\n"))
+        os.replace(h + ".yeni", h)
+    fazla = [f for f in os.listdir(OUT) if f.endswith(".mp3") and f[:-4] not in SOZ]
+    if fazla: print("Artık kullanılmayan kayıtlar (elle sil):", *fazla)
+def ff():
+    import imageio_ffmpeg
+    return imageio_ffmpeg.get_ffmpeg_exe()
+def kes(x, sr, esik=-42, bas=0.04, son=0.12):
+    import numpy as np
+    n = int(sr * 0.01); e = np.array([np.sqrt(np.mean(x[i:i + n] ** 2) + 1e-12) for i in range(0, len(x) - n, n)])
+    s = np.where(20 * np.log10(e / (e.max() + 1e-9) + 1e-9) > esik)[0]
+    return x[max(0, int((s[0] * 0.01 - bas) * sr)):min(len(x), int(((s[-1] + 1) * 0.01 + son) * sr))].copy()
+def olc_lufs(x, sr):
+    import numpy as np, pyloudnorm as pyln
+    return float(pyln.Meter(sr, block_size=0.4).integrated_loudness(np.pad(x, int(sr * 0.25))))
+def duzey(x, sr):
+    import numpy as np
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+    x = x - x.mean(); lim, n = 10 ** (-1.5 / 20), int(sr * 0.005) | 1
+    for _ in range(4):
+        x = x * 10 ** ((LUFS - olc_lufs(x, sr)) / 20); x = x * uniform_filter1d(minimum_filter1d(np.minimum(1, lim / np.maximum(np.abs(x), 1e-9)), 2 * n + 1), n)
+    a, b = int(sr * 0.008), int(sr * 0.05); x[:a] *= np.linspace(0, 1, a); x[-b:] *= np.linspace(1, 0, b); return x
+def mp3(wav, k):
+    import librosa, soundfile as sf
+    x, sr = librosa.load(wav, sr=48000, mono=True); x = duzey(kes(x, sr), sr); ara, h = os.path.join(HAM, "_ara.wav"), dosya(k)
+    os.makedirs(os.path.dirname(h), exist_ok=True); sf.write(ara, x, sr); subprocess.run([ff(), "-y", "-loglevel", "error", "-i", ara, "-ar", "24000", "-ac", "1", "-b:a", "48k", h], check=True)
+    return {"m": SOZ[k], "s": round(len(x) / sr, 2)}
 
 
-def spoken(text):
-    for pat, rep in PRONOUNCE:
-        text = re.sub(pat, rep, text)
-    return text
+class Kulak:
+    """geri yazma + doğallık + perde"""
+    def __init__(s):
+        os.environ["TORCH_FORCE_WEIGHTS_ONLY_LOAD"] = "1"
+        import torch, distillmos
+        from transformers import WhisperForConditionalGeneration, WhisperProcessor
+        y = os.path.join(ATOLYE, "m", "whisper")
+        if not any(f.endswith(".safetensors") for f in os.listdir(y)): y += "_turbo"   # büyük modelin ağırlığı yoksa large-v3-turbo
+        s.pr = WhisperProcessor.from_pretrained(y)
+        s.wh = WhisperForConditionalGeneration.from_pretrained(y, dtype=torch.float16, use_safetensors=True).to("cuda").eval(); s.mos = distillmos.ConvTransformerSQAModel().eval().cuda(); s.torch = torch
+    def dinle(s, x, metin):
+        """x: 16 kHz; döner: (yazılan, mos, hız, perde, puan)"""
+        import librosa, numpy as np
+        T = s.torch
+        with T.no_grad():
+            f = s.pr(x, sampling_rate=16000, return_tensors="pt").input_features.to("cuda", T.float16)
+            t = s.pr.batch_decode(s.wh.generate(f, language="tr", task="transcribe", max_new_tokens=100), skip_special_tokens=True)[0].strip(); d = float(s.mos(T.tensor(x, dtype=T.float32)[None].cuda())[0])
+        hiz = len(re.findall("[aeıioöuü]", harfler(metin))) / max(0.2, len(x) / 16000 - 0.16)
+        f0 = librosa.pyin(x.astype(np.float64), fmin=110, fmax=550, sr=16000)[0]; f0 = float(np.nanmedian(f0)) if np.isfinite(f0).any() else 110.0
+        return t, d, hiz, f0, d - 0.9 * max(0, hiz - 5.4) - 0.15 * max(0, abs(12 * np.log2(f0 / 240)) - 2)
 
 
-FFMPEG = shutil.which("ffmpeg") or ("/opt/homebrew/bin/ffmpeg" if os.path.exists("/opt/homebrew/bin/ffmpeg") else None)
-# baş ~40 ms, son ~120 ms sessizlik bırak; uzun iç duraklamaları kısalt; çıtırtıya karşı yumuşak giriş; düzey eşitle
-TRIM = ("silenceremove=stop_periods=-1:stop_threshold=-40dB:stop_duration=0.1:stop_silence=0.38,"
-        "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.04:detection=peak,"
-        "areverse,silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.12:detection=peak,"
-        "afade=t=in:d=0.03,areverse,afade=t=in:d=0.006,"
-        "loudnorm=I=-17:TP=-2:LRA=11")
-
-try:
-    import edge_tts
-    import edge_tts.communicate as _etc
-    # Eski sunucu bazı bölgelerde 403 veriyor; Edge'in yeni sunucusu aynı anahtarla çalışıyor.
-    _KEY = "6A5AA1D4EAFF4E9FB37E23D68491D6F4"
-    _HOSTS = [_etc.WSS_URL, f"wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1?Ocp-Apim-Subscription-Key={_KEY}"]
-    _host = {"i": 0}
-
-    def _use_host(i):
-        _host["i"] = i % len(_HOSTS)
-        _etc.WSS_URL = _HOSTS[_host["i"]]
-        if _host["i"] == 1:
-            _etc.WSS_HEADERS["Ocp-Apim-Subscription-Key"] = _KEY
-        else:
-            _etc.WSS_HEADERS.pop("Ocp-Apim-Subscription-Key", None)
-    _use_host(1)
-except ImportError:
-    edge_tts = None
-
-
-async def kaydet(metin, ham):
-    son = None
-    for deneme in range(4):
-        try:
-            await edge_tts.Communicate(spoken(metin), VOICE, rate=RATE, pitch=PITCH).save(ham)
-            if os.path.getsize(ham) > 1000:
-                return
-        except Exception as e:  # sunucu değiştir, tekrar dene
-            son = e
-            _use_host(_host["i"] + 1)
-            await asyncio.sleep(1 + deneme)
-    raise RuntimeError(f"kayıt olmadı: {son}")
-
-
-def kirp(ham, hedef):
-    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", ham, "-af", TRIM,
-                    "-ar", "24000", "-ac", "1", "-b:a", "48k", hedef], check=True)
-
-
-async def main():
-    istekleri_oku()
-    hepsi = dict(GENEL)
-    hepsi.update(BOLUM)
-    os.makedirs(OUT, exist_ok=True)
-    try:
-        with open(KAYIT, encoding="utf-8") as f:
-            eski = json.load(f)
-    except Exception:
-        eski = {}
-    yeniden = "--hepsi" in sys.argv
-    yapilacak = [k for k, v in hepsi.items()
-                 if yeniden or eski.get(k) != v or not os.path.exists(os.path.join(OUT, k + ".mp3"))]
-    if "--liste" in sys.argv:
-        for k, v in hepsi.items():
-            print(("YENİ " if k in yapilacak else "     ") + f"{k:14} {v}")
-        return
-    if yapilacak and (edge_tts is None or not FFMPEG):
-        sys.exit("edge-tts ya da ffmpeg yok: python3 -m pip install edge-tts ; ffmpeg kurun")
-    for k in yapilacak:
-        ham = os.path.join(OUT, f".{k}.ham.mp3")
-        await kaydet(hepsi[k], ham)
-        kirp(ham, os.path.join(OUT, k + ".mp3"))
-        try:
-            os.remove(ham)
-        except OSError:
-            pass
-        eski[k] = hepsi[k]
-        with open(KAYIT, "w", encoding="utf-8") as f:
-            json.dump(eski, f, ensure_ascii=False, indent=1)
-        print(f"kaydedildi  {k:14} {hepsi[k]}")
-    print(f"tamam: {len(hepsi)} cümle, {len(yapilacak)} yeni kayıt")
+def kaydet(L):
+    import librosa, soundfile as sf, torch
+    from voxcpm import VoxCPM
+    os.makedirs(HAM, exist_ok=True); ornek = os.path.join(HAM, "ornek.wav"); x, sr = sf.read(ORNEK); sf.write(ornek, x, sr)
+    o = Kulak(); m = VoxCPM.from_pretrained(os.path.join(ATOLYE, "m", "voxcpm2"), load_denoiser=False, optimize=False); kotu = []
+    for no, k in enumerate(L):
+        R = []
+        for i in range(DENEME):
+            wav = os.path.join(HAM, f"{k.replace(':', '_')}-{i:02d}.wav"); torch.manual_seed(2000 + 37 * i + len(k))
+            w = m.generate(text=okunus(SOZ[k]), cfg_value=(2.0, 1.7, 2.3)[i % 3], inference_timesteps=(10, 14)[i % 2], reference_wav_path=ornek, prompt_wav_path=ornek, prompt_text=ORNEK_METIN)
+            sf.write(wav, w, m.tts_model.sample_rate); x, sr = librosa.load(wav, sr=16000); t, d, hiz, f0, p = o.dinle(kes(x, sr), SOZ[k]); R.append((tutar(t, k), p, wav, t))
+            print(f"   {k}-{i:02d} {'+' if R[-1][0] else '-'} puan {p:.2f} mos {d:.2f} hız {hiz:.1f} perde {f0:.0f}  {t}", flush=True)
+            iyi = [r[1] for r in R if r[0]]
+            if iyi and (max(iyi) > COKIYI or sum(p > ESIK for p in iyi) >= YETER or len(iyi) >= 5 and max(iyi) > 2.8): break
+        R.sort(key=lambda r: (r[0], r[1]), reverse=True)
+        if R[0][0]: q = mp3(R[0][2], k); P = oku(); P[k] = q; yaz(P); print(f"TAMAM {no + 1}/{len(L)}", k, os.path.basename(R[0][2]), f"puan {R[0][1]:.2f}", q["s"], flush=True)
+        else: kotu.append(k); print(f"TUTMADI {no + 1}/{len(L)}", k, flush=True)
+    return kotu
+def denetle(S):
+    import librosa, numpy as np
+    P, V = oku(), iki_oku(); o = Kulak(); tam = n = 0; eksik = []
+    for k in S:
+        a = k[4:] if k.startswith("iki:") else None; h = dosya(k)
+        if a is not None and a in V: h = os.path.join(HAM, "_d.mp3"); open(h, "wb").write(base64.b64decode(V[a]))
+        if P.get(k, {}).get("m") != S[k] or (a is not None and a not in V) or not os.path.exists(h): eksik.append(k); continue
+        x, sr = librosa.load(h, sr=None); t, d, hiz, f0, p = o.dinle(librosa.resample(x, orig_sr=sr, target_sr=16000), S[k]); ok = tutar(t, k); tam += ok; n += 1
+        a = np.abs(x); s = np.where(a > 0.01)[0]
+        print(f"{'OK  ' if ok else 'FARK'} {k:16} {len(x) / sr:.2f} sn  {olc_lufs(x, sr):6.1f} LUFS  tepe {20 * np.log10(a.max()):5.1f} dB  baş {s[0] / sr * 1000:3.0f} ms son {(len(x) - s[-1]) / sr * 1000:3.0f} ms  mos {d:.2f} hız {hiz:.1f} perde {f0:.0f}  {t}", flush=True)
+    print(f"{tam}/{n} harfi harfine; eksik: {eksik}")
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    A = sys.argv[1:]; P = oku(); S = GENEL if "--genel" in A else BOLUM if "--bolum" in A else SOZ
+    yeni = lambda k: not isinstance(P.get(k), dict) or P[k].get("m") != SOZ[k] or (not k.startswith("iki:") and not os.path.exists(dosya(k)))
+    L = [k for k in S if yeni(k)]
+    if "--liste" in A:
+        for k, v in S.items(): print("YENİ" if k in L else "    ", f"{k:16} {v}")
+        print(f"{len(S)} söz, {len(L)} yeni"); sys.exit()
+    if "--paketle" in A: paketle(); sys.exit()
+    if not os.environ.get("MUCIT_ORTAM"):   # kendi ortamı varsa onu, yoksa hazır ComfyUI Python'u + ek/ klasörünü kullanır
+        aday = [os.path.join(ATOLYE, "ortam", "Scripts", "python.exe"), os.path.join(ATOLYE, "ortam", "bin", "python"),
+                os.path.join(os.path.dirname(ATOLYE), "araclar", "comfy", "ComfyUI_windows_portable", "python_embeded", "python.exe")]
+        py = next((p for p in aday if os.path.exists(p)), sys.executable)
+        sys.exit(subprocess.run([py, "-B", os.path.abspath(__file__), *A], env={**os.environ, "MUCIT_ORTAM": "1", "PYTHONUTF8": "1", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1",
+                                "HF_HUB_DISABLE_TELEMETRY": "1", "NUMBA_CACHE_DIR": os.path.join(HAM, "nb")}).returncode)
+    ek = os.path.join(ATOLYE, "ek")
+    if "python_embeded" in sys.executable and os.path.isdir(ek): sys.path.insert(0, ek)
+    if "--denetle" in A: denetle(S); sys.exit()
+    for a in A:
+        if a.startswith("--yalniz="): L = [k for k in a[9:].split(",") if k in SOZ]
+    k = kaydet(L) if L else []; paketle()
+    print("DİKKAT, doğru okunmadı, kaydedilmedi:" if k else "tamam", *k)

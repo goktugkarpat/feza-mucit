@@ -1,7 +1,7 @@
 {
   "name": "Mucit Feza",
   "short_name": "Mucit Feza",
-  "description": "Feza'nın mucit atölyesi: parçaları yerleştir, makineyi çalıştır!",
+  "description": "Feza'nın mucit atölyesi: iki kapı, yüz çılgın makine. Parçaları yerleştir, makineyi çalıştır!",
   "lang": "tr",
   "start_url": "./index.html",
   "scope": "./",

@@ -472,7 +472,7 @@
   //  - yeni bölüm girişi, hoş geldin ve final her şeyi keser (çocuğun kendi dokunuşuyla gelir), sırayı temizler;
   //  - aynı ipucu cümlesi en az 25 sn, aynı yardım cümlesi en az 20 sn arayla (motor çok sık isterse sessizce geçer).
   function dusuk(a) { return /^(hoppala|calistir|ovgu|ad_)/.test(a); }
-  function keser(a) { return /_giris$|^final$|^hosgeldin$/.test(a); }
+  function keser(a) { return /_giris$|^oda_|^kapi_|^final$|^hosgeldin$/.test(a); }
   var sonDeme = {};
   function bitinceGec(f) { if (typeof f === 'function') { try { setTimeout(f, 0); } catch (e) {} } return false; }
   SES.konus = function (anahtar, bitince) {
@@ -557,7 +557,8 @@
       if (!merhabaDendi) {
         merhabaDendi = true;
         var b = global.OYUN && OYUN.bilgi && OYUN.bilgi();
-        if (!b || b.durum === 'baslik') SES.konus('hosgeldin'); // dokunuşun içinde çalar: iOS öğesi de böylece açılır
+        if ((!b || b.durum === 'baslik') && !global.KAPILAR) SES.konus('hosgeldin');   // iki kapılı açılışta kapılar kendi sözünü söyler
+        // dokunuşun içinde çalar: iOS öğesi de böylece açılır
       }
     } catch (e) { hata('hosgeldin', e); }
   }

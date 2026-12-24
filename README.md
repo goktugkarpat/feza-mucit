@@ -60,11 +60,13 @@ Kutlama konfetisi de odanın renklerini alır. 60, 70, 80 ve 90'da odaya özgü 
 - **İnternette:** https://goktugkarpat.github.io/feza-mucit/
 - **iPad'de uygulama gibi (önerilen):**
   1. iPad'de **Safari**'yi aç ve yukarıdaki adrese git.
-  2. Üstteki **Paylaş** düğmesine dokun (kutudan çıkan ok).
+  2. **Paylaş** düğmesine dokun (kutudan yukarı çıkan ok).
   3. Listeden **Ana Ekrana Ekle**'yi seç, sonra **Ekle**'ye dokun.
-  4. Ana ekrandaki dişli içinde ampul simgesine dokununca oyun tam ekran, uygulama gibi açılır.
-  5. İlk açılışta internet gerekir; sonrasında **internetsiz de çalışır**.
+  4. Ana ekrandaki simgeye dokununca oyun tam ekran, uygulama gibi açılır.
+  5. İlk açılışta internet gerekir; dosyalar indikten sonra **internetsiz de çalışır**.
 - **Bilgisayarda:** klasördeki `index.html` dosyasına çift tıkla. Kurulum gerekmez.
+- **Sessiz açma:** adresin sonuna `?sessiz` ekle.
+- **Yeni sürüm gelince:** internet varken oyunu kapatıp yeniden aç; kendiliğinden güncellenir.
 - iPad yatay tutulunca en güzel görünür; dik tutulunca da oynanır.
 
 ## Nasıl oynanır
@@ -89,7 +91,6 @@ Kutlama konfetisi de odanın renklerini alır. 60, 70, 80 ve 90'da odaya özgü 
 
 ## Ebeveyn için notlar
 
-- **Sessiz açmak:** adresin sonuna `?sessiz` ekle.
 - **Baştan başlama:** 11 Aralık sürümü ilk açıldığında kayıtlı ilerleme bir kereliğine silindi (Feza 1. bölümden başladı).
   Bu sıfırlama her cihazda yalnız bir kez olur; sonraki güncellemeler (yeni atölye, açılış ve kartlar dahil) ilerlemeyi silmez.
 - **Bütün bölümleri açmak (deneme için):** `?hepsiAcik`. **Doğrudan bir bölüm:** `?atla&bolum=N` (N = 1–100), kilidi yok sayar.

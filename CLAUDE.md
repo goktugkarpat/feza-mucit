@@ -4,7 +4,7 @@
 24 Aralık 2026'da Mucit Feza ile Mucit Feza 2 birleşti: **tek simge, iki kapı, 50 + 50 makine**. Eski 100'er bölümden kalan dosyalar yalnız malzeme deposudur.
 
 ## Yapı
-- **1. kapı (yeşil, zil ve çiçek)** = kök klasör. Fizik: Matter.js. Odalar: bal, sera, deniz, kis, gece, orman, cati, gar, gokyuzu, altin.
+- **1. kapı (yeşil, zil ve çiçek)** = kök klasör. Fizik: Matter.js. Odalar: bal (= ayçiçeği odası; Feza sevmediği için arı, petek, kovan, böcek HİÇBİR yere konmaz, kelebek olur), sera, deniz, kis, gece, orman, cati, gar, gokyuzu, altin.
 - **2. kapı (kırmızı, top ve sepet)** = `iki/`. Kendi motoru (`engine.js` + `early/middle/late.js`), kendi sayfası `iki/index.html`.
   İki motor birbirine karışmaz: makineler, parçalar ve kayıtlar ayrıdır.
 - İki kapıda da 10 oda × 5 makine; oda = `floor((n-1)/5)`. Her 5. makine küçük kutlama, 50 büyük final. Kapılar baştan açık, makineler sırayla açılır.

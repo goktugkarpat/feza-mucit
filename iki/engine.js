@@ -20,7 +20,7 @@ function level(name,start,goal,fixed,slots,start2){
 const row=()=>Array.from({length:7},(_,i)=>domino(430+80*i));
 const desk=()=>[ramp(687,430,615),ramp(1087,461,245,.25)];
 window.LEVELS=[
- level('Bal Yolu',[231,208],[1360,650],[ramp(845,520,423,.13)],
+ level('Altın Yol',[231,208],[1360,650],[ramp(845,520,423,.13)],
   [ramp(405,398,426,.36)]),
  level('Bulut Zıplaması',[203,204],[1230,632],[ramp(353,408,410,.32),wall(904,579,260)],
   [spring(693,552,357,513)]),

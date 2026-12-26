@@ -55,11 +55,11 @@ window.BOYALI=(()=>{
  };
  return B
 })();
-// Boyalı 0–9: arı, balon, lokomotif, domino, roket.
+// Boyalı 0–9: kaplumbağa, balon, lokomotif, domino, roket.
 (()=>{
  const {sin,PI,abs,max}=Math,E=BOYALI.ekle;
  E(0,['oy0','oy_yildiz'],({p,w,parla})=>{
-  p('oy0',0,-2+5*w(3),112,{r:.09*w(2.2),sx:1+.02*w(9)});parla(-60,-38+3*w(2),17);parla(62,30,14,2)
+  p('oy0',0,2+5*w(3),78,{r:.09*w(2.2),sx:1+.02*w(9)});parla(-60,-38+3*w(2),17);parla(62,30,14,2)
  });
  E(1,['oy1','oy_bulut'],({p,w})=>{
   p('oy_bulut',-48+5*w(1.1),34,26);p('oy1',0,-56+3*w(2),114,{ay:.02,r:.07*w(1.7)});p('oy_bulut',46-5*w(1.3),42,30)
@@ -93,13 +93,10 @@ window.treasure=function(c,i,x,y,s,t,on=true){
  function wheel(x,y,r){pose(x,y,a*4,()=>{E(0,0,r,r,enamel(gold,0,r));E(0,0,r*.64,r*.64,red);P('M-9 0H9M0 -9V9',null,cream,3);E(0,0,4,4,gold)})}
  function spark(x,y,s){pose(x,y,.18*w,()=>{c.scale(s,s);P('M0 -36L10 -13L36 -10L18 7L22 32L0 20L-22 32L-18 7L-36 -10L-10 -13Z',enamel('#ffbf11'),ink,3)})}
  function cloud(x,y){pose(x,y,0,()=>P('M-50 13C-72 10 -67 -26 -39 -20C-28 -55 16 -45 21 -24C59 -37 73 8 43 14Z',enamel('#afe7ff',-15,36)))}
- if(i===0){ // honey bee
- pose(0,5*w,.09*w,()=>{
- P('M-53 -4L-78 7L-52 19Z',ink);
- for(let j of [-1,1])pose(-12,-15,j*(.69+.35*sin(17*a)),()=>E(0,-20,17,28,enamel('#acffff',-23,28)));
- E(-13,8,48,32,enamel(gold,8,34));P('M-33 -19Q-46 7 -33 35M-10 -21Q-19 10 -9 38',null,ink,11);
- P('M30 -22Q3 -56 17 -52M44 -20Q49 -50 64 -45',null,ink,4);E(17,-52,6,6,gold);E(64,-45,6,6,gold);
- E(32,2,33,33,enamel('#ffbd26'));eye(38,-5);E(20,8,8,5,pink,null);P('M40 12Q49 18 56 9',null,ink,3)})
+ if(i===0){ // kaplumbağa
+ pose(0,5*w,.06*w,()=>{
+ E(-34,34,13,9,enamel('#5fc9b4'));E(20,34,13,9,enamel('#5fc9b4'));E(50,-4,23,20,enamel('#6fd6c0'));eye(56,-9);
+ P('M-58 26Q-56 -36 -6 -38Q42 -36 42 26Z',enamel(gold,-38,30));P('M-30 24L-22 -14L8 -14L16 24',null,ink,4)})
  }else if(i===1){ // balloon
  cloud(-8,40);pose(12,-15+7*w,.11*w,()=>{P('M-27 10L-13 41H12L28 10',null,ink);R(-17,34,34,21,6,gold);E(0,-11,42,39,enamel(red,-10,41));E(0,-11,21,39,enamel(gold,-10,44));spark(0,-9,.4)})
  }else if(i===2){

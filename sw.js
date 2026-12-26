@@ -3,7 +3,7 @@
    Eski önbellekleri silerken YALNIZ 'feza-mucit-' ile başlayanları siler; 'feza-mucit-2…' ve öteki oyunlara dokunmaz. */
 'use strict';
 const PREFIX = 'feza-mucit-';
-const CACHE = PREFIX + 'kapi-d8d4f1ce60';
+const CACHE = PREFIX + 'kapi-3a830b7b4c';
 // Sayfa ve kodlar: hepsi birlikte ve doğru sürümde inmezse yeni sürüm kurulmaz, eskisi çalışmaya devam eder.
 const KOD = {
  "iki/index.html": "b5614afc47feefe0",
@@ -16,7 +16,7 @@ const KOD = {
  "iki/early.js": "3c0c089919c5a9b3",
  "iki/earlyPrizes.js": "7f942865ec8c69e0",
  "iki/encore.js": "5c80df3c59e2a55b",
- "iki/engine.js": "3a5308f4e1e768e0",
+ "iki/engine.js": "5e1d01f010d1b8af",
  "iki/festival.js": "dfe352f25b6edad1",
  "iki/finale.js": "c9db979e338871e1",
  "iki/game.js": "02530a4fcd79c67b",
@@ -33,7 +33,7 @@ const KOD = {
  "iki/music.js": "95762a295a588941",
  "iki/narrator.js": "43d63ee472f29f0d",
  "iki/parade.js": "c1c2f1f04c42163c",
- "iki/prizes.js": "90edae41523a1627",
+ "iki/prizes.js": "25ac65b2bf974829",
  "iki/scenery.js": "85e9e1200c6626ee",
  "iki/signals.js": "a53d01e5537c8dff",
  "iki/toys.js": "8d6714084b43165c",
@@ -42,7 +42,7 @@ const KOD = {
  "iki/workshopVoice.js": "d7f2c55e1b968eae",
  "iki/world.js": "0105c81a9d5a4fbc",
  "lib/matter.min.js": "72d30be0f579eb02",
- "src/arayuz.js": "e7e2c38398e874c8",
+ "src/arayuz.js": "8b071c3fc827d27e",
  "src/atolye.js": "b2ab73dc77667624",
  "src/bolumler.js": "1ac52aef696ff0dd",
  "src/bolumler10.js": "014af6c1430d20cb",
@@ -72,7 +72,7 @@ const KOD = {
  "src/boya_b.js": "1d5e892c5fd39452",
  "src/duzen.js": "0c021b188b5b39ad",
  "src/ebeveyn.js": "3da13296c573bb9e",
- "src/efekt.js": "0008c3d8513149d0",
+ "src/efekt.js": "36a26df430182899",
  "src/feza.js": "77a6a9b297f7aee9",
  "src/kapilar.js": "ee612b8c0b0ece52",
  "src/m1.js": "93699a8e53fbaca8",
@@ -88,7 +88,7 @@ const KOD = {
  "src/raf.js": "b034a156d41474a6",
  "src/ses.js": "b089f80b526e843d",
  "src/yenimenu.js": "41825e8a0f93ccf3",
- "src/yenipano.js": "d5e08d371b1a156c",
+ "src/yenipano.js": "0910f239e074dd91",
  "style.css": "19dc717826f637d3"
 };
 // Resim ve sesler: biri inmezse kurulum bozulmaz, gerektiğinde ağdan tamamlanır.
@@ -177,7 +177,6 @@ const ORTAM = [
  "resim/b/b2_yildiz_5.webp",
  "resim/b/b2_yildiz_6.webp",
  "resim/b/b2_yuva.webp",
- "resim/b/c1_ari.webp",
  "resim/b/c1_balon.webp",
  "resim/b/c1_balon2.webp",
  "resim/b/c1_baykus.webp",
@@ -194,7 +193,7 @@ const ORTAM = [
  "resim/b/c1_yengec.webp",
  "resim/b/k_ahtapot.webp",
  "resim/b/k_amblem.webp",
- "resim/b/k_ari.webp",
+ "resim/b/k_aycicek.webp",
  "resim/b/k_ayibalon.webp",
  "resim/b/k_ayibalon_t.webp",
  "resim/b/k_ayibalon_y.webp",
@@ -255,7 +254,6 @@ const ORTAM = [
  "resim/b/k_ordek.webp",
  "resim/b/k_palyaco.webp",
  "resim/b/k_perde.webp",
- "resim/b/k_petek.webp",
  "resim/b/k_posta.webp",
  "resim/b/k_robot.webp",
  "resim/b/k_roket.webp",
@@ -549,7 +547,6 @@ const ORTAM = [
  "resim/b/p3_yildiz.webp",
  "resim/board.webp",
  "resim/board_altin.webp",
- "resim/board_bal.webp",
  "resim/board_cati.webp",
  "resim/board_deniz.webp",
  "resim/board_gar.webp",

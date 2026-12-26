@@ -106,16 +106,15 @@
     c.save(); c.translate(x, y); c.rotate(.3 + .12 * Math.sin(t * .9));
     c.save(); c.scale(k, 1); c.drawImage(r, 0, 0, W / 2, H, -boy / 2, -yk / 2, boy / 2 + .4, yk); c.drawImage(r, W / 2, 0, W / 2, H, -.4, -yk / 2, boy / 2 + .4, yk); c.restore(); c.restore();
   }
-  function ari(c, x, y, boy, t, yon) { koy(c, 'ari', x, y + 2.5 * Math.sin(t * 3.1), boy, yon * .07 * Math.sin(t * 2.3), yon); }
   function parla(c, x, y, r, al) {   // dört köşeli yumuşak ışıltı
     if (al <= .02) return; isik(c, '255,246,205', x, y, r * .8, al * .8); isik(c, '255,252,230', x, y, r * 1.5, al, r * .12); isik(c, '255,252,230', x, y, r * .12, al, r * 1.5);
   }
 
   // ust(c,t): üst pencere (y 56–156 her ekranda görünür); tez(c,t): alt tezgâh (y 912–985). x 210–1326 her ekranda görünür.
   var CANLI = {
-    bal: {
-      ust: function (c, t) { for (var i = 0; i < 3; i++) { var x = dolas(t, 58 + i * 9, i * .31 + .2, 60, 1476); ari(c, i % 2 ? RW - x : x, 98 + i * 12 + 14 * Math.sin(t * .7 + i * 2), 46 - i * 4, t + i * 2, i % 2 ? -1 : 1); } },
-      tez: function (c, t) { ari(c, 500 + 60 * gidip(t, 15), 925 + 5 * gidip(t, 4.1), 38, t, Math.cos(t / 15 * TAU) >= 0 ? 1 : -1); }
+    bal: {   // ayçiçeği odası (arı, kovan, petek YOK: Feza sevmiyor)
+      ust: function (c, t) { kelebek(c, 'kelebek2', dolas(t, 71, .45, 60, 1476), 100 + 18 * Math.sin(t * .6), 50, t); koy(c, 'balon', RW - dolas(t, 130, .3, 60, 1476), 98 + 7 * gidip(t, 7), 60, .03 * gidip(t, 8)); },
+      tez: function (c, t) { kelebek(c, 'kelebek', 560 + 90 * gidip(t, 25), 928 + 6 * gidip(t, 6), 42, t + .6); }
     },
     sera: {
       ust: function (c, t) { kelebek(c, 'kelebek', dolas(t, 66, .3, 60, 1476), 98 + 20 * Math.sin(t * .6), 56, t); kelebek(c, 'kelebek2', RW - dolas(t, 79, .15, 60, 1476), 112 + 16 * Math.sin(t * .7 + 2), 48, t + 1.3); },

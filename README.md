@@ -25,7 +25,7 @@ Tepsideki her parça gereklidir. Her odanın beşinci makinesinde küçük bir k
 
 | Makine | Oda | Yeni neler var? |
 |---|---|---|
-| 1–5 | Bal atölyesi | rampa, domino, yay, tahterevalli, su kovası |
+| 1–5 | Ayçiçeği atölyesi | rampa, domino, yay, tahterevalli, su kovası |
 | 6–10 | Sera | pervane, huni, sandık |
 | 11–15 | Deniz feneri | araba, yürüyen bant, balon |
 | 16–20 | Kış atölyesi | domino yılanı, kartopu zıplaması, paket mancınığı |

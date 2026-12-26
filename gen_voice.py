@@ -51,7 +51,7 @@ BIR = {
     "yardim_yer": "Bir parça daha bekliyor. Sence nereye koyalım?",
     "yardim_calistir": "Bütün parçalar hazır! Şimdi yeşil düğmeye dokun.",
     # --- 1. kapının odaları
-    "oda_bal": "Burası bal odası! Mis gibi bal kokuyor.",
+    "oda_bal": "Burası ayçiçeği odası! Güneş pencereden bize gülümsüyor.",
     "oda_sera": "Seraya geldik! Her yer çiçek dolu.",
     "oda_deniz": "Deniz fenerine geldik! Pencereden deniz görünüyor.",
     "oda_kis": "Kış odasına geldik! Dışarıda lapa lapa kar yağıyor.",
